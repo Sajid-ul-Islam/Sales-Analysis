@@ -36,6 +36,7 @@ import {
   getExportCustomerName,
   getExportPhoneNumber,
 } from '@/lib/exportUtils';
+import { DateScope, CustomDateRange } from '@/lib/dateFilter';
 
 export interface CommandPaletteModalProps {
   isOpen: boolean;
@@ -50,7 +51,7 @@ export interface CommandPaletteModalProps {
   onExportMonthlyNetSales?: () => void;
   onInspectOrder?: (order: RawOrderRow) => void;
   onToggleSidebar?: () => void;
-  onSetDateScope?: (scope: any, customRange?: any) => void;
+  onSetDateScope?: (scope: DateScope, customRange?: CustomDateRange) => void;
   onSetStatusFilter?: (status: string) => void;
   onSetBranchFilter?: (branch: string) => void;
 }
@@ -260,7 +261,7 @@ export function CommandPaletteModal({
         icon: <Calendar className="w-4 h-4 text-purple-500" />,
         action: () => {
           onClose();
-          onSetDateScope('month-2026-10');
+          onSetDateScope('custom', { startDate: '2026-10-01', endDate: '2026-10-31', label: 'October 2026' });
         }
       });
 

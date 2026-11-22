@@ -9,7 +9,7 @@ import { getBaselineDataset } from '@/lib/baselineLoader';
 import { DatasetSnapshot, RawOrderRow } from '@/types';
 import { sampleDatasetSnapshot } from '@/lib/orderSampling';
 import { jsonWithEdgeCache, isClientFresh, createNotModifiedResponse } from '@/lib/edgeCache';
-import { fetchWooCommerceOrders, formatWooCommerceToOrderRows, testWooCommerceConnection } from '@/lib/woocommerceClient';
+import { fetchWooCommerceOrders, formatWooCommerceToOrderRows, testWooCommerceConnection, WcOrder } from '@/lib/woocommerceClient';
 
 function findFirstExistingFile(candidatePaths: string[]): string | null {
   try {
@@ -101,7 +101,7 @@ export async function GET(req: Request) {
             }),
           ]);
 
-          const combinedMap = new Map<string, any>();
+          const combinedMap = new Map<string, WcOrder>();
           for (const ord of queueOrders) {
             const id = String(ord.id || ord.number || '').trim();
             if (id) combinedMap.set(id, ord);
@@ -150,7 +150,7 @@ export async function GET(req: Request) {
             // Update in-memory baseline
             baseline.orders = mergedOrders;
             baseline.syncedAt = new Date().toISOString();
-            (baseline as any).updatedAt = new Date().toISOString();
+            (baseline as unknown as Record<string, unknown>).updatedAt = new Date().toISOString();
             baseline.sourceName = `⚡ Live WooCommerce Master (${mergedOrders.length.toLocaleString()} items · Refreshed ${new Date().toLocaleDateString('en-GB')})`;
 
             // Option C Auto-Refresh: Write back to src/data/baselineSample.json if writable

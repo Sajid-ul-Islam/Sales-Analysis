@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from 'react';
-import { DollarSign, TrendingDown, ArrowDownRight, ArrowUpRight } from 'lucide-react';
+import { DollarSign } from 'lucide-react';
 
 export interface WaterfallStep {
   label: string;
@@ -110,7 +110,7 @@ export function FinancialLeakageWaterfallChart({
       {/* Waterfall Visual Bars */}
       <div className="grid grid-cols-2 sm:grid-cols-6 gap-2.5 pt-2">
         {steps.map((step, idx) => {
-          const isInitial = step.type === 'initial';
+          const _isInitial = step.type === 'initial';
           const isDeduction = step.type === 'deduction';
           const isTotal = step.type === 'total';
           const heightPct = Math.min(100, Math.round((step.amount / maxVal) * 100));

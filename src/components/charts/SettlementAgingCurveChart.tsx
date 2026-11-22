@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useMemo } from 'react';
-import { Truck, Clock, AlertTriangle, CheckCircle2, XCircle } from 'lucide-react';
+import { Truck, AlertTriangle, CheckCircle2, XCircle } from 'lucide-react';
 import { CourierMismatchRecord } from '@/types';
 
 interface SettlementAgingCurveChartProps {

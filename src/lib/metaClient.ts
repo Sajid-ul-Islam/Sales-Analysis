@@ -174,7 +174,7 @@ export async function testMetaConnection(optionsOrToken?: string | {
 export async function fetchFullMetaAnalytics(
   datePreset: string = 'last_30d',
   overrideToken?: string,
-  configuredMetaCost?: number
+  _configuredMetaCost?: number
 ): Promise<MetaFullReport> {
   const _startTime = Date.now();
   const secrets = getSecretsConfig();

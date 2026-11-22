@@ -156,7 +156,17 @@ export async function fetchWcUserProfile(
     const idStr = String(identifier).trim();
     const isNumericId = /^\d+$/.test(idStr);
 
-    let customer: any = null;
+    type WcCustomerUserRecord = {
+      id?: number | string;
+      first_name?: string;
+      last_name?: string;
+      role?: string;
+      username?: string;
+      email?: string;
+      [key: string]: unknown;
+    };
+
+    let customer: WcCustomerUserRecord | null = null;
 
     if (isNumericId) {
       try {
@@ -165,7 +175,7 @@ export async function fetchWcUserProfile(
           signal: controller.signal,
         });
         if (res.ok) {
-          customer = await res.json();
+          customer = (await res.json()) as WcCustomerUserRecord;
         }
       } catch {}
     }
@@ -177,7 +187,7 @@ export async function fetchWcUserProfile(
           { headers, signal: controller.signal }
         );
         if (res.ok) {
-          const list = await res.json();
+          const list = (await res.json()) as WcCustomerUserRecord[];
           if (Array.isArray(list) && list.length > 0) {
             customer = list[0];
           }
@@ -192,15 +202,15 @@ export async function fetchWcUserProfile(
           { headers, signal: controller.signal }
         );
         if (res.ok) {
-          const list = await res.json();
+          const list = (await res.json()) as WcCustomerUserRecord[];
           if (Array.isArray(list) && list.length > 0) {
             const q = idStr.toLowerCase();
-            const exact = list.find((c: any) => c.email?.toLowerCase() === q || c.username?.toLowerCase() === q);
+            const exact = list.find((c: WcCustomerUserRecord) => c.email?.toLowerCase() === q || c.username?.toLowerCase() === q);
             if (exact) {
               customer = exact;
             } else {
               const staff = list.find(
-                (c: any) =>
+                (c: WcCustomerUserRecord) =>
                   c.role !== 'customer' &&
                   (c.email?.toLowerCase().includes(q) ||
                     c.username?.toLowerCase().includes(q) ||

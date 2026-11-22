@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useMemo } from 'react';
-import { BarChart3, TrendingUp, DollarSign, Layers } from 'lucide-react';
+import { BarChart3 } from 'lucide-react';
 
 export interface ChannelBarData {
   key: string;

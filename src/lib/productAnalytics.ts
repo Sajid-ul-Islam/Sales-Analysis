@@ -217,7 +217,7 @@ export function computeProductAnalytics(
   orders: ReconciledOrderRow[],
   options: ComputeProductAnalyticsOptions = {}
 ): ProductAnalysisResult {
-  const cogsRate = (options.cogsPercent !== undefined ? options.cogsPercent : 42) / 100;
+  const _cogsRate = (options.cogsPercent !== undefined ? options.cogsPercent : 42) / 100;
   const daysInScope = Math.max(1, options.dateScopeDays || 30);
   const activeCogsData = options.wcCogsData || (wcSkuCogsData as unknown as WcCogsData);
 

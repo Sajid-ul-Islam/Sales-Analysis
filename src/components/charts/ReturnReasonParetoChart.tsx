@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from 'react';
-import { RotateCcw, AlertTriangle, CheckCircle2 } from 'lucide-react';
+import { RotateCcw, AlertTriangle } from 'lucide-react';
 
 export interface ReturnReasonItem {
   reason: string;

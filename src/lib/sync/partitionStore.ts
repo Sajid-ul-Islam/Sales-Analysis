@@ -17,7 +17,7 @@
 
 import { RawOrderRow, DatasetSnapshot } from '@/types';
 import { getOrderDate } from '@/lib/dateFilter';
-import { getDhakaIsoDate, getDhakaTodayIso, parseDhakaMidday } from '@/lib/timezone';
+import { getDhakaIsoDate, getDhakaTodayIso } from '@/lib/timezone';
 import {
   setIndexedDbItem,
   getIndexedDbItem,

@@ -147,13 +147,13 @@ export function orderRowToParquetRecord(row: RawOrderRow): ParquetOrderRecord {
   const category = String(rowRec.Category || rowRec.category || 'Panjabi').trim();
   
   // Mathematical Invariant: Integer Quantity rule (1, 2, 3...)
-  const rawQty = Number(rowRec.Quantity ?? rowRec.quantity ?? rowRec.qty ?? (rowRec as any).itemQuantity ?? 1);
+  const rawQty = Number(rowRec['Quantity'] ?? rowRec['quantity'] ?? rowRec['qty'] ?? rowRec['itemQuantity'] ?? 1);
   const quantity = Math.max(1, Math.round(isNaN(rawQty) ? 1 : rawQty));
 
-  const rawCost = Number(rowRec['Item Cost'] ?? rowRec.itemCost ?? rowRec.price ?? rowRec.item_cost ?? (rowRec as any).itemPrice ?? 0);
+  const rawCost = Number(rowRec['Item Cost'] ?? rowRec['itemCost'] ?? rowRec['price'] ?? rowRec['item_cost'] ?? rowRec['itemPrice'] ?? 0);
   const itemCost = isNaN(rawCost) ? 0 : rawCost;
 
-  const rawAmt = Number(rowRec['Order Amount'] ?? rowRec.orderAmount ?? rowRec.amount ?? rowRec.total ?? (rowRec as any).orderTotal ?? (rowRec as any).lineTotal ?? 0);
+  const rawAmt = Number(rowRec['Order Amount'] ?? rowRec['orderAmount'] ?? rowRec['amount'] ?? rowRec['total'] ?? rowRec['orderTotal'] ?? rowRec['lineTotal'] ?? 0);
   const orderAmount = isNaN(rawAmt) ? (itemCost > 0 ? itemCost * quantity : 0) : rawAmt;
 
   const paymentMethod = String(

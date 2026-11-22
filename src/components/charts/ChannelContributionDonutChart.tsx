@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useMemo } from 'react';
-import { PieChart, DollarSign, Package } from 'lucide-react';
+import { PieChart } from 'lucide-react';
 import { ChannelBarData } from './ChannelComparisonBarChart';
 
 interface ChannelContributionDonutChartProps {

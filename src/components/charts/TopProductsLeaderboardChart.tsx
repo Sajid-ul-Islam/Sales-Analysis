@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from 'react';
-import { ShoppingBag, TrendingUp, AlertTriangle } from 'lucide-react';
+import { ShoppingBag, AlertTriangle } from 'lucide-react';
 import { ProductAnalyticsItem } from '@/lib/productAnalytics';
 
 interface TopProductsLeaderboardChartProps {

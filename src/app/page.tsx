@@ -147,7 +147,6 @@ import {
   saveOrdersToPartitions,
   loadPartitionsForDateRange,
   loadAllPartitionOrders,
-  getRowOrderId,
 } from '@/lib/sync/partitionStore';
 
 export type DataSourceMode = 'UPLOAD' | 'API';
@@ -213,7 +212,7 @@ export default function DashboardPage() {
   const [customDateRange, setCustomDateRange] = useState<CustomDateRange | undefined>(undefined);
   const [isWeekComparisonOpen, setIsWeekComparisonOpen] = useState(false);
   const [comparisonMode, setComparisonMode] = useState<'week' | 'month'>('week');
-  const [, startScopeTransition] = React.useTransition();
+  const [, _startScopeTransition] = React.useTransition();
 
   const handleToggleExcludeAugust = (val: boolean) => {
     setExcludeAugust(val);
@@ -812,7 +811,7 @@ export default function DashboardPage() {
   ]);
 
   // Read a File object to XLSX Workbook (works seamlessly for .xlsx, .xls, .csv)
-  const readFileWorkbook = async (file: File, xlsxModule?: any): Promise<any> => {
+  const readFileWorkbook = async (file: File, xlsxModule?: typeof import('xlsx')): Promise<import('xlsx').WorkBook> => {
     const XLSX = xlsxModule || (await import('xlsx'));
     return new Promise((resolve, reject) => {
       const reader = new FileReader();
@@ -820,7 +819,7 @@ export default function DashboardPage() {
         try {
           const buffer = e.target?.result as ArrayBuffer;
           const data = new Uint8Array(buffer);
-          let workbook: any;
+          let workbook: import('xlsx').WorkBook;
           try {
             workbook = XLSX.read(data, { type: 'array', cellDates: true });
           } catch {
@@ -914,7 +913,7 @@ export default function DashboardPage() {
     const XLSX = await import('xlsx');
     try {
       // Helper: Smartly extract real order rows from any Excel workbook, skipping executive summary sheets
-      const extractOrdersFromWorkbook = (wb: any): RawOrderRow[] => {
+      const extractOrdersFromWorkbook = (wb: import('xlsx').WorkBook): RawOrderRow[] => {
         let matchedRows: RawOrderRow[] = [];
 
         const isOrderKey = (k: string) => {
@@ -971,7 +970,7 @@ export default function DashboardPage() {
       };
 
       // Helper: Extract courier manifest rows from return/partial/exchange/pathao sheets
-      const extractManifestRows = (wb: any): RawOrderRow[] => {
+      const extractManifestRows = (wb: import('xlsx').WorkBook): RawOrderRow[] => {
         for (const sheetName of wb.SheetNames) {
           const sLower = sheetName.toLowerCase();
           if (sLower.includes('summary') || sLower.includes('executive') || sLower.includes('dashboard')) {

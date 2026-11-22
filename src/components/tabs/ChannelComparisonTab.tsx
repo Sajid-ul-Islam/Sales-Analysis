@@ -19,10 +19,7 @@ import {
   Download,
   RefreshCw,
   Search,
-  CheckCircle2,
-  Calendar,
-  DollarSign,
-  PieChart
+  DollarSign
 } from 'lucide-react';
 import { getClientAuthHeaders } from '@/lib/auth/clientAuth';
 import { FilterChipBar, FilterChipItem } from '@/components/common';
@@ -686,7 +683,7 @@ export function ChannelComparisonTab({ orders = [] }: ChannelComparisonTabProps)
 
   const maxRevenue = Math.max(...channelMetrics.map((c) => c.revenue), 1);
   const maxCatRev = Math.max(...filteredCategoryRows.map((r) => r.totalRevenue), 1);
-  const maxProdRev = Math.max(...filteredProductRows.map((r) => r.totalRevenue), 1);
+  const _maxProdRev = Math.max(...filteredProductRows.map((r) => r.totalRevenue), 1);
 
   const channelBarData: ChannelBarData[] = useMemo(() => {
     return channelMetrics.map((ch) => {

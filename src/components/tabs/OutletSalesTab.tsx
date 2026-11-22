@@ -1393,9 +1393,7 @@ export function OutletSalesTab({
       handlePullFromWooCommerce(100, SYNC_DEPTH_CONFIG[syncDepth].pages, syncDepth);
 
     }
-
     // eslint-disable-next-line react-hooks/exhaustive-deps
-
   }, []);
 
 

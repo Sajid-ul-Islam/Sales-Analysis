@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useMemo } from 'react';
-import { Target, Star, AlertTriangle, ShieldCheck, Trash2 } from 'lucide-react';
+import { Target, Star, AlertTriangle, Trash2 } from 'lucide-react';
 import { ProductAnalyticsItem } from '@/lib/productAnalytics';
 
 interface ProductRiskQuadrantChartProps {
@@ -42,7 +42,7 @@ export function ProductRiskQuadrantChart({
   }, [products]);
 
   // Categorize products into 4 quadrants
-  const { stars, riskAlerts, niche, discontinue } = useMemo(() => {
+  const { stars, riskAlerts, niche: _niche, discontinue } = useMemo(() => {
     const s: ProductAnalyticsItem[] = [];
     const r: ProductAnalyticsItem[] = [];
     const n: ProductAnalyticsItem[] = [];

@@ -6,7 +6,6 @@ import {
   InventorySummaryMetrics,
   InventoryLocationId,
   computeSizeStockBreakdown,
-  SizeStockBreakdown,
 } from '@/lib/inventoryEngine';
 import { CATEGORY_COLOR_MAP } from '@/lib/liveCategoryEngine';
 import {
@@ -22,8 +21,6 @@ import {
   Boxes,
   DollarSign,
   Ruler,
-  SlidersHorizontal,
-  X
 } from 'lucide-react';
 
 interface StockAnalyticsChartsProps {

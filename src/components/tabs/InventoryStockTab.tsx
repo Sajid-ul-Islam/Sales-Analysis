@@ -7,9 +7,7 @@ import {
   Warehouse,
   Store,
   Search,
-  Download,
   RefreshCw,
-  SlidersHorizontal,
   ChevronLeft,
   ChevronRight,
   AlertTriangle,
@@ -22,7 +20,6 @@ import {
   DollarSign,
   Layers,
   ArrowUpDown,
-  Tag,
   Package,
   BarChart3,
   Ruler
@@ -33,11 +30,9 @@ import {
   exportInventoryToExcel,
   exportInventoryToCsv,
   InventoryLocationId,
-  ProductStockRow,
   LocationStockBreakdown,
   compareSizes,
   groupInventoryByProduct,
-  ParentProductStockGroup,
 } from '@/lib/inventoryEngine';
 import { CATEGORY_COLOR_MAP } from '@/lib/liveCategoryEngine';
 import { getClientAuthHeaders } from '@/lib/auth/clientAuth';

@@ -44,7 +44,6 @@ import {
   isOrderPos,
   extractExchangeInfo,
   generateWhatsAppConfirmationUrl,
-  formatDateToIsoDay,
   parseOrderDateValue,
   getStatusModificationDate,
 } from '@/lib/liveOpsProcessor';

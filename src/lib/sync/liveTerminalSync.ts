@@ -1,8 +1,8 @@
-import { RawOrderRow, DatasetSnapshot } from '@/types';
+import { RawOrderRow } from '@/types';
 import { fetchWooCommerceOrders, formatWooCommerceToOrderRows, testWooCommerceConnection, WcCredentials, cleanCustomerPhone, isEcomPaymentMethod } from '@/lib/woocommerceClient';
 import { batchFetchPathaoOrders, batchFetchPathaoOrdersByOrderIds, fetchRecentPathaoOrders, getPathaoToken, PathaoCredentials, PathaoOrderDetail } from '@/lib/pathaoClient';
 import { getSecretsWithOverrides } from '@/lib/secrets';
-import { createDataProvenance, DataProvenanceInfo } from '@/lib/dataAudit';
+import { createDataProvenance } from '@/lib/dataAudit';
 import { buildTimelineIndex, extractCustomerBilling, classifyCustomer } from '@/lib/customerRegistry';
 import { getLiveWebhookUpdates, PathaoWebhookRecord } from '@/lib/pathaoWebhookEngine';
 import { getBaselineDataset } from '@/lib/baselineLoader';
@@ -27,9 +27,6 @@ export {
 
 import {
   StandardCourierStatus,
-  CourierDiscrepancyType,
-  BranchFulfillmentCode,
-  FulfillmentBranchInfo,
   CourierTrackingInfo,
   LiveTerminalStats,
   DiscrepancyAlert,

@@ -151,7 +151,7 @@ export async function GET(req: Request) {
     // 5. Step C: Option C - Persist Merged Snapshot directly to baselineSample.json
     let baselineSaved = false;
     baseDataset.syncedAt = new Date().toISOString();
-    (baseDataset as any).updatedAt = new Date().toISOString();
+    (baseDataset as unknown as Record<string, unknown>).updatedAt = new Date().toISOString();
     baseDataset.sourceName = `Cron Automated Snapshot (${getDhakaTodayIso()})`;
 
     try {

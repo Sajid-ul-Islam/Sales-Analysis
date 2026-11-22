@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useMemo } from 'react';
-import { Ruler, AlertCircle } from 'lucide-react';
+import { Ruler } from 'lucide-react';
 import { ProductAnalyticsItem } from '@/lib/productAnalytics';
 
 interface SizeRunHistogramChartProps {

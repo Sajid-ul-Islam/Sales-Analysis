@@ -53,7 +53,6 @@ import {
   resetCampaignsToDefault,
   seedExampleCampaignTemplates,
   DEFAULT_SPENDING_THRESHOLDS,
-  INITIAL_WINTER_CAMPAIGNS,
 } from '@/lib/campaignStore';
 import {
   InteractiveAreaTrendChart,
