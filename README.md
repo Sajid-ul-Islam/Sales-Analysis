@@ -5,7 +5,7 @@
 [![TypeScript 5.6](https://img.shields.io/badge/TypeScript-5.6-blue.svg)](https://www.typescriptlang.org/)
 [![Tailwind CSS 3.4](https://img.shields.io/badge/Tailwind-3.4-38bdf8.svg)](https://tailwindcss.com/)
 [![Vitest](https://img.shields.io/badge/Vitest-5.0-6e9f18.svg)](https://vitest.dev/)
-[![Status](https://img.shields.io/badge/Status-Production--Ready-emerald.svg)](#)
+[![Status](https://img.shields.io/badge/Status-Active%20Development-amber.svg)](#)
 
 A high-performance, client-first analytics & reconciliation engine reconciling **Pathao courier deliveries** and **WooCommerce e-commerce sales** (returns, partial deliveries, branch splits, exchanges, and POS counter sales) for **DEEN Commerce** ([deencommerce.com](https://deencommerce.com)).
 

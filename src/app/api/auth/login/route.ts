@@ -146,9 +146,9 @@ export async function POST(req: NextRequest) {
     res.headers.set('Set-Cookie', cookieOptions);
     return res;
   } catch (err: unknown) {
-    const errorMsg = err instanceof Error ? err.message : 'Internal login error';
+    console.error('[Auth Login] Unexpected error:', err);
     return NextResponse.json(
-      { success: false, message: errorMsg },
+      { success: false, message: 'Internal login error' },
       { status: 500 }
     );
   }
