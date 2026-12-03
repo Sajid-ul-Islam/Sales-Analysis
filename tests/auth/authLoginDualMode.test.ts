@@ -20,12 +20,14 @@ describe('Dual-Mode Authentication & Session Engine', () => {
     process.env.SESSION_SECRET = 'test-secret-key-32-chars-long-minimum-length!';
     process.env.AUTH_ADMIN_PIN = '2026';
     process.env.AUTH_OPS_PIN = '1234';
+    process.env.AUTH_EXECUTIVE_PIN = '7742';
     process.env.AUTH_ADMIN_PASSCODE = 'admin-secret';
     process.env.AUTH_OPS_PASSCODE = 'ops-secret';
+    process.env.AUTH_EXECUTIVE_PASSCODE = 'exec-secret';
   });
 
   describe('1. Passcode & PIN Verification', () => {
-    it('authenticates master admin PIN (2026 and Admin@2026)', () => {
+    it('authenticates configured master admin PIN', () => {
       const user = verifyPasscode('2026');
       expect(user).not.toBeNull();
       expect(user?.role).toBe('admin');
@@ -34,12 +36,11 @@ describe('Dual-Mode Authentication & Session Engine', () => {
       expect(user?.displayName).toBe('Operations Admin');
       expect(user?.assignedOutlet).toBe('ALL');
 
-      const userLabeled = verifyPasscode('Admin@2026');
-      expect(userLabeled).not.toBeNull();
-      expect(userLabeled?.role).toBe('admin');
+      // Unconfigured hardcoded aliases must be rejected
+      expect(verifyPasscode('Admin@2026')).toBeNull();
     });
 
-    it('authenticates ops PIN (1234 and Ops@1234)', () => {
+    it('authenticates configured ops PIN', () => {
       const user = verifyPasscode('1234');
       expect(user).not.toBeNull();
       expect(user?.role).toBe('operator');
@@ -48,22 +49,19 @@ describe('Dual-Mode Authentication & Session Engine', () => {
       expect(user?.displayName).toBe('Warehouse Operator');
       expect(user?.assignedOutlet).toBe('ALL');
 
-      const userLabeled = verifyPasscode('Ops@1234');
-      expect(userLabeled).not.toBeNull();
-      expect(userLabeled?.role).toBe('operator');
+      // Unconfigured hardcoded aliases must be rejected
+      expect(verifyPasscode('Ops@1234')).toBeNull();
     });
 
-    it('authenticates director PIN (7742 and Director@7742)', () => {
+    it('authenticates configured director PIN', () => {
       const user = verifyPasscode('7742');
       expect(user).not.toBeNull();
       expect(user?.role).toBe('admin');
       expect(user?.username).toBe('director');
       expect(user?.sampleRate).toBe(0.15);
 
-      const userLabeled = verifyPasscode('Director@7742');
-      expect(userLabeled).not.toBeNull();
-      expect(userLabeled?.username).toBe('director');
-      expect(userLabeled?.sampleRate).toBe(0.15);
+      // Unconfigured hardcoded aliases must be rejected
+      expect(verifyPasscode('Director@7742')).toBeNull();
     });
 
     it('authenticates admin passcode', () => {

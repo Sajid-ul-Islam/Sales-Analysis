@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
 import {
   computeMonthlyStatementSummaries,
   extractOrderMonthKey,
@@ -91,23 +91,29 @@ describe('Executive Monthly Statements Engine', () => {
     ];
 
     it('accurately groups orders into distinct monthly statements sorted descending', () => {
-      const summaries = computeMonthlyStatementSummaries(mockMultiMonthOrders as any);
-      expect(summaries.length).toBe(3);
+      vi.useFakeTimers();
+      vi.setSystemTime(new Date('2026-11-15T12:00:00Z'));
+      try {
+        const summaries = computeMonthlyStatementSummaries(mockMultiMonthOrders as any);
+        expect(summaries.length).toBe(3);
 
-      expect(summaries[0].monthKey).toBe('2026-11');
-      expect(summaries[0].label).toBe('November 2026');
-      expect(summaries[0].status).toBe('ONGOING_LIVE');
-      expect(summaries[0].isCurrentMonth).toBe(true);
+        expect(summaries[0].monthKey).toBe('2026-11');
+        expect(summaries[0].label).toBe('November 2026');
+        expect(summaries[0].status).toBe('ONGOING_LIVE');
+        expect(summaries[0].isCurrentMonth).toBe(true);
 
-      expect(summaries[1].monthKey).toBe('2026-10');
-      expect(summaries[1].label).toBe('October 2026');
-      expect(summaries[1].status).toBe('CLOSED');
-      expect(summaries[1].isCurrentMonth).toBe(false);
+        expect(summaries[1].monthKey).toBe('2026-10');
+        expect(summaries[1].label).toBe('October 2026');
+        expect(summaries[1].status).toBe('CLOSED');
+        expect(summaries[1].isCurrentMonth).toBe(false);
 
-      expect(summaries[2].monthKey).toBe('2026-09');
-      expect(summaries[2].label).toBe('September 2026');
-      expect(summaries[2].status).toBe('CLOSED');
-      expect(summaries[2].isCurrentMonth).toBe(false);
+        expect(summaries[2].monthKey).toBe('2026-09');
+        expect(summaries[2].label).toBe('September 2026');
+        expect(summaries[2].status).toBe('CLOSED');
+        expect(summaries[2].isCurrentMonth).toBe(false);
+      } finally {
+        vi.useRealTimers();
+      }
     });
 
     it('calculates exact unit counts, gross revenue, and delivered net revenue per month', () => {

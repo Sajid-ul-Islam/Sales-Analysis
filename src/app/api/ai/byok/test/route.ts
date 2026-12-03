@@ -78,7 +78,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json(
       {
         success: false,
-        error: error instanceof Error ? error.message : 'An unexpected error occurred while verifying the API key.',
+        error: 'An unexpected error occurred while verifying the API key.',
       },
       { status: 500 }
     );

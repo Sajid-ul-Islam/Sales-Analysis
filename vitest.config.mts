@@ -14,6 +14,13 @@ export default defineConfig({
     globals: true,
     environment: 'node',
     include: ['tests/**/*.test.ts'],
+    exclude: process.env.RUN_LIVE_API_TESTS === 'true'
+      ? ['node_modules/**']
+      : [
+          'node_modules/**',
+          'tests/sync/verifyLiveTerminalSync.test.ts',
+          'tests/sync/measureLiveApis.test.ts',
+        ],
     testTimeout: 30000,
   },
   resolve: {

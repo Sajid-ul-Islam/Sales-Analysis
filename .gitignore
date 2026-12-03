@@ -66,6 +66,9 @@ Sample Docs/
 *.csv
 data/lakehouse/partitions/*.parquet
 !data/lakehouse/partitions/.gitkeep
+archive/raw_orders/
+scratch/
+.freebuff/
 
 # ==============================================================================
 # Generated Reports, Output Data & Temporary / Backup Files

@@ -133,6 +133,6 @@ Diagnose the after-sales return drivers and recommend factory/merchandising fixe
     });
   } catch (err: unknown) {
     console.error('API /api/ai/after-sales/return-diagnosis error:', err);
-    return NextResponse.json({ error: err instanceof Error ? err.message : 'Internal error' }, { status: 500 });
+    return NextResponse.json({ error: 'Internal server error' }, { status: 500 });
   }
 }

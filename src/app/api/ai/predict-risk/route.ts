@@ -81,6 +81,6 @@ Line Items: ${Array.isArray(order.items) ? order.items.map((it: Record<string, u
     });
   } catch (error: unknown) {
     console.error('API /api/ai/predict-risk error:', error);
-    return NextResponse.json({ error: error instanceof Error ? error.message : 'Internal server error' }, { status: 500 });
+    return NextResponse.json({ error: 'Internal server error' }, { status: 500 });
   }
 }

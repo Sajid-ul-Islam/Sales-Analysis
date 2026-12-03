@@ -153,15 +153,17 @@ export async function GET(req: Request) {
             (baseline as unknown as Record<string, unknown>).updatedAt = new Date().toISOString();
             baseline.sourceName = `⚡ Live WooCommerce Master (${mergedOrders.length.toLocaleString()} items · Refreshed ${new Date().toLocaleDateString('en-GB')})`;
 
-            // Option C Auto-Refresh: Write back to src/data/baselineSample.json if writable
-            try {
-              const localPath = path.join(process.cwd(), 'src', 'data', 'baselineSample.json');
-              if (fs.existsSync(path.dirname(localPath))) {
-                fs.writeFileSync(localPath, JSON.stringify(baseline, null, 2), 'utf8');
-                console.log(`[API /api/sample-data] Option C: Persisted ${mergedOrders.length} orders directly to ${localPath}`);
+            // Option C Auto-Refresh: Write back to src/data/baselineSample.json if writable (skip in test runs)
+            if (process.env.VITEST !== 'true' && process.env.NODE_ENV !== 'test') {
+              try {
+                const localPath = path.join(process.cwd(), 'src', 'data', 'baselineSample.json');
+                if (fs.existsSync(path.dirname(localPath))) {
+                  fs.writeFileSync(localPath, JSON.stringify(baseline, null, 2), 'utf8');
+                  console.log(`[API /api/sample-data] Option C: Persisted ${mergedOrders.length} orders directly to ${localPath}`);
+                }
+              } catch (fsErr) {
+                console.warn('[API /api/sample-data] Notice: Local disk write skipped (serverless environment):', fsErr);
               }
-            } catch (fsErr) {
-              console.warn('[API /api/sample-data] Notice: Local disk write skipped (serverless environment):', fsErr);
             }
 
             // Clear in-memory cache
@@ -372,9 +374,8 @@ export async function GET(req: Request) {
     return jsonWithEdgeCache(fallbackPayload, 'STATIC_DATASET', { req, etag: fallbackEtag, isPrivate: false });
   } catch (error: unknown) {
     console.error('Error reading sample data:', error);
-    const errorMsg = error instanceof Error ? error.message : 'Failed to load sample dataset';
     return NextResponse.json(
-      { success: false, error: errorMsg },
+      { success: false, error: 'Failed to load sample dataset' },
       { status: 500 }
     );
   }
@@ -434,10 +435,10 @@ export async function POST(req: Request) {
       returnsCount: payload.returns.length,
     });
   } catch (err: unknown) {
-    const errorMsg = err instanceof Error ? err.message : 'Failed to write baseline file';
+    console.error('[API /api/sample-data POST] Error writing baseline file:', err);
     return NextResponse.json({
       success: false,
-      error: errorMsg,
+      error: 'Failed to write baseline file',
     }, { status: 500 });
   }
 }

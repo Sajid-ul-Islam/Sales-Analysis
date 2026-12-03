@@ -154,16 +154,18 @@ export async function GET(req: Request) {
     (baseDataset as unknown as Record<string, unknown>).updatedAt = new Date().toISOString();
     baseDataset.sourceName = `Cron Automated Snapshot (${getDhakaTodayIso()})`;
 
-    try {
-      const localPath = path.join(process.cwd(), 'src', 'data', 'baselineSample.json');
-      if (fs.existsSync(path.dirname(localPath))) {
-        fs.writeFileSync(localPath, JSON.stringify(baseDataset, null, 2), 'utf-8');
-        clearSampleDataMemoryCache();
-        baselineSaved = true;
-        log.push(`Saved refreshed dataset directly to local baseline: ${localPath}`);
+    if (process.env.VITEST !== 'true' && process.env.NODE_ENV !== 'test') {
+      try {
+        const localPath = path.join(process.cwd(), 'src', 'data', 'baselineSample.json');
+        if (fs.existsSync(path.dirname(localPath))) {
+          fs.writeFileSync(localPath, JSON.stringify(baseDataset, null, 2), 'utf-8');
+          clearSampleDataMemoryCache();
+          baselineSaved = true;
+          log.push(`Saved refreshed dataset directly to local baseline: ${localPath}`);
+        }
+      } catch (fsErr) {
+        log.push(`Local filesystem write skipped (serverless environment): ${fsErr instanceof Error ? fsErr.message : String(fsErr)}`);
       }
-    } catch (fsErr) {
-      log.push(`Local filesystem write skipped (serverless environment): ${fsErr instanceof Error ? fsErr.message : String(fsErr)}`);
     }
 
     const durationMs = Date.now() - startTime;
@@ -180,10 +182,9 @@ export async function GET(req: Request) {
     });
   } catch (err: unknown) {
     console.error('[API /api/sync/cron] Fatal error:', err);
-    const errorMsg = err instanceof Error ? err.message : 'Cron execution failed';
     return NextResponse.json({
       success: false,
-      error: errorMsg,
+      error: 'Cron execution failed',
       log,
     }, { status: 500 });
   }

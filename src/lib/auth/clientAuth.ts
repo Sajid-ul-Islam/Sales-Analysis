@@ -1,18 +1,17 @@
 /**
  * Client-Side Authentication Helper
- * Supplies Bearer authorization headers for internal frontend requests
- * to Next.js API endpoints.
+ * Supplies optional Bearer authorization headers for internal frontend requests
+ * to Next.js API endpoints. In browser sessions, HttpOnly `deen_session` cookies
+ * are sent automatically on same-origin requests without exposing secrets to JS.
  */
-
-export const DEFAULT_INTERNAL_OPERATOR_TOKEN = '2d66a734e2c7fec920770a81fdcab9c8a292b487ac526134ba83e533b8382e60';
 
 export function getClientAuthToken(): string {
   if (typeof window === 'undefined') {
-    return process.env.API_BEARER_TOKEN || process.env.NEXT_PUBLIC_API_BEARER_TOKEN || DEFAULT_INTERNAL_OPERATOR_TOKEN;
+    return process.env.API_BEARER_TOKEN || '';
   }
 
   try {
-    // 1. Direct local storage token
+    // 1. Direct local storage token (explicitly entered by operator)
     const direct = localStorage.getItem('deen_api_token');
     if (direct && direct.trim()) return direct.trim();
 
@@ -26,8 +25,8 @@ export function getClientAuthToken(): string {
     }
   } catch {}
 
-  // 3. Fallback to public environment variable or internal operator token
-  return process.env.NEXT_PUBLIC_API_BEARER_TOKEN || DEFAULT_INTERNAL_OPERATOR_TOKEN;
+  // Browser sessions authenticate via HttpOnly session cookie; never embed secrets in client bundle
+  return '';
 }
 
 export function getClientAuthHeaders(customHeaders?: Record<string, string>): Record<string, string> {

@@ -148,6 +148,6 @@ Audit after-sales buyer loss and provide policy enforcement directives.`;
     });
   } catch (err: unknown) {
     console.error('API /api/ai/after-sales/customer-loss error:', err);
-    return NextResponse.json({ error: err instanceof Error ? err.message : 'Internal error' }, { status: 500 });
+    return NextResponse.json({ error: 'Internal server error' }, { status: 500 });
   }
 }

@@ -27,9 +27,9 @@ export async function GET(request: NextRequest) {
     const report = await fetchFullGA4Analytics(range);
     return jsonWithEdgeCache(report, 'ANALYTICS_REPORT', { req: request });
   } catch (err: unknown) {
-    const errorMsg = err instanceof Error ? err.message : 'Failed to process GA4 request';
+    console.error('[API /api/analytics/ga4] Error:', err);
     return NextResponse.json(
-      { success: false, error: errorMsg },
+      { success: false, error: 'Failed to process GA4 request' },
       { status: 500 }
     );
   }
@@ -48,9 +48,9 @@ export async function POST(request: NextRequest) {
     const report = await fetchFullGA4Analytics(range);
     return NextResponse.json(report);
   } catch (err: unknown) {
-    const errorMsg = err instanceof Error ? err.message : 'Failed to process GA4 request';
+    console.error('[API /api/analytics/ga4] Error:', err);
     return NextResponse.json(
-      { success: false, error: errorMsg },
+      { success: false, error: 'Failed to process GA4 request' },
       { status: 500 }
     );
   }

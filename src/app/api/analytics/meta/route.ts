@@ -28,9 +28,9 @@ export async function GET(request: NextRequest) {
     const report = await fetchFullMetaAnalytics(preset, customToken);
     return jsonWithEdgeCache(report, 'ANALYTICS_REPORT', { req: request });
   } catch (err: unknown) {
-    const errorMsg = err instanceof Error ? err.message : 'Failed to process Meta request';
+    console.error('[API /api/analytics/meta] Error:', err);
     return NextResponse.json(
-      { success: false, error: errorMsg },
+      { success: false, error: 'Failed to process Meta request' },
       { status: 500 }
     );
   }
@@ -52,9 +52,9 @@ export async function POST(request: NextRequest) {
     const report = await fetchFullMetaAnalytics(preset, customToken, configuredMetaCost);
     return NextResponse.json(report);
   } catch (err: unknown) {
-    const errorMsg = err instanceof Error ? err.message : 'Failed to process Meta request';
+    console.error('[API /api/analytics/meta] Error:', err);
     return NextResponse.json(
-      { success: false, error: errorMsg },
+      { success: false, error: 'Failed to process Meta request' },
       { status: 500 }
     );
   }

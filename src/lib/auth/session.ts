@@ -80,12 +80,15 @@ function bufferToBase64Url(buf: ArrayBuffer): string {
  */
 export function getSessionSecret(customSecret?: string): string {
   if (customSecret) return customSecret;
-  return (
+  const secret =
     process.env.SESSION_SECRET ||
     process.env.ADMIN_API_SECRET ||
     process.env.API_BEARER_TOKEN ||
-    'deen-commerce-default-fallback-secret-2026'
-  );
+    '';
+  if (!secret) {
+    throw new Error('SESSION_SECRET is not configured. Set SESSION_SECRET in environment variables.');
+  }
+  return secret;
 }
 
 /**
@@ -241,22 +244,18 @@ export function verifyPasscode(input: string): SessionUser | null {
   if (!input || typeof input !== 'string') return null;
   const trimmed = input.trim();
 
-  const adminPasscode = process.env.AUTH_ADMIN_PASSCODE || 'deen@admin2026';
-  const adminPin = process.env.AUTH_ADMIN_PIN || '2026';
-  const execPasscode = process.env.AUTH_EXECUTIVE_PASSCODE || process.env.AUTH_DEMO_PASSCODE || 'deen@director2026';
-  const execPin = process.env.AUTH_EXECUTIVE_PIN || process.env.AUTH_DEMO_PIN || '7742';
-  const opsPasscode = process.env.AUTH_OPS_PASSCODE || 'deen@ops2026';
-  const opsPin = process.env.AUTH_OPS_PIN || '1234';
-  const viewerPasscode = process.env.AUTH_VIEWER_PASSCODE || 'deen@view2026';
+  const adminPasscode = (process.env.AUTH_ADMIN_PASSCODE || '').trim();
+  const adminPin = (process.env.AUTH_ADMIN_PIN || '').trim();
+  const execPasscode = (process.env.AUTH_EXECUTIVE_PASSCODE || process.env.AUTH_DEMO_PASSCODE || '').trim();
+  const execPin = (process.env.AUTH_EXECUTIVE_PIN || process.env.AUTH_DEMO_PIN || '').trim();
+  const opsPasscode = (process.env.AUTH_OPS_PASSCODE || '').trim();
+  const opsPin = (process.env.AUTH_OPS_PIN || '').trim();
+  const viewerPasscode = (process.env.AUTH_VIEWER_PASSCODE || '').trim();
 
   // 1. Check Executive Director Passcode / PIN (15% Sampled View)
   if (
     safeCompare(trimmed, execPasscode) ||
-    safeCompare(trimmed, execPin) ||
-    safeCompare(trimmed, '7742') ||
-    safeCompare(trimmed, 'Director@7742') ||
-    safeCompare(trimmed, 'director@7742') ||
-    safeCompare(trimmed, 'director2026')
+    safeCompare(trimmed, execPin)
   ) {
     return {
       id: 'passcode_executive',
@@ -274,10 +273,7 @@ export function verifyPasscode(input: string): SessionUser | null {
   // 2. Check Operations Admin Passcode / PIN
   if (
     safeCompare(trimmed, adminPasscode) ||
-    safeCompare(trimmed, adminPin) ||
-    safeCompare(trimmed, '2026') ||
-    safeCompare(trimmed, 'Admin@2026') ||
-    safeCompare(trimmed, 'admin@2026')
+    safeCompare(trimmed, adminPin)
   ) {
     return {
       id: 'passcode_admin',
@@ -294,10 +290,7 @@ export function verifyPasscode(input: string): SessionUser | null {
   // 3. Check Warehouse / Ops Passcode / PIN
   if (
     safeCompare(trimmed, opsPasscode) ||
-    safeCompare(trimmed, opsPin) ||
-    safeCompare(trimmed, '1234') ||
-    safeCompare(trimmed, 'Ops@1234') ||
-    safeCompare(trimmed, 'ops@1234')
+    safeCompare(trimmed, opsPin)
   ) {
     return {
       id: 'passcode_operator',

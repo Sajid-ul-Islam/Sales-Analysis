@@ -13,6 +13,7 @@ describe('AI Pre-Dispatch RTO Risk Predictor Route (/api/ai/predict-risk)', () =
   let operatorToken: string;
 
   beforeEach(async () => {
+    process.env.SESSION_SECRET = 'test-predict-risk-session-secret-32-chars!!';
     mockGenerateAICompletion.mockReset();
     operatorToken = await createSessionToken({
       id: 'op_1',

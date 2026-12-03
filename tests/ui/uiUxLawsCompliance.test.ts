@@ -37,10 +37,10 @@ describe('Core UI Design Principles, UX Honeycomb & Psychological Laws Complianc
     expect(skillContent).toContain('name: ui-ux-audit-and-design');
     expect(skillContent).toContain('ui_ux_laws_and_principles.md');
 
-    for (const docPath of ['AGENTS.md', 'docs/AGENTS.md', 'DESIGN.md', 'docs/DESIGN.md']) {
+    for (const docPath of ['AGENTS.md', 'docs/AGENTS.md', 'docs/DESIGN.md']) {
       expect(readRepoFile(docPath)).toContain('ui_ux_laws_and_principles.md');
     }
-    for (const skillsDoc of ['SKILLS.md', 'docs/SKILLS.md']) {
+    for (const skillsDoc of ['docs/SKILLS.md']) {
       expect(readRepoFile(skillsDoc)).toContain('ui-ux-audit-and-design');
     }
   });

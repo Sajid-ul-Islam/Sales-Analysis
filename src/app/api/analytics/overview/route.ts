@@ -55,9 +55,9 @@ export async function GET(request: NextRequest) {
       },
     }, 'ANALYTICS_REPORT', { req: request });
   } catch (err: unknown) {
-    const errorMsg = err instanceof Error ? err.message : 'Failed to fetch combined analytics overview';
+    console.error('[API /api/analytics/overview] Error:', err);
     return NextResponse.json(
-      { success: false, error: errorMsg },
+      { success: false, error: 'Failed to fetch combined analytics overview' },
       { status: 500 }
     );
   }

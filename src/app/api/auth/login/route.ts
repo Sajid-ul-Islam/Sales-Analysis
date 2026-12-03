@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import {
   verifyPasscode,
   createSessionToken,
+  safeCompare,
   SESSION_COOKIE_NAME,
   DEFAULT_SESSION_DURATION,
   REMEMBER_ME_DURATION,
@@ -61,9 +62,10 @@ export async function POST(req: NextRequest) {
 
       const u = String(username).toLowerCase().trim();
       const p = String(password).trim();
-      const execPass = process.env.AUTH_EXECUTIVE_PASSCODE || process.env.AUTH_DEMO_PASSCODE || 'deen@director2026';
+      const execPass = (process.env.AUTH_EXECUTIVE_PASSCODE || process.env.AUTH_DEMO_PASSCODE || '').trim();
+      const execPin = (process.env.AUTH_EXECUTIVE_PIN || process.env.AUTH_DEMO_PIN || '').trim();
       const isDirectorUser = u === 'director' || u === 'executive' || u === 'director@deencommerce.com' || u === 'executive@deencommerce.com';
-      const isDirectorPass = p === 'director2026' || p === 'exec2026' || p === execPass || p === (process.env.AUTH_EXECUTIVE_PIN || '7742');
+      const isDirectorPass = safeCompare(p, execPass) || safeCompare(p, execPin);
 
       if (isDirectorUser && isDirectorPass) {
         user = {

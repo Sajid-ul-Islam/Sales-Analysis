@@ -9,6 +9,7 @@
     "start": "next start",
     "lint": "next lint",
     "test": "vitest run --fileParallelism=false",
+    "test:live": "node -e \"process.env.RUN_LIVE_API_TESTS='true'; require('child_process').execSync('npx vitest run tests/sync/verifyLiveTerminalSync.test.ts tests/sync/measureLiveApis.test.ts', {stdio:'inherit'})\"",
     "test:watch": "vitest",
     "type-check": "tsc --noEmit",
     "sync:cron": "npx tsx scripts/trigger_cron_sync.ts"

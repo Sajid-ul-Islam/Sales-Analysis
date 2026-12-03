@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, beforeEach } from 'vitest';
 import { NextRequest } from 'next/server';
 import {
   getRowOrderId,
@@ -109,6 +109,12 @@ describe('Deterministic 15% Order Sampling Engine & Executive Auth', () => {
   });
 
   describe('3. Executive Director Authentication (15% Sampled View)', () => {
+    beforeEach(() => {
+      process.env.SESSION_SECRET = 'test-sampling-session-secret-32-chars!!';
+      process.env.AUTH_EXECUTIVE_PIN = '7742';
+      process.env.AUTH_EXECUTIVE_PASSCODE = 'test-director-passcode';
+    });
+
     it('authenticates Executive PIN 7742 as Executive Director with sampleRate 0.15', () => {
       const user = verifyPasscode('7742');
       expect(user).not.toBeNull();
@@ -118,8 +124,8 @@ describe('Deterministic 15% Order Sampling Engine & Executive Auth', () => {
       expect(user?.username).toBe('director');
     });
 
-    it('authenticates Executive Passcode deen@director2026 with sampleRate 0.15', () => {
-      const user = verifyPasscode('deen@director2026');
+    it('authenticates configured Executive Passcode with sampleRate 0.15', () => {
+      const user = verifyPasscode('test-director-passcode');
       expect(user).not.toBeNull();
       expect(user?.displayName).toBe('Executive Director');
       expect(user?.sampleRate).toBe(0.15);
@@ -149,7 +155,7 @@ describe('Deterministic 15% Order Sampling Engine & Executive Auth', () => {
         body: JSON.stringify({
           mode: 'WOOCOMMERCE',
           username: 'director@deencommerce.com',
-          password: 'director2026'
+          password: 'test-director-passcode'
         })
       });
 
