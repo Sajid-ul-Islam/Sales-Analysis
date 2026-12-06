@@ -1,12 +1,18 @@
-import { describe, it, expect, afterAll } from 'vitest';
+import { describe, it, expect, beforeEach, afterAll } from 'vitest';
 import { GET as getPartition, POST as postPartition } from '@/app/api/lakehouse/partition/route';
 import { POST as postExport } from '@/app/api/lakehouse/export/route';
+import { createSessionToken, SESSION_COOKIE_NAME } from '@/lib/auth/session';
 import { parseParquetOrders } from '@/lib/parquet/parquetClient';
 import { RawOrderRow } from '@/types';
 import fs from 'fs';
 import path from 'path';
 
 describe('Parquet Lakehouse & Export API Routes', () => {
+  const OPERATOR_TOKEN = 'test-parquet-operator-token-32chars!';
+  beforeEach(() => {
+    process.env.API_BEARER_TOKEN = OPERATOR_TOKEN;
+    process.env.SESSION_SECRET = 'test-parquet-session-secret-32chars!';
+  });
   const sampleOrders: RawOrderRow[] = [
     {
       'Order ID': '20001',
@@ -44,12 +50,49 @@ describe('Parquet Lakehouse & Export API Routes', () => {
     },
   ];
 
-  it('POST /api/lakehouse/partition writes a monthly partition', async () => {
+  it('POST /api/lakehouse/partition rejects unauthenticated, readonly, and malformed month requests', async () => {
+    const anonReq = new Request('http://localhost:3000/api/lakehouse/partition', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ month: '2026-11', orders: sampleOrders }),
+    });
+    expect((await postPartition(anonReq)).status).toBe(401);
+
+    const readonlyToken = await createSessionToken({
+      id: 'exec-ro',
+      username: 'executive',
+      displayName: 'Executive Viewer',
+      role: 'readonly',
+      authMethod: 'PASSCODE',
+      sampleRate: 0.15,
+    });
+    const roReq = new Request('http://localhost:3000/api/lakehouse/partition', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        cookie: `${SESSION_COOKIE_NAME}=${readonlyToken}`,
+      },
+      body: JSON.stringify({ month: '2026-11', orders: sampleOrders }),
+    });
+    expect((await postPartition(roReq)).status).toBe(403);
+
+    const badMonthReq = new Request('http://localhost:3000/api/lakehouse/partition', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${OPERATOR_TOKEN}`,
+      },
+      body: JSON.stringify({ month: '../../etc/passwd', orders: sampleOrders }),
+    });
+    expect((await postPartition(badMonthReq)).status).toBe(400);
+  });
+
+  it('POST /api/lakehouse/partition writes a monthly partition for authenticated operators', async () => {
     const req = new Request('http://localhost:3000/api/lakehouse/partition', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'x-deen-auth-role': 'admin',
+        Authorization: `Bearer ${OPERATOR_TOKEN}`,
       },
       body: JSON.stringify({
         month: '2026-11',

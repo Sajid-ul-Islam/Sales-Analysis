@@ -46,7 +46,7 @@ export function OutletMasterSkuView({
           {/* Category Filter */}
           <div className="flex items-center gap-1.5">
             <span className="text-xs text-slate-600 dark:text-slate-400 font-medium">Category:</span>
-            <select
+            <select aria-label="Filter by category"
               value={selectedCategoryFilter}
               onChange={(e) => onChangeCategoryFilter(e.target.value)}
               className="px-2.5 py-1.5 bg-slate-50 dark:bg-deepBlack-canvas border border-slate-200 dark:border-deepBlack-border rounded-lg text-xs font-bold text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-1 focus:ring-primary cursor-pointer"
@@ -63,7 +63,7 @@ export function OutletMasterSkuView({
           {/* Branch Filter */}
           <div className="flex items-center gap-1.5">
             <span className="text-xs text-slate-600 dark:text-slate-400 font-medium">Branch:</span>
-            <select
+            <select aria-label="Filter by retail branch"
               value={selectedBranchFilter}
               onChange={(e) => onChangeBranchFilter(e.target.value)}
               className="px-2.5 py-1.5 bg-slate-50 dark:bg-deepBlack-canvas border border-slate-200 dark:border-deepBlack-border rounded-lg text-xs font-bold text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-1 focus:ring-primary cursor-pointer"
@@ -81,7 +81,7 @@ export function OutletMasterSkuView({
         {/* Search Input */}
         <div className="relative w-full md:w-72">
           <Search className="w-3.5 h-3.5 text-slate-400 dark:text-slate-500 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-          <input
+          <input aria-label="Search master SKU or product name"
             type="text"
             value={itemSearchQuery}
             onChange={(e) => onChangeItemSearchQuery(e.target.value)}

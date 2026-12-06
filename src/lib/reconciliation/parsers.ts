@@ -56,17 +56,34 @@ export function detectFulfillmentBranch(rawId: unknown, note?: unknown, storeNam
     return { branch: 'Mirpur Outlet POS', suffix: 'm' };
   }
 
-  // Note hints
-  if (/\b\d+\s*c\b|\bcumilla\b|\bcomilla\b/i.test(strNote)) {
+  // Note hints: require explicit suffixed order ID or branch-dispatch phrasing
+  // (avoid bare city/neighborhood names that commonly appear in customer delivery addresses)
+  if (
+    /\b\d+\s*c\b/i.test(strNote) ||
+    /(?:from|sent\s+from|dispatch(?:ed)?\s+from|branch|outlet|pos|split)\s*[:\-]?\s*(?:cumilla|comilla)\b/i.test(strNote) ||
+    /\b(?:cumilla|comilla)\s+(?:branch|outlet|pos|dispatch|split)\b/i.test(strNote)
+  ) {
     return { branch: 'Cumilla Branch', suffix: 'c' };
   }
-  if (/\b\d+\s*w\b|\bwari\b/i.test(strNote)) {
+  if (
+    /\b\d+\s*w\b/i.test(strNote) ||
+    /(?:from|sent\s+from|dispatch(?:ed)?\s+from|branch|outlet|pos|split)\s*[:\-]?\s*wari\b/i.test(strNote) ||
+    /\bwari\s+(?:branch|outlet|pos|dispatch|split)\b/i.test(strNote)
+  ) {
     return { branch: 'Wari Branch', suffix: 'w' };
   }
-  if (/\b\d+\s*s\b|\bsylhet\b/i.test(strNote)) {
+  if (
+    /\b\d+\s*s\b/i.test(strNote) ||
+    /(?:from|sent\s+from|dispatch(?:ed)?\s+from|branch|outlet|pos|split)\s*[:\-]?\s*sylhet\b/i.test(strNote) ||
+    /\bsylhet\s+(?:branch|outlet|pos|dispatch|split)\b/i.test(strNote)
+  ) {
     return { branch: 'Sylhet Branch', suffix: 's' };
   }
-  if (/\b\d+\s*m\b|\bmirpur\b/i.test(strNote)) {
+  if (
+    /\b\d+\s*m\b/i.test(strNote) ||
+    /(?:from|sent\s+from|dispatch(?:ed)?\s+from|branch|outlet|pos|split)\s*[:\-]?\s*mirpur\b/i.test(strNote) ||
+    /\bmirpur\s+(?:branch|outlet|pos|dispatch|split)\b/i.test(strNote)
+  ) {
     return { branch: 'Mirpur Outlet POS', suffix: 'm' };
   }
 
@@ -89,8 +106,8 @@ export function cleanPhoneNumber(raw: unknown): string {
 export function hasMultiParcelSuffix(note: unknown): boolean {
   if (!note) return false;
   const str = String(note).trim();
-  if (/\b\d+\s*[wcs]\b/i.test(str)) return true;
-  if (/order\s*id\s*\d+\s*[wcs]\b/i.test(str)) return true;
+  if (/\b\d+\s*[wcsm]\b/i.test(str)) return true;
+  if (/order\s*id\s*\d+\s*[wcsm]\b/i.test(str)) return true;
   return false;
 }
 
@@ -160,6 +177,7 @@ export function detectWordPressAndWebhookMarks(
   isReturn: boolean;
   isExchange: boolean;
   isCancelled: boolean;
+  isInTransit: boolean;
   isPaidReturn: boolean;
   collectedAmount: number;
   source: string;
@@ -178,6 +196,7 @@ export function detectWordPressAndWebhookMarks(
             isReturn: false,
             isExchange: false,
             isCancelled: false,
+            isInTransit: false,
             isPaidReturn: false,
             collectedAmount: webhook.collectedAmount || 0,
             source: 'webhook',
@@ -189,7 +208,20 @@ export function detectWordPressAndWebhookMarks(
             isReturn: true,
             isExchange: false,
             isCancelled: false,
+            isInTransit: false,
             isPaidReturn: webhook.collectedAmount > 0,
+            collectedAmount: webhook.collectedAmount || 0,
+            source: 'webhook',
+          };
+        }
+        if (webhook.normalizedStatus === 'In-Transit') {
+          return {
+            isPartial: false,
+            isReturn: false,
+            isExchange: false,
+            isCancelled: false,
+            isInTransit: true,
+            isPaidReturn: false,
             collectedAmount: webhook.collectedAmount || 0,
             source: 'webhook',
           };
@@ -206,8 +238,13 @@ export function detectWordPressAndWebhookMarks(
   let isExchange = false;
   let isPaidReturn = false;
   let isCancelled = false;
+  let hasExplicitInTransit = false;
+  let hasExplicitDelivered = false;
   let collectedAmount = 0;
   let source = '';
+
+  const UNSETTLED_STATUS_REGEX =
+    /^(processing|on-hold|on hold|on_hold|hold|waiting|pending|shipped|in transit|in-transit|dispatched|picked|pickup requested|pickup_requested|assigned for delivery|at sorting hub|out for delivery|ready to ship)$/i;
 
   for (const r of items) {
     if (r.isPartialFromWp) isPartial = true;
@@ -215,6 +252,7 @@ export function detectWordPressAndWebhookMarks(
     if (r.isExchangeFromWp) isExchange = true;
     if (r.isPaidReturnFromWp) isPaidReturn = true;
     if (r.isCancelledFromWp || r.wpDeliveryStatus === 'Cancelled') isCancelled = true;
+    if (r.wpDeliveryStatus === 'Delivered') hasExplicitDelivered = true;
 
     const rCollected = parseFloat(String(r.pathaoCollectedAmount || r['Pathao Collected Amount'] || r['ptc_collected_amount'] || 0)) || 0;
     if (rCollected > 0 && rCollected > collectedAmount) {
@@ -228,7 +266,8 @@ export function detectWordPressAndWebhookMarks(
     // Also check raw string columns for files or unformatted rows
     const statusCol = String(r['Delivery Status'] || r.status || r['Order Status'] || '').toLowerCase().trim();
     const cleanStatus = statusCol.replace(/^wc-/, '');
-    const pathaoStatus = String(r['Pathao Status'] || r.pathaoStatus || '').toLowerCase().trim();
+    const rawWc = String(r.rawWcStatus || r.wc_status || r.wcStatus || '').toLowerCase().trim().replace(/^wc-/, '');
+    const pathaoStatus = String(r['Pathao Status'] || r.pathaoStatus || r.pathaoPluginStatus || '').toLowerCase().trim();
     const substatus = String(r.Substatus || r.substatus || '').toLowerCase().trim();
 
     if (cleanStatus.includes('partial') || pathaoStatus.includes('partial') || substatus.includes('partial')) {
@@ -264,6 +303,27 @@ export function detectWordPressAndWebhookMarks(
     ) {
       isCancelled = true;
       if (!source) source = 'status_column';
+    } else {
+      if (
+        cleanStatus === 'delivered' ||
+        cleanStatus === 'completed' ||
+        rawWc === 'completed' ||
+        rawWc === 'delivered' ||
+        pathaoStatus === 'delivered'
+      ) {
+        hasExplicitDelivered = true;
+      } else if (
+        UNSETTLED_STATUS_REGEX.test(cleanStatus) ||
+        UNSETTLED_STATUS_REGEX.test(rawWc) ||
+        UNSETTLED_STATUS_REGEX.test(pathaoStatus) ||
+        pathaoStatus.includes('transit') ||
+        pathaoStatus.includes('sorting') ||
+        pathaoStatus.includes('pickup') ||
+        pathaoStatus.includes('assigned')
+      ) {
+        hasExplicitInTransit = true;
+        if (!source) source = 'status_column';
+      }
     }
   }
 
@@ -271,11 +331,20 @@ export function detectWordPressAndWebhookMarks(
     isPaidReturn = true;
   }
 
+  const isInTransit =
+    !isPartial &&
+    !isReturn &&
+    !isExchange &&
+    !isCancelled &&
+    !hasExplicitDelivered &&
+    hasExplicitInTransit;
+
   return {
     isPartial,
     isReturn,
     isExchange,
     isCancelled,
+    isInTransit,
     isPaidReturn,
     collectedAmount,
     source,

@@ -4,6 +4,7 @@ import path from 'path';
 import os from 'os';
 import { RawOrderRow } from '@/types';
 import { DEEN_ORDER_PARQUET_FIELDS, orderRowToParquetRecord } from '@/lib/parquet/parquetSchema';
+import { getConfiguredDataDir } from '@/lib/server/dataDir';
 
 export interface ParquetWriterOptions {
   compression?: 'SNAPPY' | 'GZIP' | 'UNCOMPRESSED';
@@ -26,13 +27,29 @@ export interface PartitionStatsResult {
 
 /**
  * Returns the absolute directory where monthly Parquet partitions are stored on the server.
+ * Uses DATA_DIR when configured (e.g. /var/data on Render Persistent Disk), falling back to
+ * ./data/lakehouse/partitions locally or os.tmpdir() if unwritable.
  */
 export function getLakehousePartitionsDir(): string {
-  const dir = path.join(process.cwd(), 'data', 'lakehouse', 'partitions');
-  if (!fs.existsSync(dir)) {
-    fs.mkdirSync(dir, { recursive: true });
+  const customDataDir = (process.env.DATA_DIR || '').trim();
+  const candidates = [
+    customDataDir ? path.join(getConfiguredDataDir(), 'lakehouse', 'partitions') : path.join(process.cwd(), 'data', 'lakehouse', 'partitions'),
+    path.join(process.cwd(), 'data', 'lakehouse', 'partitions'),
+    path.join(os.tmpdir(), 'deen-lakehouse-partitions'),
+  ];
+
+  for (const dir of candidates) {
+    try {
+      if (!fs.existsSync(dir)) {
+        fs.mkdirSync(dir, { recursive: true });
+      }
+      fs.accessSync(dir, fs.constants.W_OK);
+      return dir;
+    } catch {
+      // Fallback to next candidate
+    }
   }
-  return dir;
+  return os.tmpdir();
 }
 
 /**

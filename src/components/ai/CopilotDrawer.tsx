@@ -829,7 +829,7 @@ export function CopilotDrawer({
           }}
           className="p-3.5 border-t border-slate-200 dark:border-deepBlack-border bg-white dark:bg-deepBlack-card flex items-center gap-2 shadow-sm"
         >
-          <input
+          <input aria-label="Ask DEEN AI Copilot"
             type="text"
             placeholder="Ask anything about your sales, returns, linehaul territory, or SKU costs..."
             value={inputQuery}

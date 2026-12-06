@@ -107,10 +107,11 @@ export async function GET(req: Request): Promise<Response> {
 }
 
 export async function OPTIONS(): Promise<Response> {
+  const allowedOrigin = process.env.MCP_ALLOWED_ORIGIN || '*';
   return new Response(null, {
     status: 204,
     headers: {
-      'Access-Control-Allow-Origin': '*',
+      'Access-Control-Allow-Origin': allowedOrigin,
       'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
       'Access-Control-Allow-Headers': 'Authorization, Content-Type, Accept',
     },

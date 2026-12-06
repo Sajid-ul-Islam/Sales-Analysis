@@ -153,7 +153,7 @@ export function OutletDispatchTab({ orders, summary: _summary }: OutletDispatchT
             isDelivered,
             isReturned,
             isPaidReturn,
-            isExchange,
+            isExchange: Boolean(isExchange),
             isPartial
           });
         } else {
@@ -1150,7 +1150,7 @@ export function OutletDispatchTab({ orders, summary: _summary }: OutletDispatchT
               {/* Outlet Selector Dropdown */}
               <div className="flex items-center gap-1.5">
                 <span className="text-xs text-slate-600 dark:text-slate-400 font-medium">Outlet:</span>
-                <select
+                <select aria-label="Filter by outlet branch"
                   value={selectedOutletFilter}
                   onChange={(e) => {
                     setSelectedOutletFilter(e.target.value);
@@ -1170,7 +1170,7 @@ export function OutletDispatchTab({ orders, summary: _summary }: OutletDispatchT
               {/* Status Filter Dropdown */}
               <div className="flex items-center gap-1.5">
                 <span className="text-xs text-slate-600 dark:text-slate-400 font-medium">Status:</span>
-                <select
+                <select aria-label="Filter by delivery status"
                   value={statusFilter}
                   onChange={(e) => {
                     setStatusFilter(e.target.value);
@@ -1190,7 +1190,7 @@ export function OutletDispatchTab({ orders, summary: _summary }: OutletDispatchT
             {/* Search Box */}
             <div className="relative w-full md:w-64">
               <Search className="w-3.5 h-3.5 text-slate-400 dark:text-slate-500 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-              <input
+              <input aria-label="Search Parcel / Order ID, SKU, customer"
                 type="text"
                 value={searchTerm}
                 onChange={(e) => {

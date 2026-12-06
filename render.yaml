@@ -7,6 +7,7 @@ services:
     branch: main
     buildCommand: npm install && npm run build
     startCommand: npm start
+    healthCheckPath: /api/sync/woocommerce/webhook
     envVars:
       - key: NODE_VERSION
         value: 20
@@ -14,8 +15,10 @@ services:
         value: "1"
       - key: TZ
         value: Asia/Dhaka
+      # Set DATA_DIR=/var/data when upgraded to a Render Starter+ plan with a Persistent Disk mounted at /var/data.
+      # On Render Free plan (no persistent disk), default writable path falls back gracefully to ./src/data or /tmp.
       - key: DATA_DIR
-        value: /var/data
+        value: ""
       - key: SESSION_SECRET
         sync: false
       - key: API_BEARER_TOKEN
@@ -23,6 +26,18 @@ services:
       - key: ADMIN_API_SECRET
         sync: false
       - key: INTERNAL_SYNC_SECRET
+        sync: false
+      - key: CRON_SECRET
+        sync: false
+      - key: MCP_SECRET
+        sync: false
+      - key: MCP_ALLOWED_ORIGIN
+        sync: false
+      - key: WC_WEBHOOK_SECRET
+        sync: false
+      - key: PATHAO_WEBHOOK_SECRET
+        sync: false
+      - key: GEMINI_API_KEY
         sync: false
       - key: AUTH_ADMIN_PASSCODE
         sync: false

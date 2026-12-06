@@ -142,7 +142,7 @@ export function ThemeCustomizerSection({
 
               <div className="flex items-center gap-3">
                 <div className="relative w-12 h-10 rounded-xl overflow-hidden border border-slate-200 dark:border-deepBlack-border shrink-0 cursor-pointer shadow-2xs">
-                  <input
+                  <input aria-label="Primary brand color picker"
                     type="color"
                     value={tempHex}
                     onChange={(e) => onCustomHexChange(e.target.value)}
@@ -150,7 +150,7 @@ export function ThemeCustomizerSection({
                   />
                 </div>
                 <div className="flex-1 relative">
-                  <input
+                  <input aria-label="Primary brand color hex"
                     type="text"
                     value={tempHex}
                     onChange={(e) => onCustomHexChange(e.target.value)}
@@ -204,7 +204,7 @@ export function ThemeCustomizerSection({
                   <span className="text-xs font-medium text-slate-800 dark:text-slate-200 block">Show Mini Donut Meters</span>
                   <span className="text-[11px] text-slate-600 dark:text-slate-400">Render SVG circular meters inside KPI cards</span>
                 </div>
-                <input
+                <input aria-label="Show KPI donut visual meters"
                   type="checkbox"
                   checked={themeSettings.showDonutMeters}
                   onChange={() => onToggleOption('showDonutMeters')}

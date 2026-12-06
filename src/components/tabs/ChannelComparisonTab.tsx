@@ -346,7 +346,7 @@ export function ChannelComparisonTab({ orders = [] }: ChannelComparisonTabProps)
 
     // 1. Process E-Commerce Delivered Rows
     const deliveredEcom = orders.filter((r) => {
-      const st = r.orderCategory || r.orderDeliveryStatus || r.lineStatus;
+      const st = String(r.orderCategory || r.orderDeliveryStatus || r.lineStatus || '');
       return st === 'DELIVERED' || st === 'Delivered' || r.deliveryStatus === 'Delivered' || r.itemDeliveryStatus === 'Delivered';
     });
 
@@ -743,7 +743,7 @@ export function ChannelComparisonTab({ orders = [] }: ChannelComparisonTabProps)
       ...CHANNELS.map((ch) => ({
         id: ch.key,
         label: ch.shortLabel,
-        count: channelMetrics[ch.key]?.units,
+        count: channelMetrics.find((c) => c.key === ch.key)?.units,
         icon: ch.icon,
       })),
     ];
@@ -755,7 +755,7 @@ export function ChannelComparisonTab({ orders = [] }: ChannelComparisonTabProps)
 
       // Sheet 1: Channels Summary
       const summarySheetData: Record<string, unknown>[] = CHANNELS.map((ch) => {
-        const m = channelMetrics[ch.key];
+        const m = channelMetrics.find((c) => c.key === ch.key);
         return {
           'Channel': ch.label,
           'Terminal': ch.terminal,
@@ -1100,7 +1100,7 @@ export function ChannelComparisonTab({ orders = [] }: ChannelComparisonTabProps)
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="relative flex-1 max-w-xs">
               <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
-              <input
+              <input aria-label="Search categories"
                 type="text"
                 placeholder="Search category..."
                 value={categorySearch}
@@ -1270,7 +1270,7 @@ export function ChannelComparisonTab({ orders = [] }: ChannelComparisonTabProps)
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="relative flex-1 max-w-xs">
               <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
-              <input
+              <input aria-label="Search products"
                 type="text"
                 placeholder="Search products..."
                 value={productSearch}
@@ -1279,7 +1279,7 @@ export function ChannelComparisonTab({ orders = [] }: ChannelComparisonTabProps)
               />
             </div>
             <div className="flex items-center gap-2">
-              <select
+              <select aria-label="Filter by collection line"
                 value={selectedBrandFilter}
                 onChange={(e) => setSelectedBrandFilter(e.target.value as 'ALL' | 'DEEN Select' | 'DEEN Regular')}
                 className="px-2.5 py-1.5 text-xs bg-slate-50 dark:bg-deepBlack-sidebar border border-slate-200 dark:border-deepBlack-border rounded-lg text-slate-800 dark:text-slate-200 font-semibold"

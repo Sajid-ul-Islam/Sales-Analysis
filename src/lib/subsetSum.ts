@@ -92,10 +92,9 @@ export function matchPartialItemsAdvanced(
   addCandidate((collectedCod - insideFee) / 0.99, `1% Courier COD Commission Adjusted (${insideFee} Fee)`);
   addCandidate(collectedCod / 0.99, '1% Courier COD Commission Adjusted (Direct)');
 
-  // 4. Reverse target: If collectedCod actually corresponds to the returned items' cost
-  addCandidate(totalProductCost - (collectedCod - outsideFee), `Reverse Returned Calculation (${outsideFee} Fee)`);
-  addCandidate(totalProductCost - (collectedCod - insideFee), `Reverse Returned Calculation (${insideFee} Fee)`);
-  addCandidate(totalProductCost - collectedCod, 'Reverse Returned Calculation (Direct)');
+  // NOTE: Reverse-complement targets (totalProductCost - collectedCod) are intentionally omitted
+  // because Pathao collectedCod always represents cash collected from the customer for kept items.
+  // Testing complement targets in Pass 1/2 causes discounted orders to invert kept vs. returned SKUs.
 
   let bestSubset: SubsetFound | null = null;
   let bestConfidence: SubsetMatchResult['confidence'] = 'EXACT_MATCH';
@@ -134,9 +133,10 @@ export function matchPartialItemsAdvanced(
   }
 
   // Pass 3: Nearest Discrete Subset Match
-  // Find the closest combination of whole garments to the primary targets (90 TK or 50 TK fee deducted)
+  // Find the closest combination of whole garments using the configured/calculated delivery fee
   if (!bestSubset) {
-    const fallbackTarget = Math.max(0, collectedCod > 90 ? collectedCod - 90 : collectedCod);
+    const primaryFee = calculatedDeliveryFee > 0 ? calculatedDeliveryFee : outsideFee;
+    const fallbackTarget = Math.max(0, collectedCod > primaryFee ? collectedCod - primaryFee : collectedCod);
     const closest = findClosestDiscreteSubset(units, fallbackTarget);
     bestSubset = closest;
     bestConfidence = 'CLOSEST_DISCRETE_MATCH';

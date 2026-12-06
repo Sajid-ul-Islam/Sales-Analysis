@@ -151,7 +151,7 @@ export function CommandPaletteModal({
       subtitle: 'Analyze today sales, delivery telemetry, or returns with AI',
       badge: 'DEEN AI',
       badgeColor: 'bg-orange-50 text-orange-600 border-orange-200 dark:bg-orange-950/40 dark:text-orange-300 dark:border-orange-900/60',
-      icon: <Sparkles className="w-4 h-4 text-orange-500 animate-pulse" />,
+      icon: <Sparkles className="w-4 h-4 text-orange-500" />,
       action: () => {
         onClose();
         onToggleCopilot?.();
@@ -617,7 +617,7 @@ export function CommandPaletteModal({
         subtitle: `Ask AI Copilot to analyze "${query.trim()}" with live orders, returns, and delivery telemetry`,
         badge: 'Ask AI ↵',
         badgeColor: 'bg-primary text-white border-primary-dark shadow-xs',
-        icon: <Sparkles className="w-4 h-4 text-primary animate-pulse" />,
+        icon: <Sparkles className="w-4 h-4 text-primary" />,
         action: () => {
           onClose();
           onToggleCopilot?.(query.trim());
@@ -691,7 +691,7 @@ export function CommandPaletteModal({
         {/* Top Search Input Box */}
         <div className="p-3.5 sm:p-4 border-b border-slate-200 dark:border-deepBlack-border flex items-center gap-3 bg-slate-50/50 dark:bg-deepBlack-sidebar">
           <Search className="w-5 h-5 text-slate-400 dark:text-slate-500 shrink-0" />
-          <input
+          <input aria-label="Search orders, SKUs, tabs, or ask AI Copilot"
             ref={inputRef}
             type="text"
             role="combobox"

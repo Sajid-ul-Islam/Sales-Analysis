@@ -219,7 +219,7 @@ export function CustomerRiskTab({ profiles }: CustomerRiskTabProps) {
         <div className="flex items-center gap-3 w-full md:w-auto flex-1">
           <div className="relative flex-1 max-w-md">
             <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
-            <input
+            <input aria-label="Search phone number or customer name"
               type="text"
               placeholder="Search phone number or customer name..."
               value={searchTerm}
@@ -229,7 +229,7 @@ export function CustomerRiskTab({ profiles }: CustomerRiskTabProps) {
           </div>
 
           <div className="flex items-center gap-2">
-            <select
+            <select aria-label="Filter by customer risk tier"
               value={riskFilter}
               onChange={(e) => setRiskFilter(e.target.value as 'ALL' | 'HIGH_RISK' | 'MEDIUM' | 'LOW')}
               className="bg-slate-50 dark:bg-deepBlack-sidebar border border-slate-200 dark:border-deepBlack-border rounded-xl px-3 py-2 text-xs text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary focus:bg-white dark:focus:bg-deepBlack-canvas transition-all"
@@ -240,7 +240,7 @@ export function CustomerRiskTab({ profiles }: CustomerRiskTabProps) {
               <option value="LOW">Low Risk (Verified) Only</option>
             </select>
 
-            <select
+            <select aria-label="Filter by minimum order count"
               value={minOrdersFilter}
               onChange={(e) => setMinOrdersFilter(Number(e.target.value))}
               className="bg-slate-50 dark:bg-deepBlack-sidebar border border-slate-200 dark:border-deepBlack-border rounded-xl px-3 py-2 text-xs text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary focus:bg-white dark:focus:bg-deepBlack-canvas transition-all"

@@ -356,7 +356,7 @@ export function MarketingAnalyticsTab({
             </p>
 
             <div className="flex flex-col sm:flex-row gap-2">
-              <input
+              <input aria-label="Meta Ads access token"
                 type="text"
                 placeholder="Paste fresh Meta access token (starts with EAAB... or EAAZ...)"
                 value={customToken}

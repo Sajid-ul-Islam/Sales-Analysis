@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { validateApiRequest } from '@/lib/auth/apiAuth';
+import { lakehouseExportPostSchema } from '@/lib/validation/apiSchemas';
 import { ordersToParquetBuffer } from '@/lib/server/parquetWriter';
 import { RawOrderRow } from '@/types';
 
@@ -11,13 +12,16 @@ export async function POST(req: NextRequest | Request) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
   }
 
-  const body = await req.json().catch(() => null);
-  if (!body || !Array.isArray(body.orders)) {
+  const rawBody = await req.json().catch(() => null);
+  const parsed = lakehouseExportPostSchema.safeParse(rawBody);
+  if (!parsed.success) {
     return NextResponse.json({ error: 'Body must include "orders" array' }, { status: 400 });
   }
 
-  const orders = body.orders as RawOrderRow[];
-  const rawFilename = String(body.filename || 'deen_orders_export.parquet').trim();
+  const orders = parsed.data.orders as RawOrderRow[];
+  const rawFilename = (parsed.data.filename || 'deen_orders_export.parquet')
+    .replace(/[^a-zA-Z0-9._-]/g, '_')
+    .trim() || 'deen_orders_export.parquet';
   const safeFilename = rawFilename.endsWith('.parquet') ? rawFilename : `${rawFilename}.parquet`;
 
   try {

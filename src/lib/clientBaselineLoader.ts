@@ -27,7 +27,7 @@ function recordLastSyncTimestamp(iso?: string): void {
 export interface BaselineLoaderCallbacks {
   forceBypassCache: boolean;
   dateScope: DateScope;
-  customDateRange: CustomDateRange;
+  customDateRange?: CustomDateRange;
   excludeAugust: boolean;
   excludePOS: boolean;
   applySampling: <T extends DatasetSnapshot>(ds: T) => T;

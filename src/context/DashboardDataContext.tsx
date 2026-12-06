@@ -11,7 +11,7 @@ import React, {
 } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
 import type { ReconciliationResult } from '@/lib/reconciliationEngine';
-import { loadSavedThemeSettings, saveThemeSettings, applyThemeToDocument, BackgroundStyleId } from '@/lib/themeManager';
+import { loadSavedThemeSettings, applyThemeToDocument } from '@/lib/themeManager';
 import { loadAppSettings } from '@/lib/settingsStore';
 import {
   DateScope,
@@ -89,8 +89,6 @@ export interface DashboardDataContextValue {
   setPartialFile: React.Dispatch<React.SetStateAction<File | null>>;
   exchangeFile: File | null;
   setExchangeFile: React.Dispatch<React.SetStateAction<File | null>>;
-  mobileMenuOpen: boolean;
-  setMobileMenuOpen: React.Dispatch<React.SetStateAction<boolean>>;
   isSessionRecoveryOpen: boolean;
   setIsSessionRecoveryOpen: React.Dispatch<React.SetStateAction<boolean>>;
   celebrationModalData: CelebrationModalState;
@@ -99,10 +97,6 @@ export interface DashboardDataContextValue {
   customDateRange: CustomDateRange | undefined;
   dateFilterResult: DateFilterResult;
   handleDateScopeChange: (range: DateScope, customRange?: CustomDateRange) => Promise<void>;
-  isWeekComparisonOpen: boolean;
-  setIsWeekComparisonOpen: React.Dispatch<React.SetStateAction<boolean>>;
-  comparisonMode: 'week' | 'month';
-  setComparisonMode: React.Dispatch<React.SetStateAction<'week' | 'month'>>;
   rawOrders: RawOrderRow[];
   setRawOrders: React.Dispatch<React.SetStateAction<RawOrderRow[]>>;
   rawPathaoDelivery: RawOrderRow[];
@@ -128,21 +122,6 @@ export interface DashboardDataContextValue {
   statusMessage: string | null;
   setStatusMessage: React.Dispatch<React.SetStateAction<string | null>>;
   result: ReconciliationResult | null;
-  isCopilotOpen: boolean;
-  setIsCopilotOpen: React.Dispatch<React.SetStateAction<boolean>>;
-  copilotInitialQuery: string;
-  setCopilotInitialQuery: React.Dispatch<React.SetStateAction<string>>;
-  handleOpenCopilot: (initialQuery?: string) => void;
-  isCommandPaletteOpen: boolean;
-  setIsCommandPaletteOpen: React.Dispatch<React.SetStateAction<boolean>>;
-  isNotificationCenterOpen: boolean;
-  setIsNotificationCenterOpen: React.Dispatch<React.SetStateAction<boolean>>;
-  notificationCount: number;
-  setNotificationCount: React.Dispatch<React.SetStateAction<number>>;
-  isDarkMode: boolean;
-  handleToggleTheme: () => void;
-  isSidebarCollapsed: boolean;
-  handleToggleSidebarCollapse: () => void;
   insideDeliveryFee: number;
   setInsideDeliveryFee: React.Dispatch<React.SetStateAction<number>>;
   outsideDeliveryFee: number;
@@ -219,7 +198,6 @@ export function DashboardDataProvider({ children }: { children: React.ReactNode 
   const [returnFile, setReturnFile] = useState<File | null>(null);
   const [partialFile, setPartialFile] = useState<File | null>(null);
   const [exchangeFile, setExchangeFile] = useState<File | null>(null);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isSessionRecoveryOpen, setIsSessionRecoveryOpen] = useState(false);
   const [celebrationModalData, setCelebrationModalData] = useState<CelebrationModalState>({
     isOpen: false,
@@ -231,8 +209,6 @@ export function DashboardDataProvider({ children }: { children: React.ReactNode 
 
   const [dateScope, setDateScope] = useState<DateScope>('30d');
   const [customDateRange, setCustomDateRange] = useState<CustomDateRange | undefined>(undefined);
-  const [isWeekComparisonOpen, setIsWeekComparisonOpen] = useState(false);
-  const [comparisonMode, setComparisonMode] = useState<'week' | 'month'>('week');
 
   const [rawOrders, setRawOrders] = useState<RawOrderRow[]>([]);
   const [rawPathaoDelivery, setRawPathaoDelivery] = useState<RawOrderRow[]>([]);
@@ -257,13 +233,6 @@ export function DashboardDataProvider({ children }: { children: React.ReactNode 
   const [statusMessage, setStatusMessage] = useState<string | null>(null);
 
   const [result, setResult] = useState<ReconciliationResult | null>(null);
-  const [isCopilotOpen, setIsCopilotOpen] = useState(false);
-  const [copilotInitialQuery, setCopilotInitialQuery] = useState<string>('');
-  const [isCommandPaletteOpen, setIsCommandPaletteOpen] = useState(false);
-  const [isNotificationCenterOpen, setIsNotificationCenterOpen] = useState(false);
-  const [notificationCount, setNotificationCount] = useState(0);
-  const [isDarkMode, setIsDarkMode] = useState(false);
-  const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
 
   const [insideDeliveryFee, setInsideDeliveryFee] = useState<number>(50);
   const [outsideDeliveryFee, setOutsideDeliveryFee] = useState<number>(90);
@@ -373,13 +342,6 @@ export function DashboardDataProvider({ children }: { children: React.ReactNode 
     return () => clearTimeout(timer);
   }, [statusMessage]);
 
-  const handleOpenCopilot = useCallback((initialQuery?: string) => {
-    if (initialQuery) {
-      setCopilotInitialQuery(initialQuery);
-    }
-    setIsCopilotOpen(true);
-  }, []);
-
   const handleRealtimeEvent = useCallback((event: SyncEvent) => {
     dispatchSyncNotification({
       type: event.source === 'woocommerce' ? 'orders_synced' : 'courier_updated',
@@ -394,65 +356,6 @@ export function DashboardDataProvider({ children }: { children: React.ReactNode 
     enabled: isDashboardRoute,
     onEvent: handleRealtimeEvent,
   });
-
-  useEffect(() => {
-    if (typeof window === 'undefined') return;
-    try {
-      const savedCollapsed = localStorage.getItem('deen_sidebar_collapsed');
-      if (savedCollapsed !== null) {
-        setIsSidebarCollapsed(savedCollapsed === 'true');
-      }
-    } catch {}
-
-    const savedTheme = loadSavedThemeSettings();
-    const isDark =
-      document.documentElement.classList.contains('dark') ||
-      document.body.classList.contains('dark-canvas') ||
-      savedTheme.backgroundId === 'dark-canvas' ||
-      Boolean(savedTheme.darkModeCanvas);
-    setIsDarkMode(isDark);
-
-    const handler = (e: Event) => {
-      const ce = e as CustomEvent<{ isDark?: boolean }>;
-      if (ce.detail?.isDark !== undefined) {
-        setIsDarkMode(ce.detail.isDark);
-      }
-    };
-    window.addEventListener('deen-theme-changed', handler);
-    return () => window.removeEventListener('deen-theme-changed', handler);
-  }, []);
-
-  const handleToggleSidebarCollapse = useCallback(() => {
-    setIsSidebarCollapsed((prev) => {
-      const next = !prev;
-      try {
-        localStorage.setItem('deen_sidebar_collapsed', String(next));
-      } catch {}
-      return next;
-    });
-  }, []);
-
-  const handleToggleTheme = useCallback(() => {
-    const nextMode = !isDarkMode;
-    setIsDarkMode(nextMode);
-    if (typeof window !== 'undefined') {
-      const saved = loadSavedThemeSettings();
-      const updated = {
-        ...saved,
-        backgroundId: (nextMode ? 'dark-canvas' : 'super-white') as BackgroundStyleId,
-        darkModeCanvas: nextMode,
-      };
-      saveThemeSettings(updated);
-      if (nextMode) {
-        document.documentElement.classList.add('dark');
-        document.body.classList.add('dark-canvas');
-      } else {
-        document.documentElement.classList.remove('dark');
-        document.body.classList.remove('dark-canvas');
-      }
-      window.dispatchEvent(new CustomEvent('deen-theme-changed', { detail: { isDark: nextMode } }));
-    }
-  }, [isDarkMode]);
 
   const computeReconciliation = useCallback(
     async (
@@ -1174,7 +1077,7 @@ export function DashboardDataProvider({ children }: { children: React.ReactNode 
           setRawReturns(uploadedDataset.returns);
           setRawPartials(uploadedDataset.partials);
           setRawExchanges(uploadedDataset.exchanges);
-          setDataSourceName(uploadedDataset.sourceName);
+          setDataSourceName(uploadedDataset.sourceName || '📁 Uploaded Spreadsheets');
           computeReconciliation(
             uploadedDataset.orders,
             uploadedDataset.returns,
@@ -1194,7 +1097,7 @@ export function DashboardDataProvider({ children }: { children: React.ReactNode 
         setRawReturns(cloudApiDataset.returns);
         setRawPartials(cloudApiDataset.partials);
         setRawExchanges(cloudApiDataset.exchanges);
-        setDataSourceName(cloudApiDataset.sourceName);
+        setDataSourceName(cloudApiDataset.sourceName || '☁️ Live Cloud API');
         computeReconciliation(
           cloudApiDataset.orders,
           cloudApiDataset.returns,
@@ -1297,105 +1200,142 @@ export function DashboardDataProvider({ children }: { children: React.ReactNode 
     }
   }, [result, dataProvenance]);
 
-  const value: DashboardDataContextValue = {
-    isDashboardRoute,
-    activeTab,
-    handleSelectTab,
-    handleKpiCardClick,
-    ledgerStatusFilter,
-    setLedgerStatusFilter,
-    ledgerTerritoryFilter,
-    setLedgerTerritoryFilter,
-    orderFiles,
-    setOrderFiles,
-    pathaoDeliveryFile,
-    setPathaoDeliveryFile,
-    returnFile,
-    setReturnFile,
-    partialFile,
-    setPartialFile,
-    exchangeFile,
-    setExchangeFile,
-    mobileMenuOpen,
-    setMobileMenuOpen,
-    isSessionRecoveryOpen,
-    setIsSessionRecoveryOpen,
-    celebrationModalData,
-    setCelebrationModalData,
-    dateScope,
-    customDateRange,
-    dateFilterResult,
-    handleDateScopeChange,
-    isWeekComparisonOpen,
-    setIsWeekComparisonOpen,
-    comparisonMode,
-    setComparisonMode,
-    rawOrders,
-    setRawOrders,
-    rawPathaoDelivery,
-    setRawPathaoDelivery,
-    rawReturns,
-    setRawReturns,
-    rawPartials,
-    setRawPartials,
-    rawExchanges,
-    setRawExchanges,
-    excludeAugust,
-    handleToggleExcludeAugust,
-    excludePOS,
-    handleToggleExcludePOS,
-    dataSourceMode,
-    uploadedDataset,
-    cloudApiDataset,
-    dataSourceName,
-    dataProvenance,
-    isProcessing,
-    setIsProcessing,
-    initialLoading,
-    statusMessage,
-    setStatusMessage,
-    result,
-    isCopilotOpen,
-    setIsCopilotOpen,
-    copilotInitialQuery,
-    setCopilotInitialQuery,
-    handleOpenCopilot,
-    isCommandPaletteOpen,
-    setIsCommandPaletteOpen,
-    isNotificationCenterOpen,
-    setIsNotificationCenterOpen,
-    notificationCount,
-    setNotificationCount,
-    isDarkMode,
-    handleToggleTheme,
-    isSidebarCollapsed,
-    handleToggleSidebarCollapse,
-    insideDeliveryFee,
-    setInsideDeliveryFee,
-    outsideDeliveryFee,
-    setOutsideDeliveryFee,
-    packagingCost,
-    setPackagingCost,
-    cogsPercent,
-    setCogsPercent,
-    exactTolerance,
-    setExactTolerance,
-    metaAdCost,
-    setMetaAdCost,
-    computeReconciliation,
-    handleResetBaseline,
-    handleProcessUploadedFiles,
-    handleLiveSyncData,
-    handleSyncWooCommerceForScope,
-    handleRefreshLiveData,
-    handleLoadFullDataset,
-    handleSwitchDataSource,
-    handleApplyAgenticAction,
-    handleClearAiTags,
-    handleExport,
-    handleExportMonthlyNetSales,
-    realtimeSync,
-  };
+  const value = useMemo<DashboardDataContextValue>(
+    () => ({
+      isDashboardRoute,
+      activeTab,
+      handleSelectTab,
+      handleKpiCardClick,
+      ledgerStatusFilter,
+      setLedgerStatusFilter,
+      ledgerTerritoryFilter,
+      setLedgerTerritoryFilter,
+      orderFiles,
+      setOrderFiles,
+      pathaoDeliveryFile,
+      setPathaoDeliveryFile,
+      returnFile,
+      setReturnFile,
+      partialFile,
+      setPartialFile,
+      exchangeFile,
+      setExchangeFile,
+      isSessionRecoveryOpen,
+      setIsSessionRecoveryOpen,
+      celebrationModalData,
+      setCelebrationModalData,
+      dateScope,
+      customDateRange,
+      dateFilterResult,
+      handleDateScopeChange,
+      rawOrders,
+      setRawOrders,
+      rawPathaoDelivery,
+      setRawPathaoDelivery,
+      rawReturns,
+      setRawReturns,
+      rawPartials,
+      setRawPartials,
+      rawExchanges,
+      setRawExchanges,
+      excludeAugust,
+      handleToggleExcludeAugust,
+      excludePOS,
+      handleToggleExcludePOS,
+      dataSourceMode,
+      uploadedDataset,
+      cloudApiDataset,
+      dataSourceName,
+      dataProvenance,
+      isProcessing,
+      setIsProcessing,
+      initialLoading,
+      statusMessage,
+      setStatusMessage,
+      result,
+      insideDeliveryFee,
+      setInsideDeliveryFee,
+      outsideDeliveryFee,
+      setOutsideDeliveryFee,
+      packagingCost,
+      setPackagingCost,
+      cogsPercent,
+      setCogsPercent,
+      exactTolerance,
+      setExactTolerance,
+      metaAdCost,
+      setMetaAdCost,
+      computeReconciliation,
+      handleResetBaseline,
+      handleProcessUploadedFiles,
+      handleLiveSyncData,
+      handleSyncWooCommerceForScope,
+      handleRefreshLiveData,
+      handleLoadFullDataset,
+      handleSwitchDataSource,
+      handleApplyAgenticAction,
+      handleClearAiTags,
+      handleExport,
+      handleExportMonthlyNetSales,
+      realtimeSync,
+    }),
+    [
+      isDashboardRoute,
+      activeTab,
+      handleSelectTab,
+      handleKpiCardClick,
+      ledgerStatusFilter,
+      ledgerTerritoryFilter,
+      orderFiles,
+      pathaoDeliveryFile,
+      returnFile,
+      partialFile,
+      exchangeFile,
+      isSessionRecoveryOpen,
+      celebrationModalData,
+      dateScope,
+      customDateRange,
+      dateFilterResult,
+      handleDateScopeChange,
+      rawOrders,
+      rawPathaoDelivery,
+      rawReturns,
+      rawPartials,
+      rawExchanges,
+      excludeAugust,
+      handleToggleExcludeAugust,
+      excludePOS,
+      handleToggleExcludePOS,
+      dataSourceMode,
+      uploadedDataset,
+      cloudApiDataset,
+      dataSourceName,
+      dataProvenance,
+      isProcessing,
+      initialLoading,
+      statusMessage,
+      result,
+      insideDeliveryFee,
+      outsideDeliveryFee,
+      packagingCost,
+      cogsPercent,
+      exactTolerance,
+      metaAdCost,
+      computeReconciliation,
+      handleResetBaseline,
+      handleProcessUploadedFiles,
+      handleLiveSyncData,
+      handleSyncWooCommerceForScope,
+      handleRefreshLiveData,
+      handleLoadFullDataset,
+      handleSwitchDataSource,
+      handleApplyAgenticAction,
+      handleClearAiTags,
+      handleExport,
+      handleExportMonthlyNetSales,
+      realtimeSync,
+    ]
+  );
 
   return <DashboardDataContext.Provider value={value}>{children}</DashboardDataContext.Provider>;
 }

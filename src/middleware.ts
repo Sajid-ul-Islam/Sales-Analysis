@@ -21,7 +21,7 @@ export async function middleware(req: NextRequest) {
   if (
     pathname.startsWith('/_next') ||
     pathname.startsWith('/static') ||
-    pathname.includes('.') // Static files: .png, .ico, .css, .js
+    (!pathname.startsWith('/api/') && /\.(?:png|jpg|jpeg|gif|svg|webp|avif|ico|css|js|mjs|woff|woff2|ttf|eot|map|txt|xml|json|webmanifest)$/i.test(pathname)) // Static files only (never bypass /api/* routes containing dots)
   ) {
     return NextResponse.next();
   }

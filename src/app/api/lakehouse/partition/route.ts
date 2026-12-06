@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { validateApiRequest } from '@/lib/auth/apiAuth';
+import { lakehousePartitionPostSchema } from '@/lib/validation/apiSchemas';
 import {
   writeParquetPartitionFile,
   readParquetPartitionFile,
@@ -53,18 +54,22 @@ export async function GET(req: NextRequest | Request) {
 }
 
 export async function POST(req: NextRequest | Request) {
-  const auth = validateApiRequest(req, { requiredRole: 'readonly', allowDemo: true });
+  const auth = validateApiRequest(req, { requiredRole: 'operator', allowDemo: false });
   if (!auth.authenticated) {
-    return NextResponse.json({ error: 'Unauthorized to write partitions' }, { status: 401 });
+    return NextResponse.json({ error: auth.message || 'Unauthorized to write partitions' }, { status: auth.statusCode });
   }
 
-  const body = await req.json().catch(() => null);
-  if (!body || !body.month || !Array.isArray(body.orders)) {
-    return NextResponse.json({ error: 'Body must include "month" and "orders" array' }, { status: 400 });
+  const rawBody = await req.json().catch(() => null);
+  const parsed = lakehousePartitionPostSchema.safeParse(rawBody);
+  if (!parsed.success) {
+    return NextResponse.json(
+      { error: parsed.error.issues[0]?.message || 'Body must include valid "month" (YYYY-MM) and "orders" array' },
+      { status: 400 }
+    );
   }
 
-  const normalizedMonth = String(body.month).replace('_', '-');
-  const orders = body.orders as RawOrderRow[];
+  const normalizedMonth = parsed.data.month.replace('_', '-');
+  const orders = parsed.data.orders as RawOrderRow[];
 
   try {
     const result = await writeParquetPartitionFile(normalizedMonth, orders);

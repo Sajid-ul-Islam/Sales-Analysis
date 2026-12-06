@@ -345,7 +345,7 @@ export function TerritoryTab({ summary: s, orders = [], onSelectOrder: _onSelect
 
           <div className="flex items-center gap-2">
             <div className="relative min-w-[200px]">
-              <input
+              <input aria-label="Search Bangladesh districts"
                 type="text"
                 placeholder="Search district..."
                 value={districtSearch}

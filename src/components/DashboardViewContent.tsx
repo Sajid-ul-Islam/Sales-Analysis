@@ -4,6 +4,7 @@ import React from 'react';
 import dynamic from 'next/dynamic';
 import { TableSkeleton } from '@/components/common/TableSkeleton';
 import { useDashboardData } from '@/context/DashboardDataContext';
+import { useDashboardUIActions } from '@/context/DashboardUIContext';
 import { getClientAuthHeaders } from '@/lib/auth/clientAuth';
 import { useAuth } from '@/context/AuthContext';
 import { ShieldAlert } from 'lucide-react';
@@ -141,8 +142,6 @@ export function DashboardViewContent({ routeTab }: { routeTab?: string }) {
     initialLoading,
     setStatusMessage,
     result,
-    setIsCopilotOpen,
-    setCopilotInitialQuery,
     insideDeliveryFee,
     setInsideDeliveryFee,
     outsideDeliveryFee,
@@ -166,6 +165,7 @@ export function DashboardViewContent({ routeTab }: { routeTab?: string }) {
     handleExport,
     handleExportMonthlyNetSales,
   } = useDashboardData();
+  const { setIsCopilotOpen, setCopilotInitialQuery } = useDashboardUIActions();
 
   const currentTab = routeTab || activeTab;
 
@@ -271,9 +271,9 @@ export function DashboardViewContent({ routeTab }: { routeTab?: string }) {
           onSelectOrder={(_orderId) => {
             handleSelectTab('tabOrders', { statusFilter: 'ALL' });
           }}
-          onRefreshLive={async (fetchedOrders?: RawOrderRow[], provenance?: DataProvenanceInfo) => {
+          onRefreshLive={async (fetchedOrders?: RawOrderRow[], provenance?: unknown) => {
             if (fetchedOrders && fetchedOrders.length > 0) {
-              handleLiveSyncData('orders', fetchedOrders, provenance);
+              handleLiveSyncData('orders', fetchedOrders, provenance as DataProvenanceInfo | undefined);
               return;
             }
             try {

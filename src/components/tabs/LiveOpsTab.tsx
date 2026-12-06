@@ -476,8 +476,21 @@ export function LiveOpsTab({
             });
           return [...incoming, ...older];
         })();
+        const resolvedStats: LiveTerminalStats = data.stats ?? {
+          totalOrders: data.orders.length,
+          totalLineItems: data.orders.length,
+          handedOverCount: 0,
+          handedOverRate: 0,
+          inTransitCount: 0,
+          deliveredCount: 0,
+          returnedCount: 0,
+          pendingPickupCount: 0,
+          untrackedCount: 0,
+          discrepancyCount: (data.discrepancies || []).length,
+          totalCodCollected: 0,
+        };
         setLiveOrders(resolvedOrders);
-        setCourierStats(data.stats);
+        setCourierStats(resolvedStats);
         setDiscrepancies(data.discrepancies || []);
         setWcConnected(!!data.wcConnected);
         setPathaoConnected(!!data.pathaoConnected);
@@ -489,7 +502,7 @@ export function LiveOpsTab({
           DEEN_CACHE_KEYS.LIVE_TERMINAL,
           {
             orders: data.orders,
-            stats: data.stats,
+            stats: resolvedStats,
             discrepancies: data.discrepancies || [],
             wcConnected: !!data.wcConnected,
             pathaoConnected: !!data.pathaoConnected,
@@ -501,8 +514,8 @@ export function LiveOpsTab({
         if (isManual) {
           setSyncStatusMsg(
             data.wcConnected
-              ? `Live Sync Active: ${data.stats.totalOrders} live WooCommerce orders synchronized (${data.orders.length} items, ${data.stats.discrepancyCount} discrepancies).`
-              : `Snapshot Active: ${data.stats.totalOrders} orders loaded (${data.orders.length} items).`
+              ? `Live Sync Active: ${resolvedStats.totalOrders} live WooCommerce orders synchronized (${data.orders.length} items, ${resolvedStats.discrepancyCount} discrepancies).`
+              : `Snapshot Active: ${resolvedStats.totalOrders} orders loaded (${data.orders.length} items).`
           );
         }
 

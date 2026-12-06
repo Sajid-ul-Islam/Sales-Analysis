@@ -131,7 +131,7 @@ export function LiveOpsOrderModal({
             </div>
 
             {/* Discrepancy Alert Banner inside Modal if applicable */}
-            {selectedDetailOrder.hasDiscrepancy && (
+            {Boolean(selectedDetailOrder.hasDiscrepancy) && (
               <div className="p-3.5 bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900/60 rounded-2xl flex items-start gap-3">
                 <AlertTriangle className="w-5 h-5 text-rose-600 dark:text-rose-400 shrink-0 mt-0.5" />
                 <div className="text-xs">
@@ -233,7 +233,7 @@ export function LiveOpsOrderModal({
                     {detectFulfillmentBranch(selectedDetailOrder).branchName}
                   </span>
                 </div>
-                {selectedDetailOrder['Consignment ID'] && (
+                {Boolean(selectedDetailOrder['Consignment ID']) && (
                   <div className="pt-2">
                     <a
                       href={`https://pathao.com/courier/tracking/?consignment_id=${encodeURIComponent(
@@ -293,7 +293,7 @@ export function LiveOpsOrderModal({
                     </div>
                   );
                 })()}
-                {selectedDetailOrder['Order Notes'] && (
+                {Boolean(selectedDetailOrder['Order Notes']) && (
                   <div className="col-span-2 pt-1 border-t border-slate-200/60 dark:border-deepBlack-border">
                     <span className="text-slate-600 dark:text-slate-400 block text-[11px]">Customer Note:</span>
                     <span className="italic text-slate-600 dark:text-slate-300">{String(selectedDetailOrder['Order Notes'] || '')}</span>
@@ -310,7 +310,7 @@ export function LiveOpsOrderModal({
               if (!isHighRisk) return null;
               return (
                 <div className="p-3.5 bg-rose-50 dark:bg-rose-950/40 border border-rose-300 dark:border-rose-800/80 rounded-2xl flex items-start gap-3">
-                  <ShieldAlert className="w-5 h-5 text-rose-600 dark:text-rose-400 shrink-0 mt-0.5 animate-pulse" />
+                  <ShieldAlert className="w-5 h-5 text-rose-600 dark:text-rose-400 shrink-0 mt-0.5" />
                   <div className="text-xs space-y-1">
                     <div className="flex items-center gap-2">
                       <h4 className="font-bold text-rose-900 dark:text-rose-200">

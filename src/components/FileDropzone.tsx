@@ -676,7 +676,7 @@ export function FileDropzone({
       <div className="bg-white dark:bg-deepBlack-card rounded-xl p-4 flex flex-col sm:flex-row items-center justify-between gap-4 border border-slate-200/80 dark:border-deepBlack-border shadow-2xs">
         <div className="flex items-center gap-5 flex-wrap">
           <label className="flex items-center gap-2 cursor-pointer select-none">
-            <input
+            <input aria-label="Exclude August legacy orders"
               type="checkbox"
               checked={excludeAugust}
               onChange={(e) => setExcludeAugust(e.target.checked)}
@@ -685,7 +685,7 @@ export function FileDropzone({
             <span className="text-xs font-semibold text-slate-700 dark:text-slate-300">Exclude August Pre-Period Dates</span>
           </label>
           <label className="flex items-center gap-2 cursor-pointer select-none">
-            <input
+            <input aria-label="Exclude in-store POS register orders"
               type="checkbox"
               checked={excludePOS}
               onChange={(e) => setExcludePOS(e.target.checked)}

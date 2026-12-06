@@ -182,7 +182,7 @@ function LoginForm() {
                 <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-600 dark:text-slate-400">
                   <User className="w-4 h-4" />
                 </div>
-                <input
+                <input aria-label="WordPress staff username or email"
                   type="text"
                   value={wcUsername}
                   onChange={(e) => setWcUsername(e.target.value)}
@@ -203,7 +203,7 @@ function LoginForm() {
                 <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-600 dark:text-slate-400">
                   <Lock className="w-4 h-4" />
                 </div>
-                <input
+                <input aria-label="WordPress staff password"
                   type={showWcPassword ? 'text' : 'password'}
                   value={wcPassword}
                   onChange={(e) => setWcPassword(e.target.value)}
@@ -225,7 +225,7 @@ function LoginForm() {
 
             <div className="flex items-center justify-between text-xs pt-1">
               <label className="flex items-center gap-2 cursor-pointer select-none text-slate-600 dark:text-slate-400 font-medium">
-                <input
+                <input aria-label="Keep session signed in for 30 days"
                   type="checkbox"
                   checked={rememberMe}
                   onChange={(e) => setRememberMe(e.target.checked)}
@@ -266,7 +266,7 @@ function LoginForm() {
                 <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-600 dark:text-slate-400">
                   <KeyRound className="w-4 h-4" />
                 </div>
-                <input
+                <input aria-label="Admin or operator passcode PIN"
                   type={showPasscode ? 'text' : 'password'}
                   value={passcode}
                   onChange={(e) => setPasscode(e.target.value)}

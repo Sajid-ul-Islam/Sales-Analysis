@@ -15,6 +15,8 @@ import { POST as postPredictRisk } from '@/app/api/ai/predict-risk/route';
 import { POST as postReturnDiagnosis } from '@/app/api/ai/after-sales/return-diagnosis/route';
 import { POST as postCourierAudit } from '@/app/api/ai/after-sales/courier-audit/route';
 import { POST as postCustomerLoss } from '@/app/api/ai/after-sales/customer-loss/route';
+import { POST as postCampaigns } from '@/app/api/campaigns/route';
+import { createSessionToken, SESSION_COOKIE_NAME } from '@/lib/auth/session';
 import { resetRateLimits } from '@/lib/auth/rateLimiter';
 
 describe('Strict Route Authentication & RBAC Coverage', () => {
@@ -176,6 +178,50 @@ describe('Strict Route Authentication & RBAC Coverage', () => {
       expect(res.status).toBe(200);
       const data = await res.json();
       expect(data.woocommerce).toBeDefined();
+    });
+
+    it('blocks readonly session cookies from operator write/sync routes (403 Forbidden)', async () => {
+      process.env.SESSION_SECRET = 'test-rbac-readonly-guard-secret-32chars!';
+      const readonlyToken = await createSessionToken({
+        id: 'exec-15',
+        username: 'executive_viewer',
+        displayName: 'Executive Viewer',
+        role: 'readonly',
+        sampleRate: 0.15,
+        authMethod: 'PASSCODE',
+      });
+
+      const syncReq = new NextRequest('http://localhost:3000/api/sync/woocommerce', {
+        method: 'POST',
+        headers: { cookie: `${SESSION_COOKIE_NAME}=${readonlyToken}` },
+        body: JSON.stringify({ perPage: 10 }),
+      });
+      expect((await postSyncWooCommerce(syncReq)).status).toBe(403);
+
+      const campReq = new NextRequest('http://localhost:3000/api/campaigns', {
+        method: 'POST',
+        headers: { cookie: `${SESSION_COOKIE_NAME}=${readonlyToken}` },
+        body: JSON.stringify({ campaign: { id: 'c1', name: 'Test' } }),
+      });
+      expect((await postCampaigns(campReq)).status).toBe(403);
+    });
+
+    it('validates POST /api/campaigns payloads with Zod for authenticated operators', async () => {
+      process.env.API_BEARER_TOKEN = 'test_valid_operator_token';
+      const badReq = new NextRequest('http://localhost:3000/api/campaigns', {
+        method: 'POST',
+        headers: { authorization: 'Bearer test_valid_operator_token', 'content-type': 'application/json' },
+        body: JSON.stringify({ campaign: { id: '', name: '' } }),
+      });
+      expect((await postCampaigns(badReq)).status).toBe(400);
+
+      const okReq = new NextRequest('http://localhost:3000/api/campaigns', {
+        method: 'POST',
+        headers: { authorization: 'Bearer test_valid_operator_token', 'content-type': 'application/json' },
+        body: JSON.stringify({ campaign: { id: 'camp-1', name: 'Winter Promo', status: 'DRAFT', objective: 'SALES' } }),
+      });
+      const okRes = await postCampaigns(okReq);
+      expect(okRes.status).toBe(200);
     });
   });
 });

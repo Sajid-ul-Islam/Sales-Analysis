@@ -3,6 +3,7 @@ import { generateAICompletion } from '@/lib/geminiClient';
 import { RTO_PREDICTION_SYSTEM_PROMPT } from '@/lib/ai/prompts';
 import { validateApiRequest } from '@/lib/auth/apiAuth';
 import { maskCustomerName, maskPhoneNumber, maskAddress } from '@/lib/auth/dataMasking';
+import { predictRiskPostSchema } from '@/lib/validation/apiSchemas';
 
 export const dynamic = 'force-dynamic';
 
@@ -14,12 +15,13 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: auth.message }, { status: auth.statusCode });
     }
 
-    const body = await req.json().catch(() => ({}));
-    const { order } = body;
+    const rawBody = await req.json().catch(() => ({}));
+    const parsedBody = predictRiskPostSchema.safeParse(rawBody);
 
-    if (!order) {
+    if (!parsedBody.success) {
       return NextResponse.json({ error: 'Order details required' }, { status: 400 });
     }
+    const { order } = parsedBody.data;
 
     const orderPrompt = `Order ID: ${order.orderId || 'N/A'}
 Customer: ${maskCustomerName(order.customerName) || 'N/A'}

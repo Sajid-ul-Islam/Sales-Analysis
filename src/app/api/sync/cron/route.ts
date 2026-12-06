@@ -34,7 +34,7 @@ export async function GET(req: Request) {
 
   try {
     // 2. Load Base Dataset directly from unified baseline
-    const b = (getBaselineDataset() || {}) as Record<string, unknown>;
+    const b = ((getBaselineDataset() || {}) as unknown) as Record<string, unknown>;
     const baseDataset: DatasetSnapshot = {
       orders: (b.orders as RawOrderRow[]) || [],
       pathaoDelivery: (b.pathaoDelivery as RawOrderRow[]) || [],

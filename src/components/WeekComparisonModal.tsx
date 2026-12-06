@@ -255,7 +255,7 @@ export function WeekComparisonModal({
               </div>
 
               {mode === 'month' ? (
-                <select
+                <select aria-label="Period A month"
                   value={monthAId}
                   onChange={(e) => setMonthAId(e.target.value)}
                   className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-[#2A2A2A] text-sm font-semibold bg-white dark:bg-[#181818] text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all cursor-pointer shadow-2xs"
@@ -267,7 +267,7 @@ export function WeekComparisonModal({
                   ))}
                 </select>
               ) : (
-                <select
+                <select aria-label="Period A week"
                   value={weekAId}
                   onChange={(e) => setWeekAId(e.target.value)}
                   className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-[#2A2A2A] text-sm font-semibold bg-white dark:bg-[#181818] text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all cursor-pointer shadow-2xs"
@@ -303,7 +303,7 @@ export function WeekComparisonModal({
               </div>
 
               {mode === 'month' ? (
-                <select
+                <select aria-label="Period B month"
                   value={monthBId}
                   onChange={(e) => setMonthBId(e.target.value)}
                   className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-[#2A2A2A] text-sm font-semibold bg-white dark:bg-[#181818] text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all cursor-pointer shadow-2xs"
@@ -315,7 +315,7 @@ export function WeekComparisonModal({
                   ))}
                 </select>
               ) : (
-                <select
+                <select aria-label="Period B week"
                   value={weekBId}
                   onChange={(e) => setWeekBId(e.target.value)}
                   className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-[#2A2A2A] text-sm font-semibold bg-white dark:bg-[#181818] text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all cursor-pointer shadow-2xs"

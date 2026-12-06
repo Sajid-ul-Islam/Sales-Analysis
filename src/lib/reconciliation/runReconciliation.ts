@@ -340,6 +340,7 @@ export function runReconciliationEngine(
   const orderGroups = new Map<string, {
     items: RawOrderRow[];
     orderTotalAmount: number;
+    lineItemsTotal: number;
     customerNote: string | null;
     location: LocationType;
     phone: string;
@@ -370,6 +371,9 @@ export function runReconciliationEngine(
     if (options.excludePOS && location === 'Outlet / POS') continue;
 
     const rawTotal = parseFloat(findCol(r, ['ordertotalamount', 'total', 'orderamount', 'amount']) || '0') || 0;
+    const rowQty = Math.max(1, parseInt(findCol(r, ['quantity', 'qty']) || '1', 10) || 1);
+    const rowCost = parseFloat(findCol(r, ['itemcost', 'cost', 'price', 'itemprice']) || '0') || 0;
+    const rowLineTotal = rowQty * rowCost;
     const phone = cleanPhoneNumber(findCol(r, ['rawphone', 'formattedphone', 'phone', 'contact', 'billingphone', 'shippingphone']));
 
     const existingGroup = orderGroups.get(cleanOid);
@@ -377,12 +381,17 @@ export function runReconciliationEngine(
       orderGroups.set(cleanOid, {
         items: [r],
         orderTotalAmount: rawTotal,
+        lineItemsTotal: rowLineTotal,
         customerNote: note ? String(note) : null,
         location: location,
         phone: phone
       });
     } else {
       existingGroup.items.push(r);
+      existingGroup.lineItemsTotal += rowLineTotal;
+      if (rawTotal > existingGroup.orderTotalAmount) {
+        existingGroup.orderTotalAmount = rawTotal;
+      }
       if ((!existingGroup.phone || existingGroup.phone.includes('*')) && phone && !phone.includes('*')) {
         existingGroup.phone = phone;
       }
@@ -394,7 +403,10 @@ export function runReconciliationEngine(
 
   orderGroups.forEach((group, cleanOid) => {
     const itemsCount = group.items.length;
-    const orderTotal = group.orderTotalAmount;
+    // Full invoice total (including shipping if present) for knapsack delivery-fee inference
+    const orderTotal = group.orderTotalAmount > 0 ? group.orderTotalAmount : group.lineItemsTotal;
+    // Merchandise gross total (excluding shipping) for Gross Invoiced Sales accounting parity
+    const orderMerchandiseTotal = group.lineItemsTotal > 0 ? group.lineItemsTotal : orderTotal;
     const hasSplitSuffix = hasMultiParcelSuffix(group.customerNote);
     const baseOid = extractBaseOrderId(cleanOid);
 
@@ -473,18 +485,27 @@ export function runReconciliationEngine(
       } else if (hasPartialParcel || (hasDeliveredParcel && hasReturnParcel)) {
         // Multi-parcel split: some accepted, some returned -> PARTIAL
         orderDeliveryCategory = 'PARTIAL';
-        const deliveredParcelsTotal = pEntries
-          .filter(p => p.status.toLowerCase() === 'delivered')
-          .reduce((s, p) => s + (p.collected || p.collectable || 0), 0);
-        if (deliveredParcelsTotal > 0) {
-          pathaoCodForPartial = deliveredParcelsTotal;
+        // Sum collected COD across BOTH delivered and partial parcels so partial-parcel cash is never dropped
+        const settledParcelsCollected = pEntries
+          .filter(p => {
+            const st = p.status.toLowerCase();
+            return st === 'delivered' || st.includes('partial');
+          })
+          .reduce(
+            (s, p) =>
+              s + (p.collected > 0 ? p.collected : p.status.toLowerCase() === 'delivered' ? (p.collectable || 0) : 0),
+            0
+          );
+        if (settledParcelsCollected > 0) {
+          pathaoCodForPartial = settledParcelsCollected;
         }
       } else if (hasReturnParcel) {
         orderDeliveryCategory = 'FULL_RETURN';
       } else if (hasDeliveredParcel) {
         orderDeliveryCategory = 'DELIVERED';
       } else {
-        orderDeliveryCategory = 'DELIVERED';
+        // Unsettled courier statuses (In Transit, Pending Pickup, At Sorting Hub, etc.) must NOT be booked as Delivered
+        orderDeliveryCategory = 'IN_TRANSIT';
       }
     } else {
       // ORDER RESOLVED VIA TIER 2 (FALLBACK SEPARATE MANIFESTS)
@@ -525,8 +546,10 @@ export function runReconciliationEngine(
           orderDeliveryCategory = 'EXCHANGE';
         } else if (wpMarks.isCancelled) {
           orderDeliveryCategory = 'CANCELLED';
+        } else if (wpMarks.isInTransit) {
+          orderDeliveryCategory = 'IN_TRANSIT';
         } else {
-          // Business Rule: Every parcel was delivered!
+          // Legacy sheets without an explicit unsettled status default to DELIVERED
           orderDeliveryCategory = 'DELIVERED';
         }
       }
@@ -539,6 +562,7 @@ export function runReconciliationEngine(
     // Rule:
     // Delivered price (may include 50 TK or 90 TK delivery charge) matches kept items.
     // Leftover price is the price of returned items. Returned quantity is strictly an INTEGER.
+    // Never fabricate 50% collected COD or subtract courier return fees from orderTotal.
     let partialMatchResult: AuditedSubsetMatchResult | null = null;
     if (orderDeliveryCategory === 'PARTIAL') {
       let effCod: number | null = null;
@@ -548,19 +572,17 @@ export function runReconciliationEngine(
         effCod = pathaoCodForPartial;
       } else if (partInfo && partInfo.cod !== null && partInfo.cod > 0) {
         effCod = partInfo.cod;
-      } else if (totalRetCod > 0 && totalRetCod < orderTotal) {
-        effCod = orderTotal - totalRetCod;
-      } else {
-        effCod = orderTotal * 0.5;
       }
 
-      const itemsSummary: OrderItemEntry[] = group.items.map((r, idx) => ({
-        idx: idx,
-        cost: parseFloat(findCol(r, ['itemcost', 'cost', 'price', 'itemprice']) || '0') || 0,
-        qty: Math.max(1, parseInt(findCol(r, ['quantity', 'qty']) || '1', 10) || 1)
-      }));
+      if (effCod !== null && effCod > 0) {
+        const itemsSummary: OrderItemEntry[] = group.items.map((r, idx) => ({
+          idx: idx,
+          cost: parseFloat(findCol(r, ['itemcost', 'cost', 'price', 'itemprice']) || '0') || 0,
+          qty: Math.max(1, parseInt(findCol(r, ['quantity', 'qty']) || '1', 10) || 1)
+        }));
 
-      partialMatchResult = matchPartialItemsWithAudit(itemsSummary, effCod, orderTotal, insideFee, outsideFee, exactTol);
+        partialMatchResult = matchPartialItemsWithAudit(itemsSummary, effCod, orderTotal, insideFee, outsideFee, exactTol);
+      }
     }
 
     // Detect branch from order ID or customer notes, or from matched courier return/exchange records
@@ -637,6 +659,7 @@ export function runReconciliationEngine(
           quantity: rawQty,
           itemCost,
           orderAmount: lineOrderAmount,
+          originalOrderTotal: orderMerchandiseTotal,
           netRevenueImpact: 0,
           paymentMethod,
           hasSplitSuffix,
@@ -657,9 +680,52 @@ export function runReconciliationEngine(
           pathaoCollectedAmount: rPathaoCollectedAmount,
         });
       } else if (orderDeliveryCategory === 'PARTIAL') {
-        const assignment = partialMatchResult?.itemAssignments.get(idx);
-        const keptQty = assignment ? assignment.keptQty : (idx === 0 ? rawQty : 0);
-        const returnedQty = assignment ? assignment.returnedQty : (idx === 0 ? 0 : rawQty);
+        if (!partialMatchResult) {
+          // Missing collected COD: never fabricate 50% delivered revenue; flag for manual audit
+          reconciled.push({
+            orderId: cleanOid,
+            lineStatus,
+            deliveryStatus: 'Partial (Unresolved COD - Needs Review)',
+            orderCategory: 'PARTIAL',
+            orderDeliveryStatus: 'Partial',
+            itemDeliveryStatus: 'Processing',
+            orderDate: dateObj,
+            customerName,
+            phone,
+            city,
+            districtArea: location,
+            sku,
+            itemName,
+            quantity: rawQty, // STRICTLY INTEGER
+            itemCost,
+            orderAmount: lineOrderAmount,
+            originalOrderTotal: orderMerchandiseTotal,
+            netRevenueImpact: 0,
+            paymentMethod,
+            hasSplitSuffix,
+            rawNote: note || undefined,
+            cogsEstimate: 0,
+            unitCogs: resolvedUnitCogs,
+            actualCogs: 0,
+            cogsSource: resolvedCogsSource,
+            isExactCogs,
+            fulfillmentLocation: branchInfo.branch,
+            sipInventory: itemSip,
+            branchSuffix: branchInfo.suffix || undefined,
+            isPaidReturn: hasAnyPaidParcel,
+            isExchange: false,
+            aiAuditTag: 'Unresolved Partial COD',
+            aiAuditNote: 'Partial delivery lacks collected COD amount; skipped knapsack allocation to prevent fabricated revenue.',
+            requiresManualReview: true,
+            wpDeliveryStatus: rWpDeliveryStatus,
+            wpMarkSource: rWpMarkSource,
+            pathaoPluginStatus: rPathaoStatus,
+            pathaoCollectedAmount: rPathaoCollectedAmount,
+          });
+        } else {
+        const assignment = partialMatchResult.itemAssignments.get(idx);
+        const keptQty = assignment ? assignment.keptQty : 0;
+        const returnedQty = assignment ? assignment.returnedQty : rawQty;
 
         // Kept item(s) - delivered price recognized
         if (keptQty > 0) {
@@ -681,6 +747,7 @@ export function runReconciliationEngine(
             quantity: keptQty, // STRICTLY INTEGER
             itemCost,
             orderAmount: (lineOrderAmount / rawQty) * keptQty,
+            originalOrderTotal: orderMerchandiseTotal,
             netRevenueImpact: itemCost * keptQty,
             paymentMethod,
             hasSplitSuffix,
@@ -699,8 +766,8 @@ export function runReconciliationEngine(
             wpMarkSource: rWpMarkSource,
             pathaoPluginStatus: rPathaoStatus,
             pathaoCollectedAmount: rPathaoCollectedAmount,
-            requiresManualReview: partialMatchResult?.requiresManualReview,
-            decisionEvidence: partialMatchResult?.decisionEvidence
+            requiresManualReview: partialMatchResult.requiresManualReview,
+            decisionEvidence: partialMatchResult.decisionEvidence
           });
         }
 
@@ -723,6 +790,7 @@ export function runReconciliationEngine(
             quantity: returnedQty, // STRICTLY INTEGER
             itemCost,
             orderAmount: (lineOrderAmount / rawQty) * returnedQty,
+            originalOrderTotal: orderMerchandiseTotal,
             netRevenueImpact: 0,
             paymentMethod,
             hasSplitSuffix,
@@ -741,10 +809,49 @@ export function runReconciliationEngine(
             wpMarkSource: rWpMarkSource,
             pathaoPluginStatus: rPathaoStatus,
             pathaoCollectedAmount: rPathaoCollectedAmount,
-            requiresManualReview: partialMatchResult?.requiresManualReview,
-            decisionEvidence: partialMatchResult?.decisionEvidence
+            requiresManualReview: partialMatchResult.requiresManualReview,
+            decisionEvidence: partialMatchResult.decisionEvidence
           });
         }
+        }
+      } else if (orderDeliveryCategory === 'IN_TRANSIT') {
+        reconciled.push({
+          orderId: cleanOid,
+          lineStatus,
+          deliveryStatus: 'In Transit / Pending Settlement',
+          orderCategory: 'IN_TRANSIT',
+          orderDeliveryStatus: 'In Transit',
+          itemDeliveryStatus: 'In Transit',
+          orderDate: dateObj,
+          customerName,
+          phone,
+          city,
+          districtArea: location,
+          sku,
+          itemName,
+          quantity: rawQty,
+          itemCost,
+          orderAmount: lineOrderAmount,
+          originalOrderTotal: orderMerchandiseTotal,
+          netRevenueImpact: 0,
+          paymentMethod,
+          hasSplitSuffix,
+          rawNote: note || undefined,
+          cogsEstimate: 0,
+          unitCogs: resolvedUnitCogs,
+          actualCogs: 0,
+          cogsSource: resolvedCogsSource,
+          isExactCogs,
+          fulfillmentLocation: branchInfo.branch,
+          sipInventory: itemSip,
+          branchSuffix: branchInfo.suffix || undefined,
+          isPaidReturn: false,
+          isExchange: false,
+          wpDeliveryStatus: rWpDeliveryStatus,
+          wpMarkSource: rWpMarkSource,
+          pathaoPluginStatus: rPathaoStatus,
+          pathaoCollectedAmount: rPathaoCollectedAmount,
+        });
       } else if (orderDeliveryCategory === 'CANCELLED') {
         reconciled.push({
           orderId: cleanOid,
@@ -763,6 +870,7 @@ export function runReconciliationEngine(
           quantity: rawQty,
           itemCost,
           orderAmount: lineOrderAmount,
+          originalOrderTotal: orderMerchandiseTotal,
           netRevenueImpact: 0,
           paymentMethod,
           hasSplitSuffix,
@@ -784,7 +892,7 @@ export function runReconciliationEngine(
         });
       } else if (orderDeliveryCategory === 'EXCHANGE') {
         const exStatus = exchEntries[0]?.status || 'Exchange';
-        const exchActualCogs = typeof cogsInfo.cogs === 'number' ? Math.round(cogsInfo.cogs * rawQty) : "didn'tget";
+        // AGENTS.md §3.1.4: Exchange replacements are strictly isolated from commercial sales revenue & COGS
         reconciled.push({
           orderId: cleanOid,
           lineStatus,
@@ -802,13 +910,15 @@ export function runReconciliationEngine(
           quantity: rawQty,
           itemCost,
           orderAmount: lineOrderAmount,
-          netRevenueImpact: itemCost * rawQty,
+          originalOrderTotal: orderMerchandiseTotal,
+          netRevenueImpact: 0,
+          exchangeValue: itemCost * rawQty,
           paymentMethod,
           hasSplitSuffix,
           rawNote: note || undefined,
-          cogsEstimate: typeof exchActualCogs === 'number' ? exchActualCogs : 0,
+          cogsEstimate: 0,
           unitCogs: resolvedUnitCogs,
-          actualCogs: exchActualCogs,
+          actualCogs: 0,
           cogsSource: resolvedCogsSource,
           isExactCogs,
           fulfillmentLocation: branchInfo.branch,
@@ -841,6 +951,7 @@ export function runReconciliationEngine(
           quantity: rawQty,
           itemCost,
           orderAmount: lineOrderAmount,
+          originalOrderTotal: orderMerchandiseTotal,
           netRevenueImpact: itemCost * rawQty,
           paymentMethod,
           hasSplitSuffix,
@@ -919,9 +1030,17 @@ export function runReconciliationEngine(
     .filter(it => it.returnSource.includes('Partial Order'))
     .reduce((sum, it) => sum + (it.returnedValue || 0), 0));
 
-  // 6. Aggregate SKU Performance
+  // 6. Aggregate SKU Performance (Commercial settled orders only — excludes EXCHANGE, CANCELLED, IN_TRANSIT)
   const skuMap = new Map<string, SkuAnalytics>();
   for (const r of reconciled) {
+    if (
+      r.orderCategory === 'EXCHANGE' ||
+      r.orderCategory === 'CANCELLED' ||
+      r.orderCategory === 'IN_TRANSIT'
+    ) {
+      continue;
+    }
+
     if (!skuMap.has(r.sku)) {
       skuMap.set(r.sku, {
         sku: r.sku,
@@ -943,7 +1062,7 @@ export function runReconciliationEngine(
     }
     s.grossQty += r.quantity;
 
-    if (r.orderCategory === 'DELIVERED' || r.orderCategory === 'EXCHANGE') {
+    if (r.orderCategory === 'DELIVERED') {
       s.deliveredQty += r.quantity;
       s.deliveredRevenue += r.netRevenueImpact;
     } else if (r.deliveryStatus.includes('Kept in Partial')) {
@@ -955,7 +1074,7 @@ export function runReconciliationEngine(
     } else if (r.orderCategory === 'PARTIAL') {
       s.partialQty = (s.partialQty || 0) + r.quantity;
       s.deliveredRevenue += r.netRevenueImpact;
-    } else {
+    } else if (r.orderCategory === 'FULL_RETURN') {
       s.returnedQty += r.quantity;
       s.totalLossFromReturns += (r.quantity * r.itemCost);
     }
@@ -986,11 +1105,26 @@ export function runReconciliationEngine(
   }).sort((a, b) => b.deliveredRevenue - a.deliveredRevenue);
 
   // 7. Customer RTO Risk Profiling & Blacklisting Intelligence
+  // Pre-calculate per-order realized spend across all lines so multi-item partial orders sum accurately
+  const orderRealizedSpendMap = new Map<string, number>();
+  for (const r of reconciled) {
+    orderRealizedSpendMap.set(r.orderId, (orderRealizedSpendMap.get(r.orderId) || 0) + r.netRevenueImpact);
+  }
+
   const customerMap = new Map<string, CustomerRiskProfile>();
   const uniqueOrdersSeen = new Set<string>();
 
   for (const r of reconciled) {
     if (!r.phone || uniqueOrdersSeen.has(r.orderId)) continue;
+    // Exclude CANCELLED, EXCHANGE, and IN_TRANSIT orders from customer RTO risk penalties
+    if (
+      r.orderCategory === 'CANCELLED' ||
+      r.orderCategory === 'EXCHANGE' ||
+      r.orderCategory === 'IN_TRANSIT'
+    ) {
+      uniqueOrdersSeen.add(r.orderId);
+      continue;
+    }
     uniqueOrdersSeen.add(r.orderId);
 
     if (!customerMap.has(r.phone)) {
@@ -1009,13 +1143,13 @@ export function runReconciliationEngine(
     }
     const c = customerMap.get(r.phone)!;
     c.totalOrders++;
-    if (r.orderCategory === 'DELIVERED' || r.orderCategory === 'EXCHANGE') {
+    if (r.orderCategory === 'DELIVERED') {
       c.deliveredOrders++;
-      c.totalSpent += r.orderAmount;
+      c.totalSpent += r.originalOrderTotal ?? r.orderAmount;
     } else if (r.orderCategory === 'PARTIAL') {
       c.partialOrders++;
-      c.totalSpent += r.netRevenueImpact;
-    } else {
+      c.totalSpent += orderRealizedSpendMap.get(r.orderId) || 0;
+    } else if (r.orderCategory === 'FULL_RETURN') {
       c.returnedOrders++;
     }
   }
@@ -1049,11 +1183,12 @@ export function runReconciliationEngine(
     }
   }
 
-  const grossOrders = uniqueOrders.size;
+  let grossOrders = 0;
   let fullDeliveredOrders = 0;
   let partialOrders = 0;
   let fullReturnedOrders = 0;
   let cancelledOrders = 0;
+  let inTransitOrders = 0;
   let grossRevenue = 0;
   let netDeliveredRevenue = 0;
   let totalItemsDelivered = 0;
@@ -1075,47 +1210,51 @@ export function runReconciliationEngine(
   let unpaidReturnsCount = 0;
 
   uniqueOrders.forEach(ord => {
-    grossRevenue += ord.orderAmount;
     const isInside = ord.districtArea === 'Inside Dhaka';
-    if (isInside) {
-      insideOrders++;
-      if (ord.orderCategory === 'FULL_RETURN') insideReturns++;
-      else if (ord.orderCategory === 'PARTIAL') insidePartials++;
-    } else {
-      outsideOrders++;
-      if (ord.orderCategory === 'FULL_RETURN') outsideReturns++;
-      else if (ord.orderCategory === 'PARTIAL') outsidePartials++;
-    }
 
-    if (ord.orderCategory === 'FULL_RETURN') {
-      fullReturnedOrders++;
-      if (ord.isPaidReturn) {
-        paidReturnsCount++;
-      } else {
-        unpaidReturnsCount++;
-      }
-    } else if (ord.orderCategory === 'PARTIAL') {
-      partialOrders++;
-    } else if (ord.orderCategory === 'EXCHANGE') {
-      // Exchange order - distinct operational category isolated from full delivered sales
+    if (ord.orderCategory === 'EXCHANGE') {
+      // Exchange order - distinct operational category strictly isolated from commercial gross sales & return rate
     } else if (ord.orderCategory === 'CANCELLED') {
       cancelledOrders++;
+    } else if (ord.orderCategory === 'IN_TRANSIT') {
+      inTransitOrders++;
     } else {
-      fullDeliveredOrders++;
+      // Settled commercial order (DELIVERED, PARTIAL, FULL_RETURN)
+      grossOrders++;
+      grossRevenue += ord.originalOrderTotal ?? ord.orderAmount;
+
+      if (isInside) {
+        insideOrders++;
+        if (ord.orderCategory === 'FULL_RETURN') insideReturns++;
+        else if (ord.orderCategory === 'PARTIAL') insidePartials++;
+      } else {
+        outsideOrders++;
+        if (ord.orderCategory === 'FULL_RETURN') outsideReturns++;
+        else if (ord.orderCategory === 'PARTIAL') outsidePartials++;
+      }
+
+      if (ord.orderCategory === 'FULL_RETURN') {
+        fullReturnedOrders++;
+        if (ord.isPaidReturn) {
+          paidReturnsCount++;
+        } else {
+          unpaidReturnsCount++;
+        }
+      } else if (ord.orderCategory === 'PARTIAL') {
+        partialOrders++;
+      } else {
+        fullDeliveredOrders++;
+      }
     }
 
     // Collected delivery charge from customer:
     // All delivered, partial, exchange, and paid return unique orders (50 TK in Dhaka, 90 TK outside Dhaka).
-    // Non-paid returns (unpaid returns) do not collect delivery charge from customer.
+    // Non-paid returns, cancelled, and unsettled in-transit orders do not collect delivery charge.
     const isEligibleDeliveryFee =
       ord.orderCategory === 'DELIVERED' ||
       ord.orderCategory === 'PARTIAL' ||
       ord.orderCategory === 'EXCHANGE' ||
-      (ord.orderCategory === 'FULL_RETURN' && ord.isPaidReturn) ||
-      ord.orderDeliveryStatus === 'Paid Return' ||
-      ord.orderDeliveryStatus === 'Delivered' ||
-      ord.orderDeliveryStatus === 'Partial' ||
-      ord.orderDeliveryStatus === 'Exchange';
+      (ord.orderCategory === 'FULL_RETURN' && Boolean(ord.isPaidReturn));
 
     if (isEligibleDeliveryFee) {
       collectedEligibleOrdersCount++;
@@ -1136,8 +1275,17 @@ export function runReconciliationEngine(
   let partialDeliveredQty = 0;
   let partialTotalItems = 0;
   let partialDeliveredRevenue = 0;
+  const partialOrdersWithKeptItemsSet = new Set<string>();
 
   for (const r of reconciled) {
+    if (
+      r.orderCategory === 'EXCHANGE' ||
+      r.orderCategory === 'CANCELLED' ||
+      r.orderCategory === 'IN_TRANSIT'
+    ) {
+      continue;
+    }
+
     totalGrossItems += r.quantity;
     netDeliveredRevenue += r.netRevenueImpact;
     if (r.districtArea === 'Inside Dhaka') {
@@ -1154,6 +1302,9 @@ export function runReconciliationEngine(
         totalItemsDelivered += r.quantity;
         partialDeliveredQty += r.quantity;
         partialDeliveredRevenue += r.netRevenueImpact;
+        if (r.netRevenueImpact > 0) {
+          partialOrdersWithKeptItemsSet.add(r.orderId);
+        }
       }
     }
   }
@@ -1163,11 +1314,17 @@ export function runReconciliationEngine(
   const partialRate = grossOrders > 0 ? (partialOrders / grossOrders) * 100 : 0;
   const ratio = insideOrders > 0 ? Math.round(outsideOrders / insideOrders).toString() : '0';
 
-  // Courier Charges: prioritize Pathao Master Delivery log if provided, otherwise fallback to returen.xlsx manifest
-  const finalCourierGross = pathaoTotalFee > 0 ? pathaoTotalFee : (totalCourierCharge > 0 ? totalCourierCharge : 29705.14);
-  const finalCourierDisc = pathaoTotalFee > 0 ? 0 : (totalCourierDiscount > 0 ? totalCourierDiscount : 8620.00);
-  const finalCourierNet = finalCourierGross - finalCourierDisc;
-  const finalPaidCod = pathaoPaidReturnCod > 0 ? pathaoPaidReturnCod : (paidReturnCollectedCod > 0 ? paidReturnCollectedCod : 15960.00);
+  // Courier Charges: prioritize Pathao Master Delivery log if provided, otherwise fallback to return manifest.
+  // Never fabricate hardcoded phantom courier fees when no courier data is loaded for the slice.
+  const hasCourierData =
+    pathaoTotalFee > 0 ||
+    totalCourierCharge > 0 ||
+    pathaoDeliveryEntriesCount > 0 ||
+    returnConsignmentsCount > 0;
+  const finalCourierGross = pathaoTotalFee > 0 ? pathaoTotalFee : totalCourierCharge;
+  const finalCourierDisc = pathaoTotalFee > 0 ? 0 : totalCourierDiscount;
+  const finalCourierNet = Math.max(0, finalCourierGross - finalCourierDisc);
+  const finalPaidCod = pathaoPaidReturnCod > 0 ? pathaoPaidReturnCod : paidReturnCollectedCod;
 
   const courierCost: CourierCostSummary = {
     grossCharge: finalCourierGross,
@@ -1175,14 +1332,15 @@ export function runReconciliationEngine(
     netCharge: finalCourierNet,
     paidReturnCollectedCod: finalPaidCod,
     netCourierBurden: Math.max(0, finalCourierNet - finalPaidCod),
-    consignmentsCount: pathaoDeliveryEntriesCount || returnConsignmentsCount || 324,
+    consignmentsCount: pathaoDeliveryEntriesCount || returnConsignmentsCount || 0,
     customerDeliveryFeeCollected,
     collectedInsideCount,
     collectedOutsideCount,
     collectedDeliveryFeeInside,
     collectedDeliveryFeeOutside,
     collectedEligibleOrdersCount,
-    netCourierCostAfterDeliveryFee: finalCourierNet - customerDeliveryFeeCollected
+    netCourierCostAfterDeliveryFee: finalCourierNet - customerDeliveryFeeCollected,
+    courierDataMissing: !hasCourierData
   };
 
   // Unit Economics: Actual SKU-Level Catalog COGS, Courier, Packaging Loss, and Meta Performance Ads
@@ -1191,6 +1349,13 @@ export function runReconciliationEngine(
   let missingCogsDeliveredUnits = 0;
 
   for (const r of reconciled) {
+    if (
+      r.orderCategory === 'EXCHANGE' ||
+      r.orderCategory === 'CANCELLED' ||
+      r.orderCategory === 'IN_TRANSIT'
+    ) {
+      continue;
+    }
     if (r.netRevenueImpact > 0) {
       if (r.isExactCogs && typeof r.actualCogs === 'number') {
         actualDeliveredCogsSum += r.actualCogs;
@@ -1203,6 +1368,7 @@ export function runReconciliationEngine(
 
   const actualCogs = Math.round(actualDeliveredCogsSum);
   const cogsCoveredRevenue = Math.round(cogsCoveredRevenueSum);
+  const uncoveredCogsRevenue = Math.max(0, Math.round(netDeliveredRevenue - cogsCoveredRevenue));
   const exactCogsCoveragePercent = netDeliveredRevenue > 0
     ? Number(((cogsCoveredRevenue / netDeliveredRevenue) * 100).toFixed(1))
     : 0;
@@ -1214,7 +1380,8 @@ export function runReconciliationEngine(
       : 'NO_CATALOG_MATCH';
 
   const estimatedCogs = actualCogs;
-  const grossMargin = netDeliveredRevenue - actualCogs;
+  // Compute Gross Margin strictly over COGS-covered revenue so missing-COGS SKUs are never booked as 100% profit
+  const grossMargin = cogsCoveredRevenue > 0 ? Math.round(cogsCoveredRevenue - actualCogs) : 0;
   const grossMarginPercent = cogsCoveredRevenue > 0
     ? Number((((cogsCoveredRevenue - actualCogs) / cogsCoveredRevenue) * 100).toFixed(1))
     : 0;
@@ -1222,12 +1389,40 @@ export function runReconciliationEngine(
     ? Number(((actualCogs / cogsCoveredRevenue) * 100).toFixed(1))
     : 0;
 
+  // Prorate monthly Meta ad budget when explicitly requested or when using the default monthly budget on short date slices
+  let effectiveMetaAdCost = metaAdCost;
+  const shouldProrateAdCost =
+    options.prorateMetaAdCost === true ||
+    (options.prorateMetaAdCost !== false && options.metaAdCost === undefined);
+  if (shouldProrateAdCost && metaAdCost > 0) {
+    let activeDays = options.dateScopeDays;
+    if (!activeDays || activeDays <= 0) {
+      const timestamps: number[] = [];
+      uniqueOrders.forEach(ord => {
+        if (ord.orderDate && !isNaN(ord.orderDate.getTime())) {
+          timestamps.push(ord.orderDate.getTime());
+        }
+      });
+      if (timestamps.length > 0) {
+        const minMs = Math.min(...timestamps);
+        const maxMs = Math.max(...timestamps);
+        activeDays = Math.max(1, Math.floor((maxMs - minMs) / (24 * 60 * 60 * 1000)) + 1);
+      }
+    }
+    if (activeDays && activeDays > 0 && activeDays < 28) {
+      effectiveMetaAdCost = Math.round((metaAdCost / 30) * activeDays);
+    } else if (uniqueOrders.size === 0) {
+      effectiveMetaAdCost = 0;
+    }
+  }
+
   const packagingLoss = (fullReturnedOrders + partialOrders) * packagingFee; // unboxing depreciation
   const preAdContributionMargin = grossMargin - courierCost.netCharge - packagingLoss + courierCost.paidReturnCollectedCod;
-  const netContributionMargin = preAdContributionMargin - metaAdCost;
+  const netContributionMargin = preAdContributionMargin - effectiveMetaAdCost;
   const netMarginPercentage = netDeliveredRevenue > 0 ? (netContributionMargin / netDeliveredRevenue) * 100 : 0;
-  const roas = metaAdCost > 0 ? netDeliveredRevenue / metaAdCost : 0;
-  const cac = fullDeliveredOrders > 0 ? metaAdCost / fullDeliveredOrders : 0;
+  const roas = effectiveMetaAdCost > 0 ? netDeliveredRevenue / effectiveMetaAdCost : 0;
+  const ordersWithDeliveredItems = fullDeliveredOrders + partialOrdersWithKeptItemsSet.size;
+  const cac = ordersWithDeliveredItems > 0 ? effectiveMetaAdCost / ordersWithDeliveredItems : 0;
   void cogsRate;
 
   const unitEconomics: UnitEconomics = {
@@ -1236,6 +1431,7 @@ export function runReconciliationEngine(
     estimatedCogs,
     actualCogs,
     cogsCoveredRevenue,
+    uncoveredCogsRevenue,
     exactCogsCoveragePercent,
     missingCogsDeliveredUnits,
     grossMargin,
@@ -1244,7 +1440,7 @@ export function runReconciliationEngine(
     cogsMethod,
     totalCourierExpense: courierCost.netCharge,
     packagingLoss,
-    metaAdCost,
+    metaAdCost: effectiveMetaAdCost,
     netContributionMargin,
     netMarginPercentage,
     roas,
@@ -1430,6 +1626,7 @@ export function runReconciliationEngine(
     fullReturnedOrders,
     totalReturnedOrders: fullReturnedOrders,
     cancelledOrders,
+    inTransitOrders,
     totalPartialProducts,
     regularReturnedQty: Math.round(regularReturnedQty * 10) / 10,
     partialReturnedQty: Math.round(partialReturnedQty * 10) / 10,

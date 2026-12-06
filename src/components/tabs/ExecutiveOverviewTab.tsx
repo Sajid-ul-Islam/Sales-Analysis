@@ -389,7 +389,7 @@ export function ExecutiveOverviewTab({
               <div className="p-3 bg-slate-50/70 dark:bg-deepBlack-sidebar/50 border-b border-slate-100 dark:border-deepBlack-border flex flex-col sm:flex-row items-center justify-between gap-3">
                 <div className="relative w-full sm:w-72">
                   <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
-                  <input
+                  <input aria-label="Search master SKU or product name"
                     type="text"
                     value={itemSearchQuery}
                     onChange={(e) => {
@@ -404,7 +404,7 @@ export function ExecutiveOverviewTab({
                 <div className="flex items-center gap-3 w-full sm:w-auto justify-between sm:justify-end">
                   <div className="flex items-center gap-1.5">
                     <Filter className="w-3.5 h-3.5 text-slate-400 shrink-0" />
-                    <select
+                    <select aria-label="Filter by category"
                       value={selectedCategoryFilter}
                       onChange={(e) => {
                         setSelectedCategoryFilter(e.target.value);
@@ -424,7 +424,7 @@ export function ExecutiveOverviewTab({
                   {/* Rows Per Page */}
                   <div className="flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400 font-semibold">
                     <span className="hidden md:inline">Show:</span>
-                    <select
+                    <select aria-label="Rows per page"
                       value={pageSize}
                       onChange={(e) => {
                         setPageSize(Number(e.target.value));

@@ -241,6 +241,25 @@ export function processLiveOpsData(
     return itemCost > 0 ? itemCost * qty : rowAmt > 0 ? rowAmt : 0;
   };
 
+  // Pre-aggregate full order amounts across all line items so multi-item orders are never undercounted
+  const pipelineOrderTotals = new Map<string, { lineSum: number; hasLineCost: boolean; headerAmt: number }>();
+  for (const o of source) {
+    const oid = String(o['Order ID'] || o.orderId || '');
+    if (!oid) continue;
+    const qty = Number(o.Quantity ?? o.quantity ?? o.qty) || 1;
+    const itemCost = Number(o['Item Cost'] ?? o.itemCost ?? o.price ?? o.item_cost) || 0;
+    const rowAmt = Number(o['Order Amount'] ?? o.orderAmount ?? o.amount ?? o.total) || 0;
+    const entry = pipelineOrderTotals.get(oid) || { lineSum: 0, hasLineCost: false, headerAmt: 0 };
+    if (itemCost > 0) {
+      entry.lineSum += itemCost * qty;
+      entry.hasLineCost = true;
+    }
+    if (rowAmt > entry.headerAmt) {
+      entry.headerAmt = rowAmt;
+    }
+    pipelineOrderTotals.set(oid, entry);
+  }
+
   // Compute All Orders Pipeline Breakdown
   const seenPipelineOrders = new Set<string>();
   let procCount = 0;
@@ -257,7 +276,10 @@ export function processLiveOpsData(
     if (!oid || seenPipelineOrders.has(oid)) continue;
     seenPipelineOrders.add(oid);
 
-    const amt = getOrderRowAmount(o);
+    const totals = pipelineOrderTotals.get(oid);
+    const amt = totals
+      ? (totals.hasLineCost ? totals.lineSum : totals.headerAmt)
+      : getOrderRowAmount(o);
     const isEx = isOrderExchange(o);
     if (!isEx && !isOrderOutlet(o)) {
       if (isOrderOnHold(o)) {

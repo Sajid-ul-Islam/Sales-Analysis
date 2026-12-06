@@ -3,6 +3,7 @@ import { generateAICompletion } from '@/lib/geminiClient';
 import { detectAIProvider, AIProvider } from '@/lib/byok';
 import { checkRateLimit } from '@/lib/auth/rateLimiter';
 import { validateApiRequest } from '@/lib/auth/apiAuth';
+import { byokTestPostSchema } from '@/lib/validation/apiSchemas';
 
 export const dynamic = 'force-dynamic';
 
@@ -27,13 +28,23 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const body = await req.json().catch(() => ({}));
-    const { apiKey = '', provider: propProvider, model: propModel } = body;
+    const rawBody = await req.json().catch(() => ({}));
+    const parsed = byokTestPostSchema.safeParse(rawBody);
+    if (!parsed.success) {
+      return NextResponse.json(
+        {
+          success: false,
+          error: parsed.error.issues[0]?.message || 'Invalid BYOK test payload.',
+        },
+        { status: 400 }
+      );
+    }
+    const { apiKey = '', provider: propProvider, model: propModel } = parsed.data;
 
     const trimmedKey = (apiKey || '').trim();
 
     // Auto-detect provider and model if not explicitly specified
-    let provider: AIProvider = propProvider;
+    let provider: AIProvider | undefined = propProvider;
     let model = propModel;
 
     if (!provider || !model) {

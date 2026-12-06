@@ -296,9 +296,21 @@ export function getOrderAllStatuses(order: RawOrderRow): string[] {
 
 /**
  * Detects whether an order is in processing state awaiting fulfillment.
+ * Strictly excludes retail POS walk-ins, exchanges, returns, cancelled orders,
+ * and orders already handed over to or delivered by courier.
  */
 export function isOrderProcessing(order: RawOrderRow): boolean {
   if (!order) return false;
+
+  // 1. Retail POS walk-ins are physical counter sales
+  if (isOrderOutlet(order)) return false;
+
+  // 2. Exchanges are isolated in dedicated Exchange Logistics tab
+  if (isOrderExchange(order)) return false;
+
+  // 3. Shipped, returned, or cancelled orders are no longer processing
+  if (isOrderShipped(order) || isOrderReturn(order)) return false;
+
   const o = order as Record<string, unknown>;
   const delivStatus = String(order['Delivery Status'] || o.status || o.orderStatus || '').toLowerCase().trim();
   const rawWc = String(o.rawWcStatus || o.wc_status || o.wcStatus || '').toLowerCase().trim();
@@ -308,6 +320,19 @@ export function isOrderProcessing(order: RawOrderRow): boolean {
     return false;
   }
   if (CANCELLED_STATUSES.has(delivStatus) || CANCELLED_STATUSES.has(rawWc)) {
+    return false;
+  }
+
+  // If courier already has the parcel in transit, dispatched, or delivered, not processing
+  const cStatus = String(order['Courier Status'] || o.courierStatus || o.pathaoStatus || '').toLowerCase().trim();
+  if (
+    cStatus === 'delivered' ||
+    cStatus === 'in transit' ||
+    cStatus === 'dispatched' ||
+    cStatus === 'shipped' ||
+    cStatus.includes('transit') ||
+    cStatus.includes('delivered')
+  ) {
     return false;
   }
 
@@ -429,8 +454,9 @@ export function isOrderWaiting(order: RawOrderRow): boolean {
 
 /**
  * Detects whether an order is in the active fulfillment queue.
- * User Rule: Queue includes ALL waiting (processing, pending, waiting-for-pickup) and on-hold orders,
- * strictly excluding retail POS sales, exchange replacements, returns, delivered, dispatched, and cancelled orders.
+ * User Rule (Nov 2026): Queue strictly includes WC 'waiting'/'wc-waiting' and on-hold orders
+ * (processing orders belong in Today's Orders, not Queue), and strictly excludes retail POS sales,
+ * exchange replacements, returns, delivered, dispatched, and cancelled orders.
  */
 export function isOrderInQueue(order: RawOrderRow): boolean {
   if (!order) return false;
@@ -476,7 +502,7 @@ export function isOrderInQueue(order: RawOrderRow): boolean {
     return false;
   }
 
-  // 7. Order must be waiting (processing/pending/waiting-for-pickup) OR on-hold
+  // 7. Order must be strictly waiting ('waiting'/'wc-waiting') OR on-hold
   return isOrderWaiting(order) || isOrderOnHold(order);
 }
 
@@ -530,11 +556,12 @@ export function isOrderShippedOnDate(order: RawOrderRow, targetDateIso: string):
   // shipped/completed TODAY count as "Today Shipped". Admin edits that touch date_modified
   // without changing status MUST NOT surface yesterday's orders.
   //
-  // Source-of-truth priority for DELIVERED (non-return) orders:
-  //   1. date_completed          → WooCommerce sets this only on 'completed' status transition
+  // Source-of-truth priority for SHIPPED (non-return) orders:
+  //   1. date_completed          → WooCommerce completion timestamp (if set)
   //   2. Status Modified Date    → WC order_status_updated_at, set on any status change
-  //   3. courierUpdatedAt        → Pathao delivery confirmation timestamp
-  //   4. REJECT                  → date_modified alone is inadmissible (admin edits update it)
+  //   3. courierUpdatedAt        → Pathao dispatch / delivery confirmation timestamp
+  //   4. date_modified           → Authoritative ONLY for custom WC 'shipped' status when date_completed is empty
+  //   5. date_created            → Fallback if order was created directly as 'shipped'
   //
   // For RETURN orders: return event date = date_modified / courier returned_at / date_completed.
   // ─────────────────────────────────────────────────────────────────────────────────────────

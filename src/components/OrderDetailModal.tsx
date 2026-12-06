@@ -274,7 +274,7 @@ export function OrderDetailModal({
 
                         <td className="py-3 px-3 text-center">
                           <div className="flex items-center justify-center gap-1">
-                            <select
+                            <select aria-label="Override item delivery status"
                               value={effectiveStatus}
                               onChange={(e) =>
                                 handleStatusOverride(

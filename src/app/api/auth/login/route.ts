@@ -10,6 +10,7 @@ import {
 } from '@/lib/auth/session';
 import { authenticateWooCommerceUser } from '@/lib/auth/woocommerceAuth';
 import { checkRateLimit } from '@/lib/auth/rateLimiter';
+import { authLoginPostSchema } from '@/lib/validation/apiSchemas';
 
 export async function POST(req: NextRequest) {
   try {
@@ -26,8 +27,11 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const body = await req.json().catch(() => ({}));
-    const { mode, passcode, username, password, rememberMe } = body;
+    const rawBody = await req.json().catch(() => ({}));
+    const parsedLogin = authLoginPostSchema.safeParse(rawBody);
+    const { mode, passcode, username, password, rememberMe } = parsedLogin.success
+      ? parsedLogin.data
+      : { mode: undefined, passcode: undefined, username: undefined, password: undefined, rememberMe: false };
     const normalizedMode = typeof mode === 'string' ? mode.toUpperCase().trim() : undefined;
 
     let user: SessionUser | null = null;

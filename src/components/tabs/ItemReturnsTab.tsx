@@ -538,7 +538,7 @@ export function ItemReturnsTab({ returnedItems, onSelectOrder }: ItemReturnsTabP
         <div className="flex items-center gap-2.5 flex-1 flex-wrap min-w-0">
           <div className="relative flex-1 min-w-[200px] max-w-md">
             <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
-            <input
+            <input aria-label="Search by Order ID, Customer, Phone, SKU, Item, SIP"
               type="text"
               placeholder="Search by Order ID, Customer, Phone, SKU, Item, SIP..."
               value={searchTerm}
@@ -548,7 +548,7 @@ export function ItemReturnsTab({ returnedItems, onSelectOrder }: ItemReturnsTabP
           </div>
 
           <div className="flex items-center gap-2 flex-wrap">
-            <select
+            <select aria-label="Filter by return type"
               value={typeFilter}
               onChange={(e) => setTypeFilter(e.target.value as 'ALL' | 'FULL' | 'PAID' | 'NON_PAID' | 'PARTIAL')}
               className="bg-slate-50 dark:bg-deepBlack-sidebar border border-slate-200 dark:border-deepBlack-border rounded-xl px-3 py-2 text-xs text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary focus:bg-white dark:focus:bg-deepBlack-canvas transition-all cursor-pointer"
@@ -560,7 +560,7 @@ export function ItemReturnsTab({ returnedItems, onSelectOrder }: ItemReturnsTabP
               <option value="PARTIAL">Partial Order Rejected Only</option>
             </select>
 
-            <select
+            <select aria-label="Filter by delivery territory"
               value={territoryFilter}
               onChange={(e) => setTerritoryFilter(e.target.value)}
               className="bg-slate-50 dark:bg-deepBlack-sidebar border border-slate-200 dark:border-deepBlack-border rounded-xl px-3 py-2 text-xs text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary focus:bg-white dark:focus:bg-deepBlack-canvas transition-all cursor-pointer"

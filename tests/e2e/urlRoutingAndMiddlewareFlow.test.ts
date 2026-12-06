@@ -52,6 +52,12 @@ describe('E2E URL Routing, Middleware Auth Redirects & Delta Sync Flow', () => {
     expect(loginRes.headers.get('location')).toBe('http://localhost:3000/');
   });
 
+  it('does not bypass auth middleware when an /api/* path contains a dot', async () => {
+    const dotApiReq = new NextRequest('http://localhost:3000/api/sync/status.json');
+    const dotApiRes = await middleware(dotApiReq);
+    expect(dotApiRes.status).toBe(401);
+  });
+
   it('serves compact delta payloads when ?updated_since= is passed to GET /api/sample-data', async () => {
     const futureReq = new NextRequest('http://localhost:3000/api/sample-data?updated_since=2099-01-01T00:00:00Z');
     const res = await getSampleData(futureReq);

@@ -59,6 +59,14 @@ function persistStockData(data: WcStockData): void {
  */
 export async function GET(req: Request) {
   try {
+    const auth = validateApiRequest(req, { requiredRole: 'readonly', allowDemo: false });
+    if (!auth.authenticated) {
+      return NextResponse.json(
+        { success: false, statusCode: auth.statusCode, message: auth.message },
+        { status: auth.statusCode }
+      );
+    }
+
     const clientIp = req.headers.get('x-forwarded-for')?.split(',')[0].trim() || 'internal_caller';
     const rateCheck = await checkRateLimit(`stock_get_${clientIp}`, 60, 60000);
     if (!rateCheck.allowed) {

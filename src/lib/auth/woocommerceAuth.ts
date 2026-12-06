@@ -255,7 +255,8 @@ export async function fetchWcUserProfile(
     }
 
     // Role & Outlet Mapping
-    const mapped = mapWcUserToOutletAndRole(custId, rawUser, [rawRole]);
+    const resolvedCustId = custId ?? rawUser;
+    const mapped = mapWcUserToOutletAndRole(resolvedCustId, rawUser, [rawRole]);
 
     // If WordPress role is administrator or shop_manager, ensure admin role
     const finalRole: 'admin' | 'operator' | 'readonly' =
@@ -267,7 +268,7 @@ export async function fetchWcUserProfile(
       customer.email || (isSajidEntity || displayName === 'Sajid Islam' ? 'sazid@deencommerce.com' : undefined);
 
     return {
-      id: custId,
+      id: resolvedCustId,
       username: rawUser,
       displayName,
       email: resolvedEmail,

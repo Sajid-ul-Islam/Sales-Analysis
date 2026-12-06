@@ -22,6 +22,7 @@ import {
   Scale,
   Shirt,
   BarChart3,
+  SlidersHorizontal,
 } from 'lucide-react';
 import { SkuPerformanceTab } from './SkuPerformanceTab';
 import {
@@ -53,6 +54,7 @@ export function ProductAnalysisTab({
   const [selectedCategory, setSelectedCategory] = useState<string>('ALL');
   const [selectedTier, setSelectedTier] = useState<string>('ALL');
   const [selectedAbc, setSelectedAbc] = useState<string>('ALL');
+  const [showMoreFilters, setShowMoreFilters] = useState(false);
   const [viewMode, setViewMode] = useState<AnalysisViewMode>(initialViewMode || 'visual');
   const [sortBy, setSortBy] = useState<
     'deliveredRevenue' | 'totalGrossUnits' | 'returnRate' | 'avgSellingPrice' | 'dailyVelocity' | 'totalReturnLoss'
@@ -506,99 +508,145 @@ export function ProductAnalysisTab({
       {/* VIEW 1: PRODUCT MATRIX (MASTER INVENTORY VIEW) */}
       {viewMode === 'matrix' && (
         <div className="space-y-4">
-          {/* Filter Bar */}
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 bg-white dark:bg-[#0A0A0A] p-4 rounded-2xl border border-slate-200/90 dark:border-[#1F1F1F] shadow-2xs">
-            <div className="flex flex-wrap items-center gap-2.5 flex-1 min-w-0">
-              {/* Search */}
-              <div className="relative min-w-[220px] max-w-sm flex-1">
-                <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
-                <input
-                  type="text"
-                  placeholder="Search product, category, SKU..."
-                  value={searchTerm}
+          {/* Filter Bar (Primary Search + Category + Collapsible Secondary Filters) */}
+          <div className="bg-white dark:bg-[#0A0A0A] p-4 rounded-2xl border border-slate-200/90 dark:border-[#1F1F1F] shadow-2xs space-y-3">
+            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+              <div className="flex flex-wrap items-center gap-2.5 flex-1 min-w-0">
+                {/* Search */}
+                <div className="relative min-w-[220px] max-w-sm flex-1">
+                  <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+                  <input aria-label="Search product, category, SKU"
+                    type="text"
+                    placeholder="Search product, category, SKU..."
+                    value={searchTerm}
+                    onChange={(e) => {
+                      setSearchTerm(e.target.value);
+                      setCurrentPage(1);
+                    }}
+                    className="w-full pl-9 pr-3 py-1.5 rounded-xl border border-slate-200 dark:border-[#1F1F1F] bg-slate-50 dark:bg-[#121212] text-xs font-medium text-slate-900 dark:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/30 focus:border-primary transition-all"
+                  />
+                </div>
+
+                {/* Category Filter */}
+                <select aria-label="Filter by category"
+                  value={selectedCategory}
                   onChange={(e) => {
-                    setSearchTerm(e.target.value);
+                    setSelectedCategory(e.target.value);
                     setCurrentPage(1);
                   }}
-                  className="w-full pl-9 pr-3 py-1.5 rounded-xl border border-slate-200 dark:border-[#1F1F1F] bg-slate-50 dark:bg-[#121212] text-xs font-medium text-slate-900 dark:text-white focus:outline-hidden focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all"
-                />
+                  className="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-[#1F1F1F] bg-slate-50 dark:bg-[#121212] text-xs font-medium text-slate-700 dark:text-slate-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/30 cursor-pointer"
+                >
+                  <option value="ALL">All Categories ({categories.length})</option>
+                  {categories.map((c) => (
+                    <option key={c} value={c}>
+                      {c}
+                    </option>
+                  ))}
+                </select>
+
+                {/* Collapsible Secondary Filters Toggle */}
+                {(() => {
+                  const secondaryCount = (selectedTier !== 'ALL' ? 1 : 0) + (selectedAbc !== 'ALL' ? 1 : 0);
+                  const expanded = showMoreFilters || secondaryCount > 0;
+                  return (
+                    <button
+                      type="button"
+                      onClick={() => setShowMoreFilters((prev) => !prev)}
+                      aria-expanded={expanded}
+                      className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-semibold transition-colors cursor-pointer ${
+                        expanded
+                          ? 'bg-orange-50 dark:bg-orange-950/30 border-primary/40 text-primary'
+                          : 'bg-slate-50 dark:bg-[#121212] border-slate-200 dark:border-[#1F1F1F] text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-[#1a1a1a]'
+                      }`}
+                    >
+                      <SlidersHorizontal className="w-3.5 h-3.5 shrink-0" />
+                      <span>More Filters</span>
+                      {secondaryCount > 0 && (
+                        <span className="px-1.5 py-0.5 rounded-full bg-primary text-white text-[11px] font-bold leading-none">
+                          {secondaryCount}
+                        </span>
+                      )}
+                    </button>
+                  );
+                })()}
               </div>
 
-              {/* Category Filter */}
-              <select
-                value={selectedCategory}
-                onChange={(e) => {
-                  setSelectedCategory(e.target.value);
-                  setCurrentPage(1);
-                }}
-                className="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-[#1F1F1F] bg-slate-50 dark:bg-[#121212] text-xs font-medium text-slate-700 dark:text-slate-200 focus:outline-hidden cursor-pointer"
-              >
-                <option value="ALL">All Categories ({categories.length})</option>
-                {categories.map((c) => (
-                  <option key={c} value={c}>
-                    {c}
-                  </option>
-                ))}
-              </select>
+              {/* Actions: Export CSV & Page Size */}
+              <div className="flex items-center gap-2 self-end lg:self-center">
+                <select aria-label="Rows per page"
+                  value={pageSize}
+                  onChange={(e) => {
+                    setPageSize(Number(e.target.value));
+                    setCurrentPage(1);
+                  }}
+                  className="px-2.5 py-1.5 rounded-xl border border-slate-200 dark:border-[#1F1F1F] bg-white dark:bg-[#121212] text-xs font-medium text-slate-700 dark:text-slate-200 cursor-pointer"
+                >
+                  <option value={15}>15 per page</option>
+                  <option value={25}>25 per page</option>
+                  <option value={50}>50 per page</option>
+                  <option value={100}>100 per page</option>
+                </select>
 
-              {/* Performance Tier Filter */}
-              <select
-                value={selectedTier}
-                onChange={(e) => {
-                  setSelectedTier(e.target.value);
-                  setCurrentPage(1);
-                }}
-                className="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-[#1F1F1F] bg-slate-50 dark:bg-[#121212] text-xs font-medium text-slate-700 dark:text-slate-200 focus:outline-hidden cursor-pointer"
-              >
-                <option value="ALL">All Performance Tiers</option>
-                <option value="TOP_PERFORMER">🌟 Top Performers</option>
-                <option value="CORE_STABLE">⚡ Core Stable</option>
-                <option value="HIGH_RETURN_RISK">⚠️ High Return Risk (&gt;25%)</option>
-                <option value="LOW_PERFORMER">📉 Low Movers / Dead Stock</option>
-              </select>
-
-              {/* ABC Pareto Filter */}
-              <select
-                value={selectedAbc}
-                onChange={(e) => {
-                  setSelectedAbc(e.target.value);
-                  setCurrentPage(1);
-                }}
-                className="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-[#1F1F1F] bg-slate-50 dark:bg-[#121212] text-xs font-medium text-slate-700 dark:text-slate-200 focus:outline-hidden cursor-pointer"
-              >
-                <option value="ALL">All ABC Classes</option>
-                <option value="A">Class A (Top 80% Revenue)</option>
-                <option value="B">Class B (Next 15% Revenue)</option>
-                <option value="C">Class C (Bottom 5% Revenue)</option>
-              </select>
+                <button
+                  type="button"
+                  onClick={handleExportCsv}
+                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-primary hover:bg-primary-dark text-white text-xs font-bold transition-all shadow-xs cursor-pointer"
+                  title="Export Product Analysis to CSV"
+                >
+                  <Download className="w-3.5 h-3.5" />
+                  <span>Export CSV</span>
+                </button>
+              </div>
             </div>
 
-            {/* Actions: Export CSV & Page Size */}
-            <div className="flex items-center gap-2 self-end lg:self-center">
-              <select
-                value={pageSize}
-                onChange={(e) => {
-                  setPageSize(Number(e.target.value));
-                  setCurrentPage(1);
-                }}
-                className="px-2.5 py-1.5 rounded-xl border border-slate-200 dark:border-[#1F1F1F] bg-white dark:bg-[#121212] text-xs font-medium text-slate-700 dark:text-slate-200 cursor-pointer"
-              >
-                <option value={15}>15 per page</option>
-                <option value={25}>25 per page</option>
-                <option value={50}>50 per page</option>
-                <option value={100}>100 per page</option>
-              </select>
+            {(showMoreFilters || selectedTier !== 'ALL' || selectedAbc !== 'ALL') && (
+              <div className="flex flex-wrap items-center gap-2.5 pt-2.5 border-t border-slate-100 dark:border-[#1A1A1A]">
+                {/* Performance Tier Filter */}
+                <select aria-label="Filter by performance tier"
+                  value={selectedTier}
+                  onChange={(e) => {
+                    setSelectedTier(e.target.value);
+                    setCurrentPage(1);
+                  }}
+                  className="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-[#1F1F1F] bg-slate-50 dark:bg-[#121212] text-xs font-medium text-slate-700 dark:text-slate-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/30 cursor-pointer"
+                >
+                  <option value="ALL">All Performance Tiers</option>
+                  <option value="TOP_PERFORMER">🌟 Top Performers</option>
+                  <option value="CORE_STABLE">⚡ Core Stable</option>
+                  <option value="HIGH_RETURN_RISK">⚠️ High Return Risk (&gt;25%)</option>
+                  <option value="LOW_PERFORMER">📉 Low Movers / Dead Stock</option>
+                </select>
 
-              <button
-                type="button"
-                onClick={handleExportCsv}
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-primary hover:bg-primary-dark text-white text-xs font-bold transition-all shadow-xs cursor-pointer"
-                title="Export Product Analysis to CSV"
-              >
-                <Download className="w-3.5 h-3.5" />
-                <span>Export CSV</span>
-              </button>
-            </div>
+                {/* ABC Pareto Filter */}
+                <select aria-label="Filter by ABC Pareto class"
+                  value={selectedAbc}
+                  onChange={(e) => {
+                    setSelectedAbc(e.target.value);
+                    setCurrentPage(1);
+                  }}
+                  className="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-[#1F1F1F] bg-slate-50 dark:bg-[#121212] text-xs font-medium text-slate-700 dark:text-slate-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/30 cursor-pointer"
+                >
+                  <option value="ALL">All ABC Classes</option>
+                  <option value="A">Class A (Top 80% Revenue)</option>
+                  <option value="B">Class B (Next 15% Revenue)</option>
+                  <option value="C">Class C (Bottom 5% Revenue)</option>
+                </select>
+
+                {(selectedTier !== 'ALL' || selectedAbc !== 'ALL') && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSelectedTier('ALL');
+                      setSelectedAbc('ALL');
+                      setCurrentPage(1);
+                    }}
+                    className="text-xs font-semibold text-primary hover:underline cursor-pointer px-2 py-1"
+                  >
+                    Reset filters
+                  </button>
+                )}
+              </div>
+            )}
           </div>
 
           {/* Master Product Table */}
@@ -1116,7 +1164,7 @@ export function ProductAnalysisTab({
               </div>
 
               {/* Selector */}
-              <select
+              <select aria-label="Select product for price simulator"
                 value={activeSimulatorProduct?.title || ''}
                 onChange={(e) => setSimulatorProductTitle(e.target.value)}
                 className="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-[#1F1F1F] bg-slate-50 dark:bg-[#121212] text-xs font-semibold text-slate-900 dark:text-white max-w-xs truncate cursor-pointer"

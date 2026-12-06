@@ -531,7 +531,7 @@ export function SkuPerformanceTab({ skuList, allOrderItems = [], onSelectOrder }
           <div className="flex items-center gap-3 w-full sm:w-auto flex-1 max-w-lg">
             <div className="relative w-full">
               <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
-              <input
+              <input aria-label="Search SKU code (101-0100), product name, wash, fit"
                 type="text"
                 placeholder="Search SKU code (101-0100), product name, wash, fit..."
                 value={searchTerm}
@@ -541,7 +541,7 @@ export function SkuPerformanceTab({ skuList, allOrderItems = [], onSelectOrder }
             </div>
 
             <label className="flex items-center gap-1.5 cursor-pointer text-xs font-semibold text-slate-700 dark:text-slate-300 select-none shrink-0">
-              <input
+              <input aria-label="Show high-return SKUs over 15 percent only"
                 type="checkbox"
                 checked={filterHighReturnOnly}
                 onChange={(e) => { setFilterHighReturnOnly(e.target.checked); setCurrentPage(1); }}
@@ -553,7 +553,7 @@ export function SkuPerformanceTab({ skuList, allOrderItems = [], onSelectOrder }
 
           <div className="flex items-center gap-2 w-full sm:w-auto justify-end">
             <span className="text-[11px] text-slate-500 dark:text-slate-400 font-medium">Sort By:</span>
-            <select
+            <select aria-label="Sort SKU performance by metric"
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value as 'returnRate' | 'deliveredRevenue' | 'returnedQty' | 'totalLoss' | 'grossQty')}
               className="bg-slate-50 dark:bg-deepBlack-sidebar border border-slate-200 dark:border-deepBlack-border rounded-lg px-2.5 py-1.5 text-xs text-slate-700 dark:text-slate-200 font-medium focus:outline-none focus:border-primary focus:bg-white dark:focus:bg-deepBlack-canvas"
@@ -776,7 +776,7 @@ export function SkuPerformanceTab({ skuList, allOrderItems = [], onSelectOrder }
               Showing {Math.min((currentPage - 1) * pageSize + 1, filteredSkus.length)} - {Math.min(currentPage * pageSize, filteredSkus.length)} of {filteredSkus.length} styles
             </span>
             <span className="text-slate-300 dark:text-slate-600">•</span>
-            <select
+            <select aria-label="Rows per page"
               value={pageSize}
               onChange={(e) => { setPageSize(Number(e.target.value)); setCurrentPage(1); }}
               className="bg-white dark:bg-deepBlack-card border border-slate-200 dark:border-deepBlack-border rounded px-1.5 py-0.5 text-xs text-slate-600 dark:text-slate-300"

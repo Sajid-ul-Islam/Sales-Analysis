@@ -276,8 +276,8 @@ describe('Deterministic Analytics & Slicing Engine', () => {
         itemName: 'Formal Shirt',
         customerName: 'Live Buyer 2',
         phone: '01722222222',
-        deliveryStatus: 'In Transit',
-        pathaoStatus: 'In Transit',
+        deliveryStatus: 'Processing',
+        pathaoStatus: 'Pending',
         courierCollectedCod: 0,
       },
       {

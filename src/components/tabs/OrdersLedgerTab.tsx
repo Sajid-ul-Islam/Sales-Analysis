@@ -2,7 +2,7 @@
 
 import React, { useState, useMemo, useEffect } from 'react';
 import { ReconciledOrderRow } from '@/types';
-import { Search, ChevronLeft, ChevronRight, Eye, Copy, Check, Download, FileSpreadsheet } from 'lucide-react';
+import { Search, ChevronLeft, ChevronRight, Eye, Copy, Check, Download, FileSpreadsheet, SlidersHorizontal } from 'lucide-react';
 import { OrderDetailModal } from '@/components/OrderDetailModal';
 import { getManualOverrides, ManualOverride } from '@/lib/overrideStore';
 import { FulfillmentBadge, StatusBadge, SuffixHygieneBadge, NoSearchResults, FilterChipBar, FilterChipItem } from '@/components/common';
@@ -27,6 +27,7 @@ export function OrdersLedgerTab({ orders, initialStatusFilter, initialTerritoryF
   const [branchFilter, setBranchFilter] = useState('ALL');
   const [territoryFilter, setTerritoryFilter] = useState(initialTerritoryFilter || 'ALL');
   const [aiTagFilter, setAiTagFilter] = useState('ALL');
+  const [showMoreFilters, setShowMoreFilters] = useState(false);
   const [currentPage, setCurrentPage] = useState(1);
   const [pageSize, setPageSize] = useState(25);
   const [selectedOrderId, setSelectedOrderId] = useState<string | null>(null);
@@ -366,7 +367,7 @@ export function OrdersLedgerTab({ orders, initialStatusFilter, initialTerritoryF
         <div className="flex flex-wrap items-center gap-2.5 flex-1 min-w-0">
           <div className="relative w-full sm:w-72 md:w-80 shrink-0">
             <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
-            <input
+            <input aria-label="Search by Order ID, Phone, Customer, SKU"
               type="text"
               placeholder="Search by Order ID, Phone, Customer, SKU..."
               value={searchTerm}
@@ -401,7 +402,7 @@ export function OrdersLedgerTab({ orders, initialStatusFilter, initialTerritoryF
               </svg>
               <span>Clear Filters</span>
             </button>
-            <select
+            <select aria-label="Filter by delivery status"
               value={statusFilter}
               onChange={(e) => {
                 setStatusFilter(e.target.value);
@@ -418,7 +419,39 @@ export function OrdersLedgerTab({ orders, initialStatusFilter, initialTerritoryF
               <option value="FULL_RETURN">All Returns (Full)</option>
             </select>
 
-            <select
+            {(() => {
+              const secondaryCount =
+                (branchFilter !== 'ALL' ? 1 : 0) +
+                (territoryFilter !== 'ALL' ? 1 : 0) +
+                (aiTagFilter !== 'ALL' ? 1 : 0);
+              const expanded = showMoreFilters || secondaryCount > 0;
+              return (
+                <button
+                  type="button"
+                  onClick={() => setShowMoreFilters((prev) => !prev)}
+                  aria-expanded={expanded}
+                  className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border text-xs font-semibold transition-colors cursor-pointer shrink-0 ${
+                    expanded
+                      ? 'bg-orange-50 dark:bg-orange-950/30 border-primary/40 text-primary'
+                      : 'bg-slate-50 dark:bg-deepBlack-sidebar border-slate-200 dark:border-deepBlack-border text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-deepBlack-hover'
+                  }`}
+                >
+                  <SlidersHorizontal className="w-3.5 h-3.5 shrink-0" />
+                  <span>More Filters</span>
+                  {secondaryCount > 0 && (
+                    <span className="px-1.5 py-0.5 rounded-full bg-primary text-white text-[11px] font-bold leading-none">
+                      {secondaryCount}
+                    </span>
+                  )}
+                </button>
+              );
+            })()}
+          </div>
+        </div>
+
+        {(showMoreFilters || branchFilter !== 'ALL' || territoryFilter !== 'ALL' || aiTagFilter !== 'ALL') && (
+          <div className="w-full xl:w-auto flex flex-wrap items-center gap-2 pt-2 xl:pt-0 border-t xl:border-t-0 border-slate-100 dark:border-deepBlack-border">
+            <select aria-label="Filter by fulfillment branch"
               value={branchFilter}
               onChange={(e) => {
                 setBranchFilter(e.target.value);
@@ -434,7 +467,7 @@ export function OrdersLedgerTab({ orders, initialStatusFilter, initialTerritoryF
               <option value="Sylhet Branch">Sylhet Branch (s)</option>
             </select>
 
-            <select
+            <select aria-label="Filter by delivery territory"
               value={territoryFilter}
               onChange={(e) => {
                 setTerritoryFilter(e.target.value);
@@ -448,7 +481,7 @@ export function OrdersLedgerTab({ orders, initialStatusFilter, initialTerritoryF
             </select>
 
             {availableAiTags.length > 0 && (
-              <select
+              <select aria-label="Filter by AI tag"
                 value={aiTagFilter}
                 onChange={(e) => {
                   setAiTagFilter(e.target.value);
@@ -463,14 +496,14 @@ export function OrdersLedgerTab({ orders, initialStatusFilter, initialTerritoryF
               </select>
             )}
           </div>
-        </div>
+        )}
 
         <div className="flex items-center gap-2.5 w-full xl:w-auto justify-between xl:justify-end text-xs text-slate-500 dark:text-slate-400 shrink-0 flex-wrap">
           <span>
             Showing <strong className="text-slate-900 dark:text-white">{filteredOrders.length.toLocaleString()}</strong> records
           </span>
 
-          <select
+          <select aria-label="Rows per page"
             value={pageSize}
             onChange={(e) => {
               setPageSize(Number(e.target.value));
@@ -521,7 +554,7 @@ export function OrdersLedgerTab({ orders, initialStatusFilter, initialTerritoryF
         </div>
 
         <div
-          className="overflow-x-auto overflow-y-auto max-h-[72vh] min-w-0 relative focus:outline-none w-full"
+          className="overflow-x-auto overflow-y-auto max-h-[72vh] min-w-0 relative focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 w-full"
           tabIndex={0}
           role="region"
           aria-label="Orders Ledger Table"

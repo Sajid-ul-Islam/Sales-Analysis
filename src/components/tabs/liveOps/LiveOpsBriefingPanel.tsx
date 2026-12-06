@@ -436,7 +436,7 @@ export function LiveOpsBriefingPanel({
                       </td>
                       <td className="py-2.5 px-3 text-center whitespace-nowrap">
                         {p.velocityScore === 'HOT' ? (
-                          <span className="px-2 py-0.5 rounded-full text-[11px] font-black bg-orange-50 dark:bg-orange-950/40 text-orange-700 dark:text-orange-300 border border-orange-200 dark:border-orange-800 animate-pulse">
+                          <span className="px-2 py-0.5 rounded-full text-[11px] font-black bg-orange-50 dark:bg-orange-950/40 text-orange-700 dark:text-orange-300 border border-orange-200 dark:border-orange-800">
                             🔥 HOT
                           </span>
                         ) : p.velocityScore === 'FAST' ? (

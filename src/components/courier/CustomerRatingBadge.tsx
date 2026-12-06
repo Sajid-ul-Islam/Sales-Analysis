@@ -74,7 +74,7 @@ export function CustomerRatingBadge({
     case 'RISKY':
       return (
         <span
-          className={`inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[11px] font-bold tracking-tight bg-rose-50 text-rose-700 border border-rose-200 dark:bg-rose-950/50 dark:text-rose-300 dark:border-rose-800 shadow-2xs animate-pulse ${className}`}
+          className={`inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[11px] font-bold tracking-tight bg-rose-50 text-rose-700 border border-rose-200 dark:bg-rose-950/50 dark:text-rose-300 dark:border-rose-800 shadow-2xs ${className}`}
           title={tooltip}
         >
           <ShieldAlert className="w-3 h-3 text-rose-600 dark:text-rose-400 shrink-0" />

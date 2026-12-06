@@ -45,7 +45,7 @@ export function OutletOrdersStreamView({
           {/* Outlet Selector Dropdown (Physical Outlets Only) */}
           <div className="flex items-center gap-1.5">
             <span className="text-xs text-slate-600 dark:text-slate-400 font-medium">Branch:</span>
-            <select
+            <select aria-label="Filter by outlet branch"
               value={selectedOutletFilter}
               onChange={(e) => onChangeOutletFilter(e.target.value)}
               className="px-2.5 py-1.5 bg-slate-50 dark:bg-deepBlack-canvas border border-slate-200 dark:border-deepBlack-border rounded-lg text-xs font-bold text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-1 focus:ring-primary cursor-pointer"
@@ -62,7 +62,7 @@ export function OutletOrdersStreamView({
           {/* Status Filter */}
           <div className="flex items-center gap-1.5">
             <span className="text-xs text-slate-600 dark:text-slate-400 font-medium">Status:</span>
-            <select
+            <select aria-label="Filter by delivery status"
               value={statusFilter}
               onChange={(e) => onChangeStatusFilter(e.target.value)}
               className="px-2.5 py-1.5 bg-slate-50 dark:bg-deepBlack-canvas border border-slate-200 dark:border-deepBlack-border rounded-lg text-xs font-bold text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-1 focus:ring-primary cursor-pointer"
@@ -79,7 +79,7 @@ export function OutletOrdersStreamView({
         {/* Search Box */}
         <div className="relative w-full md:w-64">
           <Search className="w-3.5 h-3.5 text-slate-400 dark:text-slate-500 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-          <input
+          <input aria-label="Search Order #, customer, phone, items"
             type="text"
             value={searchTerm}
             onChange={(e) => onChangeSearchTerm(e.target.value)}

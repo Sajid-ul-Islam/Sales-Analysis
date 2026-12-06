@@ -357,7 +357,7 @@ export function ExchangedOrdersTab({
       <div className="bg-white dark:bg-deepBlack-card rounded-xl border border-slate-200/80 dark:border-deepBlack-border p-4 shadow-xs flex flex-col sm:flex-row items-center justify-between gap-3">
         <div className="relative w-full sm:w-96">
           <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
-          <input
+          <input aria-label="Search by Order ID (15598), D-15598, Consignment, Phone, Name"
             type="text"
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}

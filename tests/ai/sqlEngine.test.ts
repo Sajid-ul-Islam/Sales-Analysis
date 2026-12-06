@@ -107,6 +107,16 @@ describe('In-Memory SQL Engine for DEEN Assistant', () => {
       expect(validateSqlSafety('SELECT * FROM orders; SELECT * FROM users').isValid).toBe(false);
     });
 
+    it('blocks AlaSQL JavaScript escape expressions and prototype access', () => {
+      expect(validateSqlSafety('SELECT =process.env FROM orders').isValid).toBe(false);
+      expect(validateSqlSafety('SELECT orderId->constructor FROM orders').isValid).toBe(false);
+      expect(validateSqlSafety("SELECT require('fs') FROM orders").isValid).toBe(false);
+      expect(validateSqlSafety('SELECT Function("return 1")() FROM orders').isValid).toBe(false);
+      expect(validateSqlSafety('SELECT __proto__ FROM orders').isValid).toBe(false);
+      expect(validateSqlSafety('SEARCH / FROM orders').isValid).toBe(false);
+      expect(validateSqlSafety('SELECT VALUE OF orders').isValid).toBe(false);
+    });
+
     it('enforces row limit clamp', () => {
       expect(sanitizeSqlLimit('SELECT * FROM orders')).toBe('SELECT * FROM orders LIMIT 50');
       expect(sanitizeSqlLimit('SELECT * FROM orders LIMIT 10')).toBe('SELECT * FROM orders LIMIT 10');

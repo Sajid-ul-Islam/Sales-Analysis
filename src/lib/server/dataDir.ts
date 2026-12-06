@@ -1,4 +1,5 @@
 import fs from 'fs';
+import os from 'os';
 import path from 'path';
 
 const BUNDLED_DATA_DIR = path.join(process.cwd(), 'src', 'data');
@@ -32,11 +33,27 @@ export function resolveDataFilePath(filename: string): string {
 
 /**
  * Resolves a data file path for writing (ensuring parent directory exists).
+ * Falls back gracefully to src/data or os.tmpdir() if a configured DATA_DIR
+ * (e.g. /var/data on a Render Free instance without a mounted disk) is unwritable.
  */
 export function resolveWritableDataFilePath(filename: string): string {
-  const targetDir = getConfiguredDataDir();
-  if (!fs.existsSync(targetDir)) {
-    fs.mkdirSync(targetDir, { recursive: true });
+  const candidates = [
+    getConfiguredDataDir(),
+    BUNDLED_DATA_DIR,
+    path.join(os.tmpdir(), 'deen-sales-data'),
+  ];
+
+  for (const dir of candidates) {
+    try {
+      if (!fs.existsSync(dir)) {
+        fs.mkdirSync(dir, { recursive: true });
+      }
+      fs.accessSync(dir, fs.constants.W_OK);
+      return path.join(dir, filename);
+    } catch {
+      // Try next writable fallback directory
+    }
   }
-  return path.join(targetDir, filename);
+
+  return path.join(os.tmpdir(), filename);
 }

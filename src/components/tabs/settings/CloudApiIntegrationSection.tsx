@@ -163,7 +163,7 @@ export function CloudApiIntegrationSection({
                     </span>
                     <div>
                       <label className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase block mb-1">Store URL</label>
-                      <input
+                      <input aria-label="WooCommerce store URL"
                         type="text"
                         value={wcStoreUrl}
                         onChange={(e) => setWcStoreUrl(e.target.value)}
@@ -173,7 +173,7 @@ export function CloudApiIntegrationSection({
                     </div>
                     <div>
                       <label className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase block mb-1">Consumer Key (ck_...)</label>
-                      <input
+                      <input aria-label="WooCommerce consumer key"
                         type="text"
                         value={wcConsumerKey}
                         onChange={(e) => setWcConsumerKey(e.target.value)}
@@ -183,7 +183,7 @@ export function CloudApiIntegrationSection({
                     </div>
                     <div>
                       <label className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase block mb-1">Consumer Secret (cs_...)</label>
-                      <input
+                      <input aria-label="WooCommerce consumer secret"
                         type="password"
                         value={wcConsumerSecret}
                         onChange={(e) => setWcConsumerSecret(e.target.value)}
@@ -201,7 +201,7 @@ export function CloudApiIntegrationSection({
                     </span>
                     <div>
                       <label className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase block mb-1">Client ID</label>
-                      <input
+                      <input aria-label="Pathao OAuth client ID"
                         type="text"
                         value={pathaoClientId}
                         onChange={(e) => setPathaoClientId(e.target.value)}
@@ -211,7 +211,7 @@ export function CloudApiIntegrationSection({
                     </div>
                     <div>
                       <label className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase block mb-1">Client Secret</label>
-                      <input
+                      <input aria-label="Pathao OAuth client secret"
                         type="password"
                         value={pathaoClientSecret}
                         onChange={(e) => setPathaoClientSecret(e.target.value)}
@@ -221,7 +221,7 @@ export function CloudApiIntegrationSection({
                     </div>
                     <div>
                       <label className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase block mb-1">Username / Account Email</label>
-                      <input
+                      <input aria-label="Pathao account email or username"
                         type="text"
                         value={pathaoUsername}
                         onChange={(e) => setPathaoUsername(e.target.value)}
@@ -443,7 +443,7 @@ export function CloudApiIntegrationSection({
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div>
                   <label className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase block mb-1">Start Date</label>
-                  <input
+                  <input aria-label="Sync start date"
                     type="date"
                     value={startDate}
                     onChange={(e) => setStartDate(e.target.value)}
@@ -452,7 +452,7 @@ export function CloudApiIntegrationSection({
                 </div>
                 <div>
                   <label className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase block mb-1">End Date</label>
-                  <input
+                  <input aria-label="Sync end date"
                     type="date"
                     value={endDate}
                     onChange={(e) => setEndDate(e.target.value)}
@@ -461,7 +461,7 @@ export function CloudApiIntegrationSection({
                 </div>
                 <div>
                   <label className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase block mb-1">Order Status</label>
-                  <select
+                  <select aria-label="Filter order sync status"
                     value={orderStatus}
                     onChange={(e) => setOrderStatus(e.target.value)}
                     className="w-full px-3 py-1.5 text-xs bg-white dark:bg-deepBlack-canvas border border-slate-200 dark:border-deepBlack-border rounded-lg text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-1 focus:ring-primary"

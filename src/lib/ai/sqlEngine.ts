@@ -162,13 +162,18 @@ export function validateSqlSafety(sql: string): { isValid: boolean; reason?: str
     return { isValid: false, reason: 'Only read-only SELECT queries are permitted.' };
   }
 
-  // Reject destructive SQL DDL/DML keywords
+  // Reject destructive SQL DDL/DML keywords and AlaSQL JS-escape execution vectors
   const forbiddenPatterns = [
     /\b(INSERT|UPDATE|DELETE|DROP|ALTER|CREATE|TRUNCATE|RENAME|REPLACE)\b/i,
-    /\b(EXEC|EXECUTE|DECLARE|SET|GRANT|REVOKE)\b/i,
+    /\b(EXEC|EXECUTE|DECLARE|SET|GRANT|REVOKE|CALL|SEARCH|SOURCE)\b/i,
     /\bINTO\s+(OUTFILE|DUMPFILE)\b/i,
     /\bLOAD\s+DATA\b/i,
     /\b(ATTACH|DETACH|PRAGMA)\b/i,
+    /\bVALUE\s+OF\b/i,
+    /->/,
+    /^\s*SELECT\s+=/i,
+    /\b(process|global|globalThis|require|Function|constructor|__proto__|prototype|eval|window|document|fetch)\b/,
+    /\bimport\s*\(/i,
   ];
 
   for (const pattern of forbiddenPatterns) {

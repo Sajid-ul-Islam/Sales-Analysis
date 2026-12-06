@@ -158,15 +158,24 @@ export function parseOrderDate(val: unknown): Date | null {
     }
 
     // Common Bangladesh / UK date formats: DD/MM/YYYY or DD-MM-YYYY (with optional HH:mm:ss)
+    // Explicitly pinned to Asia/Dhaka (+06:00) so UTC servers (e.g. Render) never shift evening orders to the next day.
     const dmyMatch = trimmed.match(/^(\d{1,2})[-/](\d{1,2})[-/](\d{4})(?:\s+(\d{1,2}):(\d{1,2})(?::(\d{1,2}))?)?/);
     if (dmyMatch) {
-      const day = parseInt(dmyMatch[1], 10);
-      const month = parseInt(dmyMatch[2], 10) - 1;
-      const year = parseInt(dmyMatch[3], 10);
-      const hour = dmyMatch[4] ? parseInt(dmyMatch[4], 10) : 0;
-      const min = dmyMatch[5] ? parseInt(dmyMatch[5], 10) : 0;
-      const sec = dmyMatch[6] ? parseInt(dmyMatch[6], 10) : 0;
-      const d = new Date(year, month, day, hour, min, sec);
+      const dayNum = parseInt(dmyMatch[1], 10);
+      const monthNum = parseInt(dmyMatch[2], 10);
+      const yearStr = dmyMatch[3];
+      if (monthNum < 1 || monthNum > 12 || dayNum < 1 || dayNum > 31) return null;
+      const dd = String(dayNum).padStart(2, '0');
+      const mm = String(monthNum).padStart(2, '0');
+      if (dmyMatch[4] !== undefined) {
+        const hh = String(parseInt(dmyMatch[4], 10)).padStart(2, '0');
+        const min = String(parseInt(dmyMatch[5], 10)).padStart(2, '0');
+        const sec = String(dmyMatch[6] ? parseInt(dmyMatch[6], 10) : 0).padStart(2, '0');
+        const d = new Date(`${yearStr}-${mm}-${dd}T${hh}:${min}:${sec}+06:00`);
+        return isNaN(d.getTime()) ? null : d;
+      }
+      // Date-only DD/MM/YYYY: anchor at midday Dhaka (+06:00) consistent with YYYY-MM-DD and parsers.ts
+      const d = new Date(`${yearStr}-${mm}-${dd}T12:00:00+06:00`);
       return isNaN(d.getTime()) ? null : d;
     }
 
@@ -637,26 +646,42 @@ export function computePeriodMetrics(
     const cat = (r.orderCategory || r.deliveryCategory || '').toString().toUpperCase();
     const status = (r.deliveryStatus || r.reconciledDeliveryStatus || r.status || '').toString().toLowerCase();
 
-    const isExchange = cat === 'EXCHANGE' || status.includes('exchange');
-    const isPartial = !isExchange && (cat === 'PARTIAL' || status.includes('partial'));
-    const isReturned = !isExchange && !isPartial && (cat === 'FULL_RETURN' || status.includes('return') || status.includes('rto') || status.includes('cancel'));
-    const isDelivered = cat === 'DELIVERED' || (!isExchange && !isPartial && !isReturned && (status.includes('delivered') || status.includes('received') || status.includes('kept')));
+    const isCancelled = cat === 'CANCELLED' || status.includes('cancel');
+    const isInTransit = cat === 'IN_TRANSIT' || status.includes('in transit') || status.includes('pending settlement');
+    const isExchange = !isCancelled && (cat === 'EXCHANGE' || status.includes('exchange'));
+    const isPartial = !isCancelled && !isInTransit && !isExchange && (cat === 'PARTIAL' || status.includes('partial'));
+    const isReturned = !isCancelled && !isInTransit && !isExchange && !isPartial && (cat === 'FULL_RETURN' || status.includes('return') || status.includes('rto'));
+    const isDelivered = !isCancelled && !isInTransit && !isExchange && !isPartial && !isReturned && (cat === 'DELIVERED' || status.includes('delivered') || status.includes('received') || status.includes('kept') || status === '' || status === 'completed');
 
-    if (!orderId || !seenOrderIds.has(orderId)) {
-      if (orderId) seenOrderIds.add(orderId);
-      totalOrders++;
-      grossRevenue += amountNum;
-
-      if (isPartial) partialOrders++;
-      else if (isReturned) returnedOrders++;
-      else if (isExchange) exchangeOrders++;
-      else deliveredOrders++;
+    if (isCancelled || isInTransit) {
+      continue;
     }
 
-    if (isDelivered || isExchange) {
-      deliveredRevenue += amountNum;
-    } else if (isPartial) {
-      deliveredRevenue += Math.round(amountNum * 0.5);
+    const isFirstRowForOrder = !orderId || !seenOrderIds.has(orderId);
+    if (isFirstRowForOrder) {
+      if (orderId) seenOrderIds.add(orderId);
+      if (isExchange) {
+        exchangeOrders++;
+      } else {
+        totalOrders++;
+        grossRevenue += amountNum;
+
+        if (isPartial) partialOrders++;
+        else if (isReturned) returnedOrders++;
+        else deliveredOrders++;
+      }
+    }
+
+    // Never book exchanges as delivered revenue, and avoid double-counting order-level totals across line items
+    const rowNetImpact = typeof r.netRevenueImpact === 'number' ? r.netRevenueImpact : null;
+    if (!isExchange) {
+      if (rowNetImpact !== null) {
+        deliveredRevenue += rowNetImpact;
+      } else if (isFirstRowForOrder) {
+        if (isDelivered) {
+          deliveredRevenue += amountNum;
+        }
+      }
     }
   }
 

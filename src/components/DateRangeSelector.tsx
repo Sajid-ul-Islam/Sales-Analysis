@@ -736,7 +736,7 @@ export function DateRangeSelector({
 
                   {/* Dropdowns for Month and Year */}
                   <div className="flex items-center gap-1.5">
-                    <select
+                    <select aria-label="Calendar month"
                       value={viewMonth}
                       onChange={(e) => setViewMonth(Number(e.target.value))}
                       className="px-2.5 py-1 bg-slate-100 dark:bg-[#181818] border border-slate-200/80 dark:border-[#262626] rounded-lg text-xs font-bold text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-1 focus:ring-primary cursor-pointer"
@@ -748,7 +748,7 @@ export function DateRangeSelector({
                       ))}
                     </select>
 
-                    <select
+                    <select aria-label="Calendar year"
                       value={viewYear}
                       onChange={(e) => setViewYear(Number(e.target.value))}
                       className="px-2.5 py-1 bg-slate-100 dark:bg-[#181818] border border-slate-200/80 dark:border-[#262626] rounded-lg text-xs font-bold text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-1 focus:ring-primary cursor-pointer font-mono"
@@ -913,7 +913,7 @@ export function DateRangeSelector({
                       <label className="block text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-1">
                         Start Date
                       </label>
-                      <input
+                      <input aria-label="Custom start date"
                         type="date"
                         value={startInput}
                         min={minDateIso}
@@ -926,7 +926,7 @@ export function DateRangeSelector({
                       <label className="block text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-1">
                         End Date
                       </label>
-                      <input
+                      <input aria-label="Custom end date"
                         type="date"
                         value={endInput}
                         min={startInput || minDateIso}

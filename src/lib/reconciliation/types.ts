@@ -17,6 +17,10 @@ export interface IngestionOptions {
   cogsPercent?: number;
   exactTolerance?: number;
   metaAdCost?: number;
+  /** Number of days in the active date slice (used to prorate monthly ad cost when enabled) */
+  dateScopeDays?: number;
+  /** When true (or when metaAdCost is omitted and order dates span < 28 days), prorates monthly ad budget to active days */
+  prorateMetaAdCost?: boolean;
 }
 
 export interface ReconciliationResult {

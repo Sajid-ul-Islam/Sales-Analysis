@@ -50,10 +50,10 @@ describe('Role RBAC Helpers, Security Headers & Cursor Event Polling API', () =>
 
   it('configures baseline clickjacking, MIME-sniffing, and CSP headers in next.config.mjs', async () => {
     const resolved = nextConfig('phase-production-build');
-    const headersList = await resolved.headers();
+    const headersList = await resolved.headers!();
     const globalRule = headersList.find((r: { source: string }) => r.source === '/(.*)');
     expect(globalRule).toBeDefined();
-    const map = new Map(globalRule.headers.map((h: { key: string; value: string }) => [h.key, h.value]));
+    const map = new Map(globalRule!.headers.map((h: { key: string; value: string }) => [h.key, h.value]));
     expect(map.get('X-Frame-Options')).toBe('DENY');
     expect(map.get('X-Content-Type-Options')).toBe('nosniff');
     expect(String(map.get('Content-Security-Policy'))).toContain("frame-ancestors 'none'");

@@ -685,7 +685,7 @@ export function CloudSyncBar({ onDataSynced, activeOrders, provenance, activeDat
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-3 border-t border-slate-200 dark:border-deepBlack-border">
               <div>
                 <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">Start Date</label>
-                <input
+                <input aria-label="Sync start date"
                   type="date"
                   value={startDate}
                   onChange={(e) => {
@@ -698,7 +698,7 @@ export function CloudSyncBar({ onDataSynced, activeOrders, provenance, activeDat
 
               <div>
                 <label className="block text-[11px] font-bold text-slate-600 mb-1">End Date</label>
-                <input
+                <input aria-label="Sync end date"
                   type="date"
                   value={endDate}
                   onChange={(e) => {
@@ -711,7 +711,7 @@ export function CloudSyncBar({ onDataSynced, activeOrders, provenance, activeDat
 
               <div>
                 <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">WooCommerce Order Status</label>
-                <select
+                <select aria-label="Filter order sync status"
                   value={orderStatus}
                   onChange={(e) => setOrderStatus(e.target.value)}
                   className="w-full text-xs px-3 py-1.5 rounded-lg border border-slate-200 dark:border-deepBlack-border bg-white dark:bg-deepBlack-card text-slate-800 dark:text-slate-100 focus:outline-none focus:border-primary"
@@ -792,7 +792,7 @@ export function CloudSyncBar({ onDataSynced, activeOrders, provenance, activeDat
 
               <div className="flex items-center gap-3">
                 <label className="flex items-center gap-1.5 font-bold text-slate-700 dark:text-slate-300 cursor-pointer select-none text-[11px]">
-                  <input
+                  <input aria-label="Force live WooCommerce API sync"
                     type="checkbox"
                     checked={forceLiveSync}
                     onChange={(e) => setForceLiveSync(e.target.checked)}

@@ -11,6 +11,7 @@ import { OfflineBanner } from '@/components/common/OfflineBanner';
 import { LoadingProgress } from '@/components/common/LoadingProgress';
 import { EmptyState } from '@/components/common/EmptyState';
 import { useDashboardData } from '@/context/DashboardDataContext';
+import { useDashboardUI } from '@/context/DashboardUIContext';
 import { DEEN_COOKIE_KEYS, getCookie, setCookie } from '@/lib/cookieManager';
 import type { RawOrderRow } from '@/types';
 
@@ -82,8 +83,6 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
     setPartialFile,
     exchangeFile,
     setExchangeFile,
-    mobileMenuOpen,
-    setMobileMenuOpen,
     isSessionRecoveryOpen,
     setIsSessionRecoveryOpen,
     celebrationModalData,
@@ -92,10 +91,6 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
     customDateRange,
     dateFilterResult,
     handleDateScopeChange,
-    isWeekComparisonOpen,
-    setIsWeekComparisonOpen,
-    comparisonMode,
-    setComparisonMode,
     rawOrders,
     rawPathaoDelivery,
     rawReturns,
@@ -114,6 +109,26 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
     statusMessage,
     setStatusMessage,
     result,
+    handleResetBaseline,
+    handleProcessUploadedFiles,
+    handleLiveSyncData,
+    handleSyncWooCommerceForScope,
+    handleRefreshLiveData,
+    handleLoadFullDataset,
+    handleSwitchDataSource,
+    handleApplyAgenticAction,
+    handleExport,
+    handleExportMonthlyNetSales,
+    realtimeSync,
+  } = useDashboardData();
+
+  const {
+    mobileMenuOpen,
+    setMobileMenuOpen,
+    isWeekComparisonOpen,
+    setIsWeekComparisonOpen,
+    comparisonMode,
+    setComparisonMode,
     isCopilotOpen,
     setIsCopilotOpen,
     copilotInitialQuery,
@@ -129,18 +144,7 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
     handleToggleTheme,
     isSidebarCollapsed,
     handleToggleSidebarCollapse,
-    handleResetBaseline,
-    handleProcessUploadedFiles,
-    handleLiveSyncData,
-    handleSyncWooCommerceForScope,
-    handleRefreshLiveData,
-    handleLoadFullDataset,
-    handleSwitchDataSource,
-    handleApplyAgenticAction,
-    handleExport,
-    handleExportMonthlyNetSales,
-    realtimeSync,
-  } = useDashboardData();
+  } = useDashboardUI();
 
   if (!isDashboardRoute) {
     return <>{children}</>;
@@ -377,7 +381,7 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
                   </strong>
                   <span>of {rawOrders.length.toLocaleString()} orders</span>
                   {dateFilterResult.subLabel && (
-                    <span className="text-[11px] text-slate-400 dark:text-slate-500 font-mono">
+                    <span className="text-[11px] text-slate-600 dark:text-slate-400 font-mono">
                       • {dateFilterResult.subLabel}
                     </span>
                   )}

@@ -439,8 +439,8 @@ export function SettingsTab({
       cogsPercent,
       exactTolerance,
       metaAdCost,
-      excludeAugust,
-      excludePOS,
+      excludeAugust: Boolean(excludeAugust),
+      excludePOS: Boolean(excludePOS),
       wcStoreUrl,
       wcConsumerKey,
       wcConsumerSecret,
@@ -748,8 +748,8 @@ export function SettingsTab({
           if (parsed.parameters.cogsPercent !== undefined) setCogsPercent(parsed.parameters.cogsPercent);
           if (parsed.parameters.exactTolerance !== undefined) setExactTolerance(parsed.parameters.exactTolerance);
           if (parsed.parameters.metaAdCost !== undefined) setMetaAdCost(parsed.parameters.metaAdCost);
-          if (parsed.parameters.excludeAugust !== undefined) setExcludeAugust(parsed.parameters.excludeAugust);
-          if (parsed.parameters.excludePOS !== undefined) setExcludePOS(parsed.parameters.excludePOS);
+          if (parsed.parameters.excludeAugust !== undefined) setExcludeAugust?.(parsed.parameters.excludeAugust);
+          if (parsed.parameters.excludePOS !== undefined) setExcludePOS?.(parsed.parameters.excludePOS);
         }
         if (parsed.themeSettings) {
           setThemeSettings(parsed.themeSettings);
@@ -875,7 +875,7 @@ export function SettingsTab({
         </div>
 
         <CloudSyncBar
-          onDataSynced={onDataSynced}
+          onDataSynced={onDataSynced ?? (() => {})}
           activeOrders={activeOrders}
           provenance={provenance}
           activeDataset={activeDataset}

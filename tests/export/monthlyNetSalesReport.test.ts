@@ -368,7 +368,7 @@ describe('Monthly Net Sales Report (.xlsx) Export Engine', () => {
     const wb = buildMonthlyNetSalesWorkbook(mockResult, { monthLabel: 'October 2026' });
 
     const commercialSheet = wb.Sheets['Commercial Orders Ledger'];
-    const rows = XLSX.utils.sheet_to_json(commercialSheet);
+    const rows = XLSX.utils.sheet_to_json<Record<string, unknown>>(commercialSheet);
     expect(rows.length).toBeGreaterThan(0);
 
     const firstRow = rows[0];

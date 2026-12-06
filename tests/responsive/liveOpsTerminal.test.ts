@@ -1155,14 +1155,14 @@ describe('Live Operations & Shipped Orders Engine (DEEN-OPS Specification)', () 
       expect(briefing.totalRevenue).toBe(2200);
 
       // 2. Channel split must show 1 ecom, 0 outlet, 1 exchange
-      expect(briefing.channelBreakdown.totalOrders).toBe(1);
-      expect(briefing.channelBreakdown.ecomCount).toBe(1);
-      expect(briefing.channelBreakdown.outletCount).toBe(0);
-      expect(briefing.channelBreakdown.exchangeCount).toBe(1);
+      expect(briefing.channelBreakdown?.totalOrders).toBe(1);
+      expect(briefing.channelBreakdown?.ecomCount).toBe(1);
+      expect(briefing.channelBreakdown?.outletCount).toBe(0);
+      expect(briefing.channelBreakdown?.exchangeCount).toBe(1);
 
       // 3. Telemetry must be derived strictly from the commercial online order
-      expect(briefing.fulfillment.lastShippedOrder).toBe('18100');
-      expect(briefing.fulfillment.lastPathaoPrint).toBe('CID-ONLINE-100');
+      expect(briefing.fulfillment?.lastShippedOrder).toBe('18100');
+      expect(briefing.fulfillment?.lastPathaoPrint).toBe('CID-ONLINE-100');
 
       // 4. Clipboard text formatting must omit POS outlet and label Ecom as Ecom + Outlet dispatch
       expect(briefing.clipboardText).toContain('🛒 *Total Orders:* 1');

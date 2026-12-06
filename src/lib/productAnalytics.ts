@@ -322,6 +322,16 @@ export function computeProductAnalytics(
   const globalSizeMap = new Map<string, { gross: number; returned: number }>();
 
   for (const r of orders) {
+    // Exclude non-commercial / unsettled categories so exchanges, cancellations, and in-transit orders
+    // never inflate delivered revenue, return rates, or return losses.
+    if (
+      r.orderCategory === 'EXCHANGE' ||
+      r.orderCategory === 'CANCELLED' ||
+      r.orderCategory === 'IN_TRANSIT'
+    ) {
+      continue;
+    }
+
     const rawName = r.itemName || 'Apparel Item';
     const { parentTitle, size } = extractProductAndSize(rawName);
     const prodId = parentTitle.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
@@ -415,8 +425,14 @@ export function computeProductAnalytics(
     p.totalGrossUnits += qty;
     p.totalGrossRevenue += qty * price;
 
-    const isDelivered = r.orderCategory === 'DELIVERED' || r.orderCategory === 'EXCHANGE';
-    const isReturned = r.orderCategory === 'FULL_RETURN' || (r.deliveryStatus && r.deliveryStatus.includes('Returned in Partial'));
+    const isDelivered = r.orderCategory === 'DELIVERED';
+    const isReturned =
+      r.orderCategory === 'FULL_RETURN' ||
+      r.itemDeliveryStatus === 'Returned' ||
+      Boolean(r.deliveryStatus && r.deliveryStatus.includes('Returned in Partial'));
+    const isPartialKept =
+      r.orderCategory === 'PARTIAL' &&
+      (r.itemDeliveryStatus === 'Delivered' || Boolean(r.deliveryStatus && r.deliveryStatus.includes('Kept in Partial')));
     const isPartial = r.orderCategory === 'PARTIAL';
 
     let netRev = 0;
@@ -432,21 +448,26 @@ export function computeProductAnalytics(
       retUnits = qty;
       p.totalReturnedUnits += qty;
       p.totalReturnLoss += qty * price;
+    } else if (isPartialKept) {
+      // Already-split knapsack kept row: trust exact integer quantity without re-estimating via netRev / price
+      p.totalPartialUnits += qty;
+      delUnits = qty;
+      netRev = r.netRevenueImpact > 0 ? r.netRevenueImpact : qty * price;
+      p.totalDeliveredUnits += delUnits;
+      p.deliveredRevenue += netRev;
     } else if (isPartial) {
       p.totalPartialUnits += qty;
-      // In partial delivery, net revenue impact represents kept item cash collected
-      netRev = r.netRevenueImpact > 0 ? r.netRevenueImpact : 0;
-      p.deliveredRevenue += netRev;
-      const keptProportion = price > 0 ? Math.round(netRev / price) : 0;
-      delUnits = Math.min(qty, Math.max(0, keptProportion));
-      retUnits = Math.max(0, qty - delUnits);
-      p.totalDeliveredUnits += delUnits;
-      p.totalReturnedUnits += retUnits;
-      p.totalReturnLoss += retUnits * price;
-    } else {
-      retUnits = qty;
-      p.totalReturnedUnits += qty;
-      p.totalReturnLoss += qty * price;
+      // Unsplit partial row: only infer kept/returned when positive cash was actually collected
+      if (r.netRevenueImpact > 0) {
+        netRev = r.netRevenueImpact;
+        p.deliveredRevenue += netRev;
+        const keptProportion = price > 0 ? Math.round(netRev / price) : 0;
+        delUnits = Math.min(qty, Math.max(0, keptProportion));
+        retUnits = Math.max(0, qty - delUnits);
+        p.totalDeliveredUnits += delUnits;
+        p.totalReturnedUnits += retUnits;
+        p.totalReturnLoss += retUnits * price;
+      }
     }
 
     // COGS & Gross Profit Accounting (Exact WooCommerce & Management Rules — Zero 42% Fallback)

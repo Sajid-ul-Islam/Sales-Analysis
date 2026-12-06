@@ -446,7 +446,7 @@ export function Header({
                   }}
                   className="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs font-semibold text-primary-dark dark:text-orange-400 hover:bg-orange-50 dark:hover:bg-white/10 transition-colors cursor-pointer"
                 >
-                  <Sparkles className="w-4 h-4 text-primary shrink-0 animate-pulse" />
+                  <Sparkles className="w-4 h-4 text-primary shrink-0" />
                   <span className="flex-1 text-left font-bold">Ask DEEN Assistant (AI)</span>
                 </button>
               )}

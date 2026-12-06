@@ -452,7 +452,7 @@ export function InventoryStockTab({ orders = [] }: InventoryStockTabProps) {
           {/* Instant Search */}
           <div className="relative flex-1 min-w-[180px] max-w-sm">
             <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
-            <input
+            <input aria-label="Search SKU, style title, size"
               type="text"
               value={searchTerm}
               onChange={(e) => {
@@ -476,7 +476,7 @@ export function InventoryStockTab({ orders = [] }: InventoryStockTabProps) {
           {/* Category Dropdown */}
           <div className="flex items-center gap-1.5">
             <span className="text-xs text-slate-500 dark:text-slate-400 hidden sm:inline">Category:</span>
-            <select
+            <select aria-label="Filter by category"
               value={selectedCategory}
               onChange={(e) => {
                 setSelectedCategory(e.target.value);
@@ -496,7 +496,7 @@ export function InventoryStockTab({ orders = [] }: InventoryStockTabProps) {
           {/* Size / Variation Dropdown */}
           <div className="flex items-center gap-1.5">
             <span className="text-xs text-slate-500 dark:text-slate-400 hidden sm:inline">Size:</span>
-            <select
+            <select aria-label="Filter by garment size"
               value={selectedSize}
               onChange={(e) => {
                 setSelectedSize(e.target.value);
@@ -516,7 +516,7 @@ export function InventoryStockTab({ orders = [] }: InventoryStockTabProps) {
           {/* Stock Health Level Dropdown */}
           <div className="flex items-center gap-1.5">
             <span className="text-xs text-slate-500 dark:text-slate-400 hidden sm:inline">Stock Level:</span>
-            <select
+            <select aria-label="Filter by stock status"
               value={selectedStatus}
               onChange={(e) => {
                 setSelectedStatus(e.target.value as typeof selectedStatus);
@@ -580,7 +580,7 @@ export function InventoryStockTab({ orders = [] }: InventoryStockTabProps) {
           </div>
 
           <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
-            <select
+            <select aria-label="Rows per page"
               value={pageSize}
               onChange={(e) => {
                 setPageSize(Number(e.target.value));

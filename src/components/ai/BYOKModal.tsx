@@ -248,7 +248,7 @@ export function BYOKModal({ isOpen, onClose, onSaved }: BYOKModalProps) {
             </div>
 
             <div className="relative">
-              <input
+              <input aria-label="AI Provider API Key"
                 type={showKeyText ? 'text' : 'password'}
                 placeholder="Paste key: AIzaSy... (Gemini) or sk-proj-... (OpenAI) or gsk_... (Groq)"
                 value={apiKey}
@@ -275,7 +275,7 @@ export function BYOKModal({ isOpen, onClose, onSaved }: BYOKModalProps) {
                 </span>
 
                 {/* Model Selector Pill */}
-                <select
+                <select aria-label="Select AI Model"
                   value={selectedModel}
                   onChange={(e) => setSelectedModel(e.target.value)}
                   className="px-2.5 py-1 rounded-lg bg-white dark:bg-[#141414] border border-slate-200 dark:border-[#262626] text-slate-800 dark:text-slate-200 text-[11px] font-semibold focus:outline-none focus:ring-2 focus:ring-primary/20 shadow-2xs cursor-pointer"
@@ -522,7 +522,7 @@ export function BYOKModal({ isOpen, onClose, onSaved }: BYOKModalProps) {
               <span>Disconnect Key</span>
             </button>
           ) : (
-            <span className="text-[11px] text-slate-400 dark:text-slate-500 flex items-center gap-1">
+            <span className="text-[11px] text-slate-600 dark:text-slate-400 flex items-center gap-1">
               <ShieldCheck className="w-3.5 h-3.5 text-slate-400 dark:text-slate-500" />
               <span>Keys never leave your browser / server</span>
             </span>

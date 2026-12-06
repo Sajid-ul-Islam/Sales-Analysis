@@ -110,6 +110,14 @@ export function validateApiRequest(
             message: 'Forbidden: Admin role required for this action.',
           };
         }
+        if (requiredRole === 'operator' && sessionUser.role === 'readonly') {
+          return {
+            authenticated: false,
+            role: sessionUser.role,
+            statusCode: 403,
+            message: 'Forbidden: Operator or Admin role required for this action.',
+          };
+        }
         return {
           authenticated: true,
           role: sessionUser.role,

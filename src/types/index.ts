@@ -1,6 +1,6 @@
 export type LocationType = 'Inside Dhaka' | 'Outside Dhaka' | 'Outlet / POS';
 
-export type DeliveryCategory = 'DELIVERED' | 'PARTIAL' | 'FULL_RETURN' | 'EXCHANGE' | 'CANCELLED';
+export type DeliveryCategory = 'DELIVERED' | 'PARTIAL' | 'FULL_RETURN' | 'EXCHANGE' | 'CANCELLED' | 'IN_TRANSIT';
 
 export type UserRole = 'ADMIN' | 'MANAGER' | 'STAFF' | 'OPERATOR' | 'AUDITOR';
 export type OutletScope = 'ALL' | 'MIRPUR' | 'CUMILLA' | 'WARI' | 'SYLHET' | 'ONLINE';
@@ -26,7 +26,9 @@ export interface ReconciledOrderRow {
   quantity: number;
   itemCost: number;
   orderAmount: number;
+  originalOrderTotal?: number; // Full invoiced order total preserved before partial line scaling
   netRevenueImpact: number;
+  exchangeValue?: number; // Replacement item value tracked separately from commercial revenue
   paymentMethod: string;
   hasSplitSuffix: boolean;
   rawNote?: string;
@@ -124,6 +126,7 @@ export interface CourierCostSummary {
   collectedDeliveryFeeOutside: number;
   collectedEligibleOrdersCount: number;
   netCourierCostAfterDeliveryFee: number;
+  courierDataMissing?: boolean;
 }
 
 export interface UnitEconomics {
@@ -141,6 +144,7 @@ export interface UnitEconomics {
   actualCogs?: number;
   exactCogsCoveragePercent?: number;
   cogsCoveredRevenue?: number;
+  uncoveredCogsRevenue?: number;
   missingCogsDeliveredUnits?: number;
   grossMarginPercent?: number;
   cogsRatioPercent?: number;
@@ -155,6 +159,7 @@ export interface SummaryAnalytics {
   partialOrders: number;
   fullReturnedOrders: number;
   cancelledOrders?: number;
+  inTransitOrders?: number;
   totalReturnedOrders: number;
   totalPartialProducts: number;
   regularReturnedQty: number;

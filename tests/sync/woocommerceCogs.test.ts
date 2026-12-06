@@ -1,10 +1,15 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, beforeEach } from 'vitest';
 import fs from 'fs';
 import path from 'path';
 import { GET as getCogsRoute } from '@/app/api/sync/woocommerce/cogs/route';
+import { GET as getStockRoute } from '@/app/api/sync/woocommerce/stock/route';
 import { WcCogsData, getItemCogsInfo } from '@/lib/woocommerceClient';
 
 describe('WooCommerce SKU COGS Extraction & API Engine', () => {
+  const TEST_TOKEN = 'test-cogs-bearer-token-32chars!';
+  beforeEach(() => {
+    process.env.API_BEARER_TOKEN = TEST_TOKEN;
+  });
   it('has a valid persistent wc-sku-cogs.json seed file', () => {
     const filePath = path.join(process.cwd(), 'src', 'data', 'wc-sku-cogs.json');
     expect(fs.existsSync(filePath)).toBe(true);
@@ -26,11 +31,23 @@ describe('WooCommerce SKU COGS Extraction & API Engine', () => {
     expect(sampleRecord.grossMarginPercent).toBe(52.6);
   });
 
-  it('serves cached COGS data via GET /api/sync/woocommerce/cogs', async () => {
+  it('blocks unauthenticated GET requests to COGS and stock routes', async () => {
+    const anonCogs = new Request('http://localhost:3000/api/sync/woocommerce/cogs', { method: 'GET' });
+    expect((await getCogsRoute(anonCogs)).status).toBe(401);
+
+    const fakeBearerStock = new Request('http://localhost:3000/api/sync/woocommerce/stock', {
+      method: 'GET',
+      headers: { Authorization: 'Bearer invalid-token' },
+    });
+    expect((await getStockRoute(fakeBearerStock)).status).toBe(401);
+  });
+
+  it('serves cached COGS data via authenticated GET /api/sync/woocommerce/cogs', async () => {
     const req = new Request('http://localhost:3000/api/sync/woocommerce/cogs', {
       method: 'GET',
       headers: {
         'x-forwarded-for': '127.0.0.1',
+        Authorization: `Bearer ${TEST_TOKEN}`,
       },
     });
 

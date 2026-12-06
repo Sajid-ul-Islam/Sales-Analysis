@@ -67,7 +67,7 @@ export function MathParametersSection({
                   </label>
                   <div className="relative">
                     <span className="absolute left-3 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-600 dark:text-slate-400">৳</span>
-                    <input
+                    <input aria-label="Inside Dhaka delivery fee (BDT)"
                       type="number"
                       value={insideDeliveryFee}
                       onChange={(e) => setInsideDeliveryFee(Number(e.target.value))}
@@ -83,7 +83,7 @@ export function MathParametersSection({
                   </label>
                   <div className="relative">
                     <span className="absolute left-3 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-600 dark:text-slate-400">৳</span>
-                    <input
+                    <input aria-label="Outside Dhaka delivery fee (BDT)"
                       type="number"
                       value={outsideDeliveryFee}
                       onChange={(e) => setOutsideDeliveryFee(Number(e.target.value))}
@@ -101,7 +101,7 @@ export function MathParametersSection({
                   </label>
                   <div className="relative">
                     <span className="absolute left-3 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-600 dark:text-slate-400">৳</span>
-                    <input
+                    <input aria-label="Packaging sunk cost per parcel (BDT)"
                       type="number"
                       value={packagingCost}
                       onChange={(e) => setPackagingCost(Number(e.target.value))}
@@ -116,7 +116,7 @@ export function MathParametersSection({
                     Estimated COGS Rate (%)
                   </label>
                   <div className="relative">
-                    <input
+                    <input aria-label="Estimated COGS fallback percentage"
                       type="number"
                       value={cogsPercent}
                       onChange={(e) => setCogsPercent(Number(e.target.value))}
@@ -135,7 +135,7 @@ export function MathParametersSection({
                   </label>
                   <div className="relative">
                     <span className="absolute left-3 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-600 dark:text-slate-400">৳</span>
-                    <input
+                    <input aria-label="Knapsack matching tolerance (BDT)"
                       type="number"
                       value={exactTolerance}
                       onChange={(e) => setExactTolerance(Number(e.target.value))}
@@ -151,7 +151,7 @@ export function MathParametersSection({
                   </label>
                   <div className="relative">
                     <span className="absolute left-3 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-600 dark:text-slate-400">৳</span>
-                    <input
+                    <input aria-label="Monthly Meta ad spend (BDT)"
                       type="number"
                       value={metaAdCost}
                       onChange={(e) => setMetaAdCost(Number(e.target.value))}
@@ -171,7 +171,7 @@ export function MathParametersSection({
                     <span className="text-xs font-bold text-slate-900 dark:text-white block">Exclude August Pre-Period Dates</span>
                     <span className="text-[11px] text-slate-500 dark:text-slate-400">Only analyze September clean operational cohort</span>
                   </div>
-                  <input
+                  <input aria-label="Exclude August legacy orders"
                     type="checkbox"
                     checked={!!excludeAugust}
                     onChange={(e) => setExcludeAugust?.(e.target.checked)}
@@ -184,7 +184,7 @@ export function MathParametersSection({
                     <span className="text-xs font-bold text-slate-900 dark:text-white block">Exclude In-Store POS Orders from Courier Returns</span>
                     <span className="text-[11px] text-slate-500 dark:text-slate-400">Keeps retail physical register sales distinct from online deliveries</span>
                   </div>
-                  <input
+                  <input aria-label="Exclude in-store POS register orders"
                     type="checkbox"
                     checked={excludePOS}
                     onChange={(e) => setExcludePOS(e.target.checked)}

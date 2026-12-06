@@ -164,12 +164,12 @@ export function extractBaseOrderId(rawId: unknown): string {
 
 /**
  * Detects fulfillment branch from order ID suffixes, notes, or consignment labels.
- * Mirpur Outlet POS: '17263 m' (POS outlet ID 1)
- * Cumilla Branch: '17263 c' (POS outlet ID 2)
- * Wari Branch: '17263 w' (POS outlet ID 9)
- * Sylhet Branch: '17263 s' (POS outlet IDs 7 & 8)
+ * Mirpur Outlet POS: '17263 m' (POS outlet ID 2, Cashier 3)
+ * Cumilla Branch: '17263 c' (POS outlet ID 7, Cashier 35)
+ * Wari Branch: '17263 w' (POS outlet ID 8, Cashier 69)
+ * Sylhet Branch: '17263 s' (POS outlet ID 9, Cashier 572)
  * Exchange: 'D-17263' or 'DD-17263'
- * Central Warehouse: No suffix (e.g. '17263')
+ * Central Warehouse: No suffix (e.g. '17263', POS outlet ID 1)
  */
 export function detectFulfillmentBranch(orderIdOrRow: unknown): FulfillmentBranchInfo {
   // If orderIdOrRow is an object with pre-existing branchCode and fulfillmentBranch, preserve them
@@ -201,11 +201,21 @@ export function detectFulfillmentBranch(orderIdOrRow: unknown): FulfillmentBranc
       return { branchName: 'Exchange Replacement', branchCode: 'EXCHANGE', isBranchFulfillment: true, baseOrderId };
     }
 
+    // Non-checkout / manual exchange orders (created_via: "no-checkout" / "non-checkout")
+    // must NEVER match the web-checkout substring check below.
+    const isNoCheckout = createdVia.includes('no-checkout') || createdVia.includes('non-checkout');
+    if (isNoCheckout) {
+      return { branchName: 'Exchange Replacement', branchCode: 'EXCHANGE', isBranchFulfillment: true, baseOrderId };
+    }
+
     // DEFINITIVE INVARIANT: Web checkout orders (created_via: checkout / store-api)
     // If order was placed via web checkout, it is EXCLUSIVELY an Ecommerce order.
     // Check if it was an explicit branch courier dispatch with suffix (e.g. 17263 c, 17263 w, 17263 s, 17263 m).
     // Otherwise, it is an Online Store (Central Warehouse) order, NOT a POS register sale!
-    const isWebCheckout = createdVia === 'checkout' || createdVia === 'store-api' || createdVia.includes('checkout');
+    const isWebCheckout =
+      createdVia === 'checkout' ||
+      createdVia === 'store-api' ||
+      (createdVia.includes('checkout') && !isNoCheckout);
     if (isWebCheckout) {
       if (/\b\d+\s*c\b|[-_\s]c$/i.test(rawOid) || /\d+c$/i.test(rawOid)) {
         return { branchName: 'Cumilla Branch', branchCode: 'CUMILLA', isBranchFulfillment: true, baseOrderId };
@@ -217,7 +227,7 @@ export function detectFulfillmentBranch(orderIdOrRow: unknown): FulfillmentBranc
         return { branchName: 'Sylhet Branch', branchCode: 'SYLHET', isBranchFulfillment: true, baseOrderId };
       }
       if (/\b\d+\s*m\b|[-_\s]m$/i.test(rawOid) || /\d+m$/i.test(rawOid)) {
-        return { branchName: 'Mirpur Outlet', branchCode: 'MIRPUR', isBranchFulfillment: true, baseOrderId };
+        return { branchName: 'Mirpur Outlet POS', branchCode: 'MIRPUR', isBranchFulfillment: true, baseOrderId };
       }
       return {
         branchName: 'Online Store (Central Warehouse)',
