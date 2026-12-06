@@ -36,6 +36,22 @@ export function isDistributedRateLimiterConfigured(): boolean {
   return Boolean(url && token);
 }
 
+const MAX_LOCAL_BUCKETS = 5000;
+
+function pruneExpiredBuckets(now: number): void {
+  for (const [k, entry] of memoryStore.entries()) {
+    if (now > entry.resetTime) {
+      memoryStore.delete(k);
+    }
+  }
+  // If still over cap, evict oldest entries
+  while (memoryStore.size > MAX_LOCAL_BUCKETS) {
+    const oldestKey = memoryStore.keys().next().value;
+    if (oldestKey === undefined) break;
+    memoryStore.delete(oldestKey);
+  }
+}
+
 /**
  * Synchronous local sliding window fallback.
  */
@@ -45,6 +61,9 @@ function checkLocalRateLimit(
   windowMs: number
 ): RateLimitStatus {
   const now = Date.now();
+  if (memoryStore.size >= 1000) {
+    pruneExpiredBuckets(now);
+  }
   const entry = memoryStore.get(key);
 
   if (!entry || now > entry.resetTime) {

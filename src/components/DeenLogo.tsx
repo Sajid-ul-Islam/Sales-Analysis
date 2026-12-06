@@ -39,7 +39,7 @@ export function DeenLogo({
           <span className="font-headline font-black text-sm tracking-tight text-slate-900 dark:text-white leading-none">
             DEEN COMMERCE
           </span>
-          <span className="text-[10px] font-bold text-primary dark:text-orange-400 uppercase tracking-wider mt-0.5">
+          <span className="text-[11px] font-bold text-primary dark:text-orange-400 uppercase tracking-wider mt-0.5">
             Sales & Growth
           </span>
         </div>

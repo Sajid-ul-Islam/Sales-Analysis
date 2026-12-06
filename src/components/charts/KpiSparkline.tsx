@@ -98,24 +98,26 @@ export function KpiSparkline({
       {/* Floating Scrubbing Tooltip */}
       {interactive && activeIdx !== null && activePoint && (
         <div
-          className="absolute z-30 pointer-events-none -top-6 transform -translate-x-1/2 flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-slate-900/95 dark:bg-[#121212]/95 text-white text-[10px] font-bold shadow-md border border-slate-700/60 dark:border-[#2A2A2A] whitespace-nowrap backdrop-blur-md transition-all duration-75 select-none"
+          className="absolute z-30 pointer-events-none -top-6 transform -translate-x-1/2 flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-slate-900/95 dark:bg-[#121212]/95 text-white text-[11px] font-bold shadow-md border border-slate-700/60 dark:border-[#2A2A2A] whitespace-nowrap backdrop-blur-md transition-all duration-75 select-none"
           style={{
             left: `${Math.max(18, Math.min(82, (activePoint.x / width) * 100))}%`,
           }}
         >
-          <span className="text-slate-400 dark:text-slate-400 font-semibold text-[9.5px]">
+          <span className="text-slate-400 dark:text-slate-400 font-semibold text-[11px]">
             {activePoint.label || (activeIdx === points.length - 1 ? 'Today' : `D-${points.length - 1 - activeIdx}`)}
           </span>
           <span className="w-1 h-1 rounded-full bg-slate-500" />
-          <span className="font-mono text-white font-black text-[10px]">
+          <span className="font-mono text-white font-black text-[11px]">
             {valuePrefix}{Number(activePoint.val).toLocaleString()}{valueSuffix}
           </span>
         </div>
       )}
 
       <svg
+        width={width}
+        height={height}
         viewBox={`0 0 ${width} ${height}`}
-        className="w-full h-full overflow-visible"
+        className="w-full h-full shrink-0 overflow-visible"
         preserveAspectRatio="none"
       >
         <defs>

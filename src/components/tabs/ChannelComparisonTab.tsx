@@ -4,7 +4,7 @@ import React, { useMemo, useState, useEffect, useCallback } from 'react';
 import { ReconciledOrderRow } from '@/types';
 import { getCategoryForSales } from '@/lib/liveCategoryEngine';
 import { getItemCogsInfo } from '@/lib/woocommerceClient';
-import posBaselineRaw from '@/data/pos-outlet-baseline.json';
+import { ensureClientCogsLoaded } from '@/lib/cogsStore';
 import {
   BarChart3,
   TrendingUp,
@@ -218,13 +218,14 @@ export function ChannelComparisonTab({ orders = [] }: ChannelComparisonTabProps)
   const [selectedBrandFilter, setSelectedBrandFilter] = useState<'ALL' | 'DEEN Select' | 'DEEN Regular'>('ALL');
 
   // POS Data State
-  const [posItems, setPosItems] = useState<PosBaselineItem[]>(posBaselineRaw as PosBaselineItem[]);
+  const [posItems, setPosItems] = useState<PosBaselineItem[]>([]);
   const [isPosFromCache, setIsPosFromCache] = useState(false);
   const [isSyncingPos, setIsSyncingPos] = useState(false);
   const [syncNotice, setSyncNotice] = useState<string | null>(null);
 
-  // Check browser localStorage on mount for live POS orders
+  // Check browser localStorage on mount for live POS orders, otherwise fetch baseline lazily
   useEffect(() => {
+    ensureClientCogsLoaded().catch(() => {});
     try {
       const cached = localStorage.getItem('deen_outlet_pos_orders_cache_v1');
       if (cached) {
@@ -282,12 +283,22 @@ export function ChannelComparisonTab({ orders = [] }: ChannelComparisonTabProps)
           if (items.length > 0) {
             setPosItems(items);
             setIsPosFromCache(true);
+            return;
           }
         }
       }
     } catch {
-      // Keep baseline on parse error
+      // Keep baseline fallback on parse error
     }
+
+    fetch('/api/analytics/pos-baseline', { headers: getClientAuthHeaders() })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((json) => {
+        if (json?.success && Array.isArray(json.items)) {
+          setPosItems(json.items as PosBaselineItem[]);
+        }
+      })
+      .catch(() => {});
   }, []);
 
   // Sync Live POS from WooCommerce API
@@ -822,7 +833,7 @@ export function ChannelComparisonTab({ orders = [] }: ChannelComparisonTabProps)
                 <h2 className="text-lg sm:text-xl font-black font-headline text-slate-900 dark:text-white">
                   5-Channel Sales Comparison
                 </h2>
-                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 dark:bg-emerald-900/30 dark:text-emerald-300 font-sans uppercase">
+                <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 dark:bg-emerald-900/30 dark:text-emerald-300 font-sans uppercase">
                   {isPosFromCache ? '⚡ Browser POS Cache Active' : 'Verified October Master Baseline'}
                 </span>
               </div>
@@ -867,7 +878,7 @@ export function ChannelComparisonTab({ orders = [] }: ChannelComparisonTabProps)
 
         {/* Channel quick toggles (Ergonomic FilterChipBar) */}
         <div className="flex flex-col sm:flex-row sm:items-center gap-2 mt-4 pt-3 border-t border-slate-100 dark:border-deepBlack-border">
-          <span className="text-[11px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wide shrink-0">
+          <span className="text-[11px] font-bold text-slate-600 dark:text-slate-400 uppercase tracking-wide shrink-0">
             Focus Channel:
           </span>
           <div className="flex-1 min-w-0">
@@ -922,7 +933,7 @@ export function ChannelComparisonTab({ orders = [] }: ChannelComparisonTabProps)
             key={card.label}
             className="bg-white dark:bg-deepBlack-card border border-slate-200/90 dark:border-deepBlack-border rounded-xl p-4 shadow-xs"
           >
-            <p className="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wide">{card.label}</p>
+            <p className="text-[11px] font-bold text-slate-600 dark:text-slate-400 uppercase tracking-wide">{card.label}</p>
             <p className="text-xl sm:text-2xl font-black font-headline text-slate-900 dark:text-white mt-0.5">{card.value}</p>
             <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-1">{card.sub}</p>
           </div>
@@ -969,12 +980,12 @@ export function ChannelComparisonTab({ orders = [] }: ChannelComparisonTabProps)
                     </div>
                     <div className="min-w-0">
                       <p className={`text-xs font-black font-headline truncate ${ch.colorClass}`}>{ch.shortLabel}</p>
-                      <p className="text-[10px] text-slate-400 truncate">{ch.label}</p>
+                      <p className="text-[11px] text-slate-600 dark:text-slate-400 truncate">{ch.label}</p>
                     </div>
                   </div>
 
                   <div>
-                    <p className="text-[9px] font-bold text-slate-400 uppercase tracking-wide">Net Revenue</p>
+                    <p className="text-[11px] font-bold text-slate-600 dark:text-slate-400 uppercase tracking-wide">Net Revenue</p>
                     <p className="text-lg font-black font-headline text-slate-900 dark:text-white">{fmt(m.revenue)}</p>
                     <div className="mt-1 h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
                       <div
@@ -982,7 +993,7 @@ export function ChannelComparisonTab({ orders = [] }: ChannelComparisonTabProps)
                         style={{ width: `${(m.revenue / maxRevenue) * 100}%`, background: ch.barColor }}
                       />
                     </div>
-                    <div className="flex items-center justify-between mt-1 text-[10px]">
+                    <div className="flex items-center justify-between mt-1 text-[11px]">
                       <span className={`font-bold ${ch.colorClass}`}>{fmtPct(m.revShare)} of total</span>
                       <span className="font-mono text-slate-500 font-bold">{fmtPct(m.margin)} margin</span>
                     </div>
@@ -990,27 +1001,27 @@ export function ChannelComparisonTab({ orders = [] }: ChannelComparisonTabProps)
 
                   <div className="grid grid-cols-2 gap-x-2 gap-y-1.5 pt-2 border-t border-slate-100 dark:border-slate-800 text-xs">
                     <div>
-                      <p className="text-[9px] font-bold text-slate-400 uppercase">Units Sold</p>
+                      <p className="text-[11px] font-bold text-slate-600 dark:text-slate-400 uppercase">Units Sold</p>
                       <p className="font-mono font-bold text-slate-800 dark:text-white">{fmtNum(m.units)}</p>
                     </div>
                     <div>
-                      <p className="text-[9px] font-bold text-slate-400 uppercase">Orders</p>
+                      <p className="text-[11px] font-bold text-slate-600 dark:text-slate-400 uppercase">Orders</p>
                       <p className="font-mono font-bold text-slate-800 dark:text-white">{fmtNum(m.orders)}</p>
                     </div>
                     <div>
-                      <p className="text-[9px] font-bold text-slate-400 uppercase">Total COGS</p>
+                      <p className="text-[11px] font-bold text-slate-600 dark:text-slate-400 uppercase">Total COGS</p>
                       <p className="font-mono font-bold text-slate-800 dark:text-white">{fmt(m.cogs)}</p>
                     </div>
                     <div>
-                      <p className="text-[9px] font-bold text-slate-400 uppercase">Gross Profit</p>
+                      <p className="text-[11px] font-bold text-slate-600 dark:text-slate-400 uppercase">Gross Profit</p>
                       <p className="font-mono font-bold text-emerald-600 dark:text-emerald-400">{fmt(m.profit)}</p>
                     </div>
                     <div>
-                      <p className="text-[9px] font-bold text-slate-400 uppercase">Avg Order (AOV)</p>
+                      <p className="text-[11px] font-bold text-slate-600 dark:text-slate-400 uppercase">Avg Order (AOV)</p>
                       <p className="font-mono font-bold text-slate-800 dark:text-white">{fmt(m.aov)}</p>
                     </div>
                     <div>
-                      <p className="text-[9px] font-bold text-slate-400 uppercase">Avg Unit (AUP)</p>
+                      <p className="text-[11px] font-bold text-slate-600 dark:text-slate-400 uppercase">Avg Unit (AUP)</p>
                       <p className="font-mono font-bold text-slate-800 dark:text-white">{fmt(m.aup)}</p>
                     </div>
                   </div>
@@ -1035,7 +1046,7 @@ export function ChannelComparisonTab({ orders = [] }: ChannelComparisonTabProps)
                     <th scope="col" className="text-left px-3 py-2.5 font-bold text-slate-600 dark:text-slate-300 w-44">KPI Metric</th>
                     {CHANNELS.filter((ch) => highlightChannel === null || highlightChannel === ch.key).map((ch) => (
                       <th scope="col" key={ch.key} className="text-right px-3 py-2.5 font-bold">
-                        <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] border ${ch.badgeClass}`}>
+                        <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] border ${ch.badgeClass}`}>
                           {ch.shortLabel}
                         </span>
                       </th>
@@ -1135,7 +1146,7 @@ export function ChannelComparisonTab({ orders = [] }: ChannelComparisonTabProps)
                       Total Company
                     </th>
                   </tr>
-                  <tr className="bg-slate-800 dark:bg-deepBlack-border/70 text-slate-300 text-[10px]">
+                  <tr className="bg-slate-800 dark:bg-deepBlack-border/70 text-slate-300 text-[11px]">
                     <th scope="col" className="text-left px-3 py-1.5">Category Name</th>
                     {CHANNELS.filter((ch) => highlightChannel === null || highlightChannel === ch.key).map((ch) => (
                       <React.Fragment key={ch.key}>
@@ -1200,22 +1211,22 @@ export function ChannelComparisonTab({ orders = [] }: ChannelComparisonTabProps)
                   <Star className={`w-4 h-4 ${br.brand === 'DEEN Select' ? 'text-indigo-600 dark:text-indigo-400' : 'text-cyan-600 dark:text-cyan-400'}`} />
                   <div>
                     <h3 className={`text-sm font-black font-headline ${br.brand === 'DEEN Select' ? 'text-indigo-900 dark:text-indigo-200' : 'text-cyan-900 dark:text-cyan-200'}`}>{br.brand}</h3>
-                    <p className="text-[10px] text-slate-500 dark:text-slate-400">
+                    <p className="text-[11px] text-slate-500 dark:text-slate-400">
                       {br.brand === 'DEEN Select' ? 'Curated International Export Overruns' : 'Core In-House Engineered Basics & Lines'}
                     </p>
                   </div>
                 </div>
                 <div className="flex items-center gap-4 text-right">
                   <div>
-                    <p className="text-[9px] font-bold text-slate-400 uppercase">Units</p>
+                    <p className="text-[11px] font-bold text-slate-600 dark:text-slate-400 uppercase">Units</p>
                     <p className="text-sm font-black font-mono text-slate-900 dark:text-white">{fmtNum(br.totalUnits)}</p>
                   </div>
                   <div>
-                    <p className="text-[9px] font-bold text-slate-400 uppercase">Net Sales</p>
+                    <p className="text-[11px] font-bold text-slate-600 dark:text-slate-400 uppercase">Net Sales</p>
                     <p className="text-sm font-black font-mono text-slate-900 dark:text-white">{fmt(br.totalRevenue)}</p>
                   </div>
                   <div>
-                    <p className="text-[9px] font-bold text-slate-400 uppercase">Margin</p>
+                    <p className="text-[11px] font-bold text-slate-600 dark:text-slate-400 uppercase">Margin</p>
                     <p className="text-sm font-black font-mono text-emerald-600 dark:text-emerald-400">{fmtPct(br.totalMargin)}</p>
                   </div>
                 </div>
@@ -1312,7 +1323,7 @@ export function ChannelComparisonTab({ orders = [] }: ChannelComparisonTabProps)
                     <th scope="col" className="text-right px-3 py-3 font-bold border-l border-slate-800">Total Units</th>
                     <th scope="col" className="text-right px-3 py-3 font-bold">Total Sales</th>
                   </tr>
-                  <tr className="bg-slate-800 dark:bg-deepBlack-border/70 text-slate-300 text-[10px]">
+                  <tr className="bg-slate-800 dark:bg-deepBlack-border/70 text-slate-300 text-[11px]">
                     <th scope="col" colSpan={2} className="sr-only">Rank and Name</th>
                     {CHANNELS.filter((ch) => highlightChannel === null || highlightChannel === ch.key).map((ch) => (
                       <React.Fragment key={ch.key}>
@@ -1326,12 +1337,12 @@ export function ChannelComparisonTab({ orders = [] }: ChannelComparisonTabProps)
                 <tbody className="divide-y divide-slate-100 dark:divide-deepBlack-border">
                   {filteredProductRows.map((prod, idx) => (
                     <tr key={prod.name} className={`hover:bg-primary/5 transition-colors ${idx % 2 === 0 ? 'bg-white dark:bg-deepBlack-card' : 'bg-slate-50/50 dark:bg-deepBlack-sidebar/20'}`}>
-                      <td className="px-3 py-2 text-slate-400 font-mono">{idx + 1}</td>
+                      <td className="px-3 py-2 text-slate-600 dark:text-slate-400 font-mono">{idx + 1}</td>
                       <td className="px-3 py-2 font-bold text-slate-900 dark:text-white max-w-[16rem]">
                         <p className="truncate" title={prod.name}>{prod.name}</p>
-                        <div className="flex items-center gap-2 mt-0.5 text-[10px]">
-                          <span className="text-slate-400">{prod.category}</span>
-                          <span className={`px-1.5 py-0.2 rounded-full font-bold ${prod.brand === 'DEEN Select' ? 'bg-indigo-50 text-indigo-700 dark:bg-indigo-900/30 dark:text-indigo-300' : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300'}`}>
+                        <div className="flex items-center gap-2 mt-0.5 text-[11px]">
+                          <span className="text-slate-600 dark:text-slate-400">{prod.category}</span>
+                          <span className={`px-1.5 py-0.5 rounded-full font-bold ${prod.brand === 'DEEN Select' ? 'bg-indigo-50 text-indigo-700 dark:bg-indigo-900/30 dark:text-indigo-300' : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300'}`}>
                             {prod.brand}
                           </span>
                         </div>

@@ -62,7 +62,7 @@ export function SettlementAgingCurveChart({
             <h4 className="text-sm font-bold text-slate-900 dark:text-white font-headline">
               {title}
             </h4>
-            <p className="text-[11px] text-slate-400 dark:text-slate-500">
+            <p className="text-[11px] text-slate-600 dark:text-slate-400">
               Audit status of courier cash collection, transit durations, and pending bank settlements
             </p>
           </div>
@@ -136,7 +136,7 @@ export function SettlementAgingCurveChart({
                   <div className="flex items-center justify-between text-xs">
                     <span className="font-bold text-slate-800 dark:text-slate-200">
                       {bracket.label}{' '}
-                      <span className="text-[10px] font-normal text-slate-400">
+                      <span className="text-[11px] font-normal text-slate-600 dark:text-slate-400">
                         ({bracket.desc})
                       </span>
                     </span>
@@ -156,7 +156,7 @@ export function SettlementAgingCurveChart({
             })}
           </div>
 
-          <p className="text-[10px] text-slate-400 mt-2 font-mono">
+          <p className="text-[11px] text-slate-600 dark:text-slate-400 mt-2 font-mono">
             * Consignments beyond 8 days are flagged for automated Pathao claims escalation.
           </p>
         </div>

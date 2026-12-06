@@ -86,7 +86,7 @@ export function ErrorCard({
               </button>
 
               {showTechDetails && (
-                <pre className="mt-2 p-3 rounded-lg bg-neutral-950/90 border border-neutral-800 text-[10px] font-mono text-red-300/90 overflow-x-auto whitespace-pre-wrap">
+                <pre className="mt-2 p-3 rounded-lg bg-neutral-950/90 border border-neutral-800 text-[11px] font-mono text-red-300/90 overflow-x-auto whitespace-pre-wrap">
                   {technicalDetails}
                 </pre>
               )}

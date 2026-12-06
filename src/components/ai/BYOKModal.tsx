@@ -207,7 +207,7 @@ export function BYOKModal({ isOpen, onClose, onSaved }: BYOKModalProps) {
                 <h3 className="font-headline font-bold text-base sm:text-lg text-white">
                   Bring Your Own Key (BYOK)
                 </h3>
-                <span className="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
+                <span className="px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
                   Zero Extra Cost
                 </span>
               </div>
@@ -220,7 +220,9 @@ export function BYOKModal({ isOpen, onClose, onSaved }: BYOKModalProps) {
           <button
             type="button"
             onClick={onClose}
-            className="p-2 text-slate-400 hover:text-white rounded-xl hover:bg-white/10 transition-colors cursor-pointer"
+            aria-label="Close AI Key & Provider Settings"
+            title="Close"
+            className="p-2 text-slate-400 hover:text-white rounded-xl hover:bg-white/10 transition-colors cursor-pointer active:scale-95"
           >
             <X className="w-5 h-5" />
           </button>
@@ -238,7 +240,7 @@ export function BYOKModal({ isOpen, onClose, onSaved }: BYOKModalProps) {
               </label>
 
               {detectedInfo.isRecognized && (
-                <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/40 flex items-center gap-1">
+                <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/40 flex items-center gap-1">
                   <CheckCircle2 className="w-3 h-3 text-emerald-600 dark:text-emerald-400" />
                   <span>Recognized: {detectedInfo.name}</span>
                 </span>
@@ -256,10 +258,10 @@ export function BYOKModal({ isOpen, onClose, onSaved }: BYOKModalProps) {
               <button
                 type="button"
                 onClick={() => setShowKeyText(prev => !prev)}
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 px-2 py-1 rounded text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 text-xs flex items-center gap-1 transition-colors"
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 px-2 py-1 rounded text-slate-600 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 text-xs flex items-center gap-1 transition-colors"
               >
                 {showKeyText ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
-                <span className="text-[10px] font-semibold">{showKeyText ? 'Hide' : 'Show'}</span>
+                <span className="text-[11px] font-semibold">{showKeyText ? 'Hide' : 'Show'}</span>
               </button>
             </div>
 
@@ -287,7 +289,7 @@ export function BYOKModal({ isOpen, onClose, onSaved }: BYOKModalProps) {
               </div>
 
               {providerMeta?.isFreeTierAvailable && (
-                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-purple-50 text-purple-700 border border-purple-200">
+                <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-purple-50 text-purple-700 border border-purple-200">
                   ✨ 100% Free Tier Supported
                 </span>
               )}
@@ -314,7 +316,7 @@ export function BYOKModal({ isOpen, onClose, onSaved }: BYOKModalProps) {
                 <div className="flex-1 min-w-0">
                   <p className="font-semibold">{testResult.message}</p>
                   {testResult.latencyMs && (
-                    <span className="text-[10px] opacity-75 mt-0.5 block">
+                    <span className="text-[11px] opacity-75 mt-0.5 block">
                       Auditor response latency: {testResult.latencyMs}ms
                     </span>
                   )}
@@ -330,7 +332,7 @@ export function BYOKModal({ isOpen, onClose, onSaved }: BYOKModalProps) {
                 <Info className="w-4 h-4 text-[#EB5A19]" />
                 <span>1. Where to Get Your API Key</span>
               </h4>
-              <span className="text-[10px] text-slate-500 dark:text-slate-400">Takes under 60 seconds</span>
+              <span className="text-[11px] text-slate-500 dark:text-slate-400">Takes under 60 seconds</span>
             </div>
 
             {/* Primary Recommended: Google AI Studio */}
@@ -341,7 +343,7 @@ export function BYOKModal({ isOpen, onClose, onSaved }: BYOKModalProps) {
                     <span className="font-bold text-xs sm:text-sm text-slate-900 dark:text-white font-headline">
                       Google AI Studio (Gemini 2.5 Flash)
                     </span>
-                    <span className="px-2 py-0.5 rounded-full text-[10px] font-black bg-[#EB5A19] text-white shadow-2xs">
+                    <span className="px-2 py-0.5 rounded-full text-[11px] font-black bg-[#EB5A19] text-white shadow-2xs">
                       RECOMMENDED
                     </span>
                   </div>
@@ -361,7 +363,7 @@ export function BYOKModal({ isOpen, onClose, onSaved }: BYOKModalProps) {
                 </a>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-2 border-t border-orange-100 dark:border-orange-950/60 text-[10px] text-slate-600 dark:text-slate-300">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-2 border-t border-orange-100 dark:border-orange-950/60 text-[11px] text-slate-600 dark:text-slate-300">
                 <div className="flex items-center gap-1.5">
                   <span className="w-4 h-4 rounded-full bg-orange-100 dark:bg-orange-950/60 text-[#EB5A19] dark:text-orange-400 font-bold flex items-center justify-center shrink-0">1</span>
                   <span>Sign in with Google</span>
@@ -389,7 +391,7 @@ export function BYOKModal({ isOpen, onClose, onSaved }: BYOKModalProps) {
                   <span>Groq Cloud</span>
                   <ExternalLink className="w-3 h-3 text-slate-400 group-hover:text-primary transition-colors" />
                 </div>
-                <span className="text-[10px] text-slate-500 dark:text-slate-400 block">Llama 3.3 • Free tier</span>
+                <span className="text-[11px] text-slate-500 dark:text-slate-400 block">Llama 3.3 • Free tier</span>
               </a>
 
               <a
@@ -402,7 +404,7 @@ export function BYOKModal({ isOpen, onClose, onSaved }: BYOKModalProps) {
                   <span>OpenAI</span>
                   <ExternalLink className="w-3 h-3 text-slate-400 group-hover:text-primary transition-colors" />
                 </div>
-                <span className="text-[10px] text-slate-500 dark:text-slate-400 block">GPT-4o mini</span>
+                <span className="text-[11px] text-slate-500 dark:text-slate-400 block">GPT-4o mini</span>
               </a>
 
               <a
@@ -415,7 +417,7 @@ export function BYOKModal({ isOpen, onClose, onSaved }: BYOKModalProps) {
                   <span>OpenRouter</span>
                   <ExternalLink className="w-3 h-3 text-slate-400 group-hover:text-primary transition-colors" />
                 </div>
-                <span className="text-[10px] text-slate-500 dark:text-slate-400 block">Multi-model gateway</span>
+                <span className="text-[11px] text-slate-500 dark:text-slate-400 block">Multi-model gateway</span>
               </a>
 
               <a
@@ -428,7 +430,7 @@ export function BYOKModal({ isOpen, onClose, onSaved }: BYOKModalProps) {
                   <span>Anthropic</span>
                   <ExternalLink className="w-3 h-3 text-slate-400 group-hover:text-primary transition-colors" />
                 </div>
-                <span className="text-[10px] text-slate-500 dark:text-slate-400 block">Claude 3.5 Sonnet</span>
+                <span className="text-[11px] text-slate-500 dark:text-slate-400 block">Claude 3.5 Sonnet</span>
               </a>
             </div>
           </div>
@@ -443,7 +445,8 @@ export function BYOKModal({ isOpen, onClose, onSaved }: BYOKModalProps) {
             {/* Toggle tabs for Option A vs Option B */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               {/* Option A: In-App Browser Vault */}
-              <div
+              <button
+                type="button"
                 onClick={() => setActiveTab('instant')}
                 className={`p-4 rounded-2xl border text-left transition-all cursor-pointer ${
                   activeTab === 'instant'
@@ -457,16 +460,17 @@ export function BYOKModal({ isOpen, onClose, onSaved }: BYOKModalProps) {
                   </div>
                   <div>
                     <span className="font-bold text-xs text-slate-900 dark:text-white block font-headline">Option A: Instant Browser Vault</span>
-                    <span className="text-[10px] text-emerald-600 font-bold">Recommended • Zero Deployment</span>
+                    <span className="text-[11px] text-emerald-600 font-bold">Recommended • Zero Deployment</span>
                   </div>
                 </div>
                 <p className="text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed">
                   Paste directly into the input above and click <strong>Test & Save</strong>. Your key is stored locally in your browser storage and passed directly for AI analysis.
                 </p>
-              </div>
+              </button>
 
               {/* Option B: Server / Vercel Environment */}
-              <div
+              <button
+                type="button"
                 onClick={() => setActiveTab('server')}
                 className={`p-4 rounded-2xl border text-left transition-all cursor-pointer ${
                   activeTab === 'server'
@@ -480,25 +484,25 @@ export function BYOKModal({ isOpen, onClose, onSaved }: BYOKModalProps) {
                   </div>
                   <div>
                     <span className="font-bold text-xs text-slate-900 dark:text-white block font-headline">Option B: Server / Vercel Env</span>
-                    <span className="text-[10px] text-slate-500 dark:text-slate-400 font-bold">Team / Global Setup</span>
+                    <span className="text-[11px] text-slate-500 dark:text-slate-400 font-bold">Team / Global Setup</span>
                   </div>
                 </div>
                 <p className="text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed">
-                  Add <code className="bg-slate-100 dark:bg-deepBlack-hover px-1 py-0.5 rounded text-[10px] text-slate-800 dark:text-slate-200 font-mono">GEMINI_API_KEY=AIzaSy...</code> to your <code className="bg-slate-100 dark:bg-deepBlack-hover px-1 py-0.5 rounded text-[10px] text-slate-800 dark:text-slate-200 font-mono">.env.local</code> file or Vercel Environment Variables.
+                  Add <code className="bg-slate-100 dark:bg-deepBlack-hover px-1 py-0.5 rounded text-[11px] text-slate-800 dark:text-slate-200 font-mono">GEMINI_API_KEY=AIzaSy...</code> to your <code className="bg-slate-100 dark:bg-deepBlack-hover px-1 py-0.5 rounded text-[11px] text-slate-800 dark:text-slate-200 font-mono">.env.local</code> file or Vercel Environment Variables.
                 </p>
-              </div>
+              </button>
             </div>
 
             {/* Explanatory Code Snippet for Server Option */}
             {activeTab === 'server' && (
               <div className="p-3.5 rounded-xl bg-slate-900 dark:bg-black text-slate-100 font-mono text-[11px] leading-relaxed space-y-2 border border-slate-800 dark:border-[#1F1F1F]">
-                <div className="text-slate-400 text-[10px] font-sans">
+                <div className="text-slate-400 text-[11px] font-sans">
                   # In your project root `.env.local` or Vercel Dashboard Settings:
                 </div>
                 <div className="text-emerald-400 font-bold">
                   GEMINI_API_KEY=&quot;{apiKey || 'AIzaSyYourGeminiKeyHere'}&quot;
                 </div>
-                <div className="text-slate-400 text-[10px] font-sans pt-1">
+                <div className="text-slate-400 text-[11px] font-sans pt-1">
                   Once set in Vercel or .env.local, all users of your deployment automatically get AI support with zero client configuration.
                 </div>
               </div>

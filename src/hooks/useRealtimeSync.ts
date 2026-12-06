@@ -30,9 +30,64 @@ export function useRealtimeSync(options: UseRealtimeSyncOptions = {}): UseRealti
 
   const eventSourceRef = useRef<EventSource | null>(null);
   const reconnectTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+  const pollIntervalRef = useRef<NodeJS.Timeout | null>(null);
   const reconnectAttemptsRef = useRef(0);
   const lastEventIdRef = useRef<string | null>(null);
+  const seenIdsRef = useRef<Set<string>>(new Set());
   const onEventRef = useRef(onEvent);
+
+  const ingestEvent = useCallback(
+    (parsed: SyncEvent) => {
+      if (parsed.id) {
+        if (seenIdsRef.current.has(parsed.id)) return;
+        seenIdsRef.current.add(parsed.id);
+        if (seenIdsRef.current.size > 500) {
+          const oldest = seenIdsRef.current.values().next().value;
+          if (oldest) seenIdsRef.current.delete(oldest);
+        }
+        lastEventIdRef.current = parsed.id;
+      }
+
+      setLastEvent(parsed);
+      setPendingCount((prev) => prev + 1);
+      setEvents((prev) => [parsed, ...prev].slice(0, maxStoredEvents));
+
+      if (onEventRef.current) {
+        onEventRef.current(parsed);
+      }
+    },
+    [maxStoredEvents]
+  );
+
+  const stopPolling = useCallback(() => {
+    if (pollIntervalRef.current) {
+      clearInterval(pollIntervalRef.current);
+      pollIntervalRef.current = null;
+    }
+  }, []);
+
+  const pollEventsOnce = useCallback(async () => {
+    if (typeof window === 'undefined' || typeof document === 'undefined' || document.hidden) return;
+    try {
+      const url = new URL('/api/sync/events', window.location.origin);
+      url.searchParams.set('limit', '50');
+      if (lastEventIdRef.current) {
+        url.searchParams.set('lastEventId', lastEventIdRef.current);
+      }
+      const res = await fetch(url.toString(), { credentials: 'include', cache: 'no-store' });
+      if (!res.ok) return;
+      const data = (await res.json()) as { success?: boolean; events?: SyncEvent[] };
+      if (data?.success && Array.isArray(data.events)) {
+        setIsConnected(true);
+        setIsReconnecting(false);
+        for (const ev of data.events) {
+          ingestEvent(ev);
+        }
+      }
+    } catch {
+      // Non-fatal network error during cursor poll
+    }
+  }, [ingestEvent]);
 
   useEffect(() => {
     onEventRef.current = onEvent;
@@ -60,6 +115,7 @@ export function useRealtimeSync(options: UseRealtimeSyncOptions = {}): UseRealti
     eventSourceRef.current = es;
 
     es.onopen = () => {
+      stopPolling();
       setIsConnected(true);
       setIsReconnecting(false);
       reconnectAttemptsRef.current = 0;
@@ -70,17 +126,7 @@ export function useRealtimeSync(options: UseRealtimeSyncOptions = {}): UseRealti
 
       try {
         const parsed: SyncEvent = JSON.parse(e.data);
-        if (parsed.id) {
-          lastEventIdRef.current = parsed.id;
-        }
-
-        setLastEvent(parsed);
-        setPendingCount((prev) => prev + 1);
-        setEvents((prev) => [parsed, ...prev].slice(0, maxStoredEvents));
-
-        if (onEventRef.current) {
-          onEventRef.current(parsed);
-        }
+        ingestEvent(parsed);
       } catch {
         // Ignore non-JSON comments or keepalive
       }
@@ -101,10 +147,17 @@ export function useRealtimeSync(options: UseRealtimeSyncOptions = {}): UseRealti
       es.close();
       eventSourceRef.current = null;
 
-      // Exponential backoff: 1s, 2s, 4s, 8s, 16s, capped at 30s
+      // Exponential backoff: 1s, 2s, 4s... up to 30s; switch to serverless cursor polling after 2 drops
       const attempt = reconnectAttemptsRef.current;
       const delay = Math.min(1000 * Math.pow(2, attempt), 30000);
       reconnectAttemptsRef.current += 1;
+
+      if (reconnectAttemptsRef.current >= 2 && !pollIntervalRef.current) {
+        void pollEventsOnce();
+        pollIntervalRef.current = setInterval(() => {
+          void pollEventsOnce();
+        }, 15000);
+      }
 
       setIsReconnecting(true);
 
@@ -116,7 +169,7 @@ export function useRealtimeSync(options: UseRealtimeSyncOptions = {}): UseRealti
         connect();
       }, delay);
     };
-  }, [enabled, maxStoredEvents]);
+  }, [enabled, ingestEvent, pollEventsOnce, stopPolling]);
 
   const reconnect = useCallback(() => {
     reconnectAttemptsRef.current = 0;
@@ -140,6 +193,7 @@ export function useRealtimeSync(options: UseRealtimeSyncOptions = {}): UseRealti
           eventSourceRef.current = null;
           setIsConnected(false);
         }
+        stopPolling();
         if (reconnectTimeoutRef.current) {
           clearTimeout(reconnectTimeoutRef.current);
           reconnectTimeoutRef.current = null;
@@ -147,6 +201,7 @@ export function useRealtimeSync(options: UseRealtimeSyncOptions = {}): UseRealti
       } else {
         // Wake up on focus: reconnect and catch up on missed events
         reconnectAttemptsRef.current = 0;
+        stopPolling();
         connect();
       }
     };
@@ -159,6 +214,7 @@ export function useRealtimeSync(options: UseRealtimeSyncOptions = {}): UseRealti
       if (typeof document !== 'undefined') {
         document.removeEventListener('visibilitychange', handleVisibility);
       }
+      stopPolling();
       if (reconnectTimeoutRef.current) {
         clearTimeout(reconnectTimeoutRef.current);
         reconnectTimeoutRef.current = null;
@@ -168,7 +224,7 @@ export function useRealtimeSync(options: UseRealtimeSyncOptions = {}): UseRealti
         eventSourceRef.current = null;
       }
     };
-  }, [enabled, connect]);
+  }, [enabled, connect, stopPolling]);
 
   return {
     isConnected,

@@ -2,11 +2,19 @@ import { NextRequest, NextResponse } from 'next/server';
 import { generateAICompletion } from '@/lib/geminiClient';
 import { detectAIProvider, AIProvider } from '@/lib/byok';
 import { checkRateLimit } from '@/lib/auth/rateLimiter';
+import { validateApiRequest } from '@/lib/auth/apiAuth';
 
 export const dynamic = 'force-dynamic';
 
 export async function POST(req: NextRequest) {
   try {
+    const auth = validateApiRequest(req, { requiredRole: 'operator', allowDemo: false });
+    if (!auth.authenticated) {
+      return NextResponse.json(
+        { success: false, error: auth.message },
+        { status: auth.statusCode }
+      );
+    }
     const clientIp = req.headers.get('x-forwarded-for')?.split(',')[0].trim() || 'internal_caller';
     const rateCheck = await checkRateLimit(`byok_test_${clientIp}`, 10, 60000);
     if (!rateCheck.allowed) {

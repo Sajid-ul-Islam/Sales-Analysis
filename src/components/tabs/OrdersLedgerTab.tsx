@@ -316,7 +316,7 @@ export function OrdersLedgerTab({ orders, initialStatusFilter, initialTerritoryF
                     setAiTagFilter(tag === aiTagFilter ? 'ALL' : tag);
                     setCurrentPage(1);
                   }}
-                  className={`px-2 py-0.5 rounded-full font-bold text-[10px] border transition-colors cursor-pointer ${
+                  className={`px-2 py-0.5 rounded-full font-bold text-[11px] border transition-colors cursor-pointer ${
                     aiTagFilter === tag
                       ? 'bg-primary text-white border-primary'
                       : 'bg-white text-primary border-orange-200 hover:bg-orange-100/50'
@@ -343,7 +343,7 @@ export function OrdersLedgerTab({ orders, initialStatusFilter, initialTerritoryF
       {/* Quick Status Filter Chips (Static Priority-Ranked Ergonomic Bar) */}
       <div className="bg-white dark:bg-deepBlack-card rounded-2xl p-3 sm:p-3.5 border border-slate-200/90 dark:border-deepBlack-border shadow-xs">
         <div className="flex flex-col sm:flex-row sm:items-center gap-2">
-          <span className="text-[11px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wide shrink-0">
+          <span className="text-[11px] font-bold text-slate-600 dark:text-slate-400 uppercase tracking-wide shrink-0">
             Quick Status:
           </span>
           <div className="flex-1 min-w-0">
@@ -396,7 +396,7 @@ export function OrdersLedgerTab({ orders, initialStatusFilter, initialTerritoryF
               }`}
               title={hasActiveFilter ? 'Clear all filters (resets search, status, territory, and page to 1)' : 'No active filter to clear'}
             >
-              <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+              <svg width={14} height={14} className="w-3.5 h-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
               </svg>
               <span>Clear Filters</span>
@@ -512,16 +512,16 @@ export function OrdersLedgerTab({ orders, initialStatusFilter, initialTerritoryF
       {/* Orders Table */}
       <div className="bg-white dark:bg-deepBlack-card rounded-2xl border border-slate-200 dark:border-deepBlack-border shadow-sm overflow-hidden">
         {/* Mobile Swipe Hint */}
-        <div className="md:hidden flex items-center justify-between px-3 py-1.5 text-[11px] text-slate-400 dark:text-slate-500 bg-slate-50/60 dark:bg-deepBlack-sidebar/60 border-b border-slate-100 dark:border-deepBlack-border">
+        <div className="md:hidden flex items-center justify-between px-3 py-1.5 text-[11px] text-slate-600 dark:text-slate-400 bg-slate-50/60 dark:bg-deepBlack-sidebar/60 border-b border-slate-100 dark:border-deepBlack-border">
           <span className="flex items-center gap-1.5">
             <span className="w-1.5 h-1.5 rounded-full bg-primary/70 animate-pulse" />
             <span>Swipe horizontally to view all columns</span>
           </span>
-          <span className="font-mono text-[10px] text-slate-400 dark:text-slate-500">Order ID pinned</span>
+          <span className="font-mono text-[11px] text-slate-600 dark:text-slate-400">Order ID pinned</span>
         </div>
 
         <div
-          className="overflow-x-auto overflow-y-auto max-h-[72vh] min-w-0 relative focus:outline-none"
+          className="overflow-x-auto overflow-y-auto max-h-[72vh] min-w-0 relative focus:outline-none w-full"
           tabIndex={0}
           role="region"
           aria-label="Orders Ledger Table"
@@ -577,6 +577,7 @@ export function OrdersLedgerTab({ orders, initialStatusFilter, initialTerritoryF
                   return (
                     <tr
                       key={`${o.orderId}-${idx}`}
+                      role="button"
                       tabIndex={0}
                       onClick={() => {
                         setSelectedOrderId(o.orderId);
@@ -614,13 +615,13 @@ export function OrdersLedgerTab({ orders, initialStatusFilter, initialTerritoryF
                           </button>
                           <FulfillmentBadge location={o.fulfillmentLocation} suffix={o.branchSuffix} size="sm" />
                           {o.hasSplitSuffix && (
-                            <span className="text-[10px] bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-400 px-1 py-0.5 rounded font-mono border border-amber-200 dark:border-amber-800">
+                            <span className="text-[11px] bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-400 px-1 py-0.5 rounded font-mono border border-amber-200 dark:border-amber-800">
                               split
                             </span>
                           )}
                           {o.aiAuditTag && (
                             <span
-                              className="text-[10px] bg-orange-100 text-primary px-1.5 py-0.5 rounded-full font-bold border border-orange-200 flex items-center gap-0.5 shrink-0"
+                              className="text-[11px] bg-orange-100 text-primary px-1.5 py-0.5 rounded-full font-bold border border-orange-200 flex items-center gap-0.5 shrink-0"
                               title={o.aiAuditNote || o.aiAuditTag}
                             >
                               🏷️ {o.aiAuditTag}
@@ -628,7 +629,7 @@ export function OrdersLedgerTab({ orders, initialStatusFilter, initialTerritoryF
                           )}
                           {o.requiresManualReview && (
                             <span
-                              className="text-[10px] bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300 px-1.5 py-0.5 rounded-full font-bold border border-amber-300 dark:border-amber-700 flex items-center gap-0.5 shrink-0"
+                              className="text-[11px] bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300 px-1.5 py-0.5 rounded-full font-bold border border-amber-300 dark:border-amber-700 flex items-center gap-0.5 shrink-0"
                               title={o.decisionEvidence?.explanation || 'Ambiguous partial delivery: manual review recommended'}
                             >
                               ⚠️ Review Needed
@@ -639,11 +640,11 @@ export function OrdersLedgerTab({ orders, initialStatusFilter, initialTerritoryF
 
                       <td className="py-3 px-3.5 whitespace-nowrap">
                         {o.lineStatus.includes('Primary') ? (
-                          <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-deepBlack-sidebar text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-deepBlack-border">
+                          <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-deepBlack-sidebar text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-deepBlack-border">
                             Primary
                           </span>
                         ) : (
-                          <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-50 dark:bg-deepBlack-sidebar text-slate-500 dark:text-slate-400 border border-slate-200/60 dark:border-deepBlack-border">
+                          <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-slate-50 dark:bg-deepBlack-sidebar text-slate-500 dark:text-slate-400 border border-slate-200/60 dark:border-deepBlack-border">
                             Line Item
                           </span>
                         )}
@@ -657,7 +658,7 @@ export function OrdersLedgerTab({ orders, initialStatusFilter, initialTerritoryF
                         <div className="flex items-center gap-1">
                           <StatusBadge status={itemStatusLabel} isPaidReturn={o.isPaidReturn} size="sm" showIcon={false} />
                           {isOverridden && (
-                            <span className="text-[9px] px-1.5 py-0.5 rounded bg-primary text-white font-bold" title="Manually overridden">
+                            <span className="text-[11px] px-1.5 py-0.5 rounded bg-primary text-white font-bold" title="Manually overridden">
                               Override
                             </span>
                           )}
@@ -675,7 +676,7 @@ export function OrdersLedgerTab({ orders, initialStatusFilter, initialTerritoryF
                         }`}>
                           {o.districtArea}
                         </span>
-                        {o.city && <span className="text-[10px] text-slate-400 dark:text-slate-500 block truncate max-w-[110px]">{o.city}</span>}
+                        {o.city && <span className="text-[11px] text-slate-600 dark:text-slate-400 block truncate max-w-[110px]">{o.city}</span>}
                       </td>
 
                       <td className="py-3 px-3.5 max-w-[220px]">
@@ -695,7 +696,7 @@ export function OrdersLedgerTab({ orders, initialStatusFilter, initialTerritoryF
                         {o.netRevenueImpact > 0 ? (
                           <span className="text-emerald-600">৳ {Math.round(o.netRevenueImpact).toLocaleString()}</span>
                         ) : (
-                          <span className="text-slate-400 dark:text-slate-500">৳ 0</span>
+                          <span className="text-slate-600 dark:text-slate-400">৳ 0</span>
                         )}
                       </td>
                     </tr>
@@ -714,8 +715,11 @@ export function OrdersLedgerTab({ orders, initialStatusFilter, initialTerritoryF
 
           <div className="flex items-center gap-2">
             <button
+              type="button"
               onClick={() => setCurrentPage(p => Math.max(1, p - 1))}
               disabled={currentPage === 1}
+              aria-label="Previous orders ledger page"
+              title="Previous page"
               className="p-1.5 rounded-lg bg-white dark:bg-deepBlack-card border border-slate-200 dark:border-deepBlack-border text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-deepBlack-hover disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
             >
               <ChevronLeft className="w-4 h-4" />
@@ -726,8 +730,11 @@ export function OrdersLedgerTab({ orders, initialStatusFilter, initialTerritoryF
             </span>
 
             <button
+              type="button"
               onClick={() => setCurrentPage(p => Math.min(totalPages, p + 1))}
               disabled={currentPage === totalPages}
+              aria-label="Next orders ledger page"
+              title="Next page"
               className="p-1.5 rounded-lg bg-white dark:bg-deepBlack-card border border-slate-200 dark:border-deepBlack-border text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-deepBlack-hover disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
             >
               <ChevronRight className="w-4 h-4" />

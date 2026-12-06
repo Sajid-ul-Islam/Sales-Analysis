@@ -164,7 +164,7 @@ export function MonthlyStatementsHub({
 
       {/* 2. Interactive Monthly Tabs Navigation */}
       <div className="p-3 sm:px-5 sm:py-3.5 bg-white dark:bg-deepBlack-card border-b border-slate-100 dark:border-deepBlack-border">
-        <div className="flex items-center gap-2 overflow-x-auto min-w-0 scrollbar-thin pb-1 sm:pb-0">
+        <div className="flex items-center gap-2 overflow-x-auto min-w-0 scrollbar-thin pb-1 sm:pb-0 w-full">
           {displayMonths.map((m) => {
             const isSelected = selectedMonthId === m.id || (!selectedMonthId && m.isCurrentMonth);
             return (
@@ -185,7 +185,7 @@ export function MonthlyStatementsHub({
                 )}
                 <span>{m.label}</span>
                 <span
-                  className={`px-1.5 py-0.5 rounded text-[10px] font-extrabold ${
+                  className={`px-1.5 py-0.5 rounded text-[11px] font-extrabold ${
                     isSelected
                       ? 'bg-white/20 text-white'
                       : m.isCurrentMonth
@@ -228,12 +228,12 @@ export function MonthlyStatementsHub({
                   {activeMonth ? activeMonth.label : 'All-Time Consolidated'} Statement
                 </h3>
                 {activeMonth?.isCurrentMonth ? (
-                  <span className="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800 flex items-center gap-1">
+                  <span className="px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800 flex items-center gap-1">
                     <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
                     Day {currentDayOfMonth} of {activeMonth.label.split(' ')[0]} · Ongoing
                   </span>
                 ) : activeMonth ? (
-                  <span className="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-slate-100 text-slate-700 dark:bg-deepBlack-elevated dark:text-slate-300 border border-slate-200 dark:border-deepBlack-border flex items-center gap-1">
+                  <span className="px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-slate-100 text-slate-700 dark:bg-deepBlack-elevated dark:text-slate-300 border border-slate-200 dark:border-deepBlack-border flex items-center gap-1">
                     <Lock className="w-2.5 h-2.5" />
                     Audited & Closed
                   </span>
@@ -251,7 +251,7 @@ export function MonthlyStatementsHub({
           {activeStatement && (
             <div className="flex items-center gap-3 self-start sm:self-auto text-xs">
               <div className="text-right">
-                <div className="text-[10px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
+                <div className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
                   Net Realized
                 </div>
                 <div className="font-headline font-bold text-emerald-600 dark:text-emerald-400 text-sm">
@@ -260,7 +260,7 @@ export function MonthlyStatementsHub({
               </div>
               <div className="h-6 w-px bg-slate-200 dark:bg-deepBlack-border" />
               <div className="text-right">
-                <div className="text-[10px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
+                <div className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
                   Retention Rate
                 </div>
                 <div className="font-headline font-bold text-primary text-sm">
@@ -285,7 +285,7 @@ export function MonthlyStatementsHub({
             </span>
           </div>
 
-          <div className="overflow-x-auto min-w-0">
+          <div className="overflow-x-auto min-w-0 w-full">
             <table className="w-full text-left text-xs">
               <thead>
                 <tr className="border-b border-slate-200 dark:border-deepBlack-border text-[11px] text-slate-500 dark:text-slate-400 font-semibold uppercase">
@@ -319,7 +319,7 @@ export function MonthlyStatementsHub({
                       </td>
                       <td className="py-2.5 px-3">
                         <span
-                          className={`inline-flex px-2 py-0.5 rounded text-[10px] font-bold ${
+                          className={`inline-flex px-2 py-0.5 rounded text-[11px] font-bold ${
                             st.isCurrentMonth
                               ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300'
                               : 'bg-slate-200/80 text-slate-700 dark:bg-deepBlack-elevated dark:text-slate-400'

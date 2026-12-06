@@ -312,7 +312,7 @@ export function PaymentMethodMixCard({
               <h3 className="font-headline text-sm sm:text-base font-bold text-slate-900 dark:text-white">
                 {title}
               </h3>
-              <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200/80">
+              <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200/80">
                 {stats.ratioMultiplier} : 1 Ratio
               </span>
             </div>
@@ -428,13 +428,13 @@ export function PaymentMethodMixCard({
 
           {/* Interactive Center Callout */}
           <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none text-center p-2">
-            <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-white line-clamp-1 max-w-[120px] transition-colors">
+            <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-white line-clamp-1 max-w-[120px] transition-colors">
               {activeSlice ? activeSlice.shortLabel : `${stats.cod.orderShare.toFixed(0)}% COD : ${stats.online.orderShare.toFixed(0)}% Online`}
             </span>
             <span className="font-headline text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white leading-tight transition-colors">
               {activeSlice ? formatDisplay(activeSlice.value) : (metricMode === 'ORDERS' ? `${stats.totalOrderCount.toLocaleString()} Orders` : `৳${stats.totalRevenue.toLocaleString()}`)}
             </span>
-            <span className="text-[10px] font-mono font-bold text-slate-500 dark:text-white transition-colors">
+            <span className="text-[11px] font-mono font-bold text-slate-500 dark:text-white transition-colors">
               {activeSlice ? `${activeSlice.sharePercent.toFixed(1)}% Share` : 'Consolidated Mix'}
             </span>
           </div>
@@ -499,7 +499,7 @@ export function PaymentMethodMixCard({
                         {seg.label}
                       </span>
                     </div>
-                    <span className="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-slate-100 dark:bg-[#171717] text-slate-700 dark:text-slate-300 shrink-0">
+                    <span className="text-[11px] font-mono font-bold px-1.5 py-0.5 rounded bg-slate-100 dark:bg-[#171717] text-slate-700 dark:text-slate-300 shrink-0">
                       {seg.sharePercent.toFixed(1)}%
                     </span>
                   </div>
@@ -508,7 +508,7 @@ export function PaymentMethodMixCard({
                     <span className="font-semibold text-slate-700 dark:text-slate-200 font-mono">
                       {formatDisplay(seg.value)}
                     </span>
-                    <span className={`text-[10px] font-bold ${seg.returnRate === 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}`}>
+                    <span className={`text-[11px] font-bold ${seg.returnRate === 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}`}>
                       {seg.returnRate === 0 ? '0% Returns' : `${seg.returnRate.toFixed(1)}% RTO`}
                     </span>
                   </div>

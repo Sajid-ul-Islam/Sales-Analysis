@@ -102,7 +102,7 @@ export function BangladeshMapChart({
         <div>
           <div className="flex items-center gap-2 mb-1">
             <span className="w-2.5 h-2.5 rounded-full bg-primary animate-pulse" />
-            <span className="text-[10px] uppercase font-bold tracking-wider text-primary">
+            <span className="text-[11px] uppercase font-bold tracking-wider text-primary">
               Geographic & Customer Delivery Analytics
             </span>
           </div>
@@ -177,13 +177,13 @@ export function BangladeshMapChart({
           {/* Active Hover / Pinned Floating Badge */}
           <div className="w-full flex items-center justify-between mb-3 text-xs">
             <div className="flex items-center gap-2">
-              <span className="font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wide text-[10px]">Active View:</span>
+              <span className="font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wide text-[11px]">Active View:</span>
               <span className="font-black text-navy-deep dark:text-white px-2 py-0.5 rounded-full bg-white dark:bg-deepBlack-elevated border border-slate-200 dark:border-deepBlack-border shadow-2xs">
                 {activeMetric === 'orders' ? 'Dispatched Volume' : activeMetric === 'revenue' ? 'Realized Net Sales (৳)' : 'Return Incidence (RTO)'}
               </span>
             </div>
 
-            <div className="flex items-center gap-3 text-[11px] font-semibold text-slate-400">
+            <div className="flex items-center gap-3 text-[11px] font-semibold text-slate-600 dark:text-slate-400">
               <span className="flex items-center gap-1">
                 <span className="w-2 h-2 rounded-full bg-emerald-500" /> Low Risk (&lt;16%)
               </span>
@@ -199,8 +199,10 @@ export function BangladeshMapChart({
           {/* SVG Map Container with Zero Layout Distortion */}
           <div className="relative w-full max-w-[560px] aspect-square flex items-center justify-center select-none">
             <svg
+              width={1000}
+              height={1000}
               viewBox="0 0 1000 1000"
-              className="w-full h-full filter drop-shadow-sm transition-all duration-300"
+              className="w-full h-full shrink-0 filter drop-shadow-sm transition-all duration-300"
               style={{ maxHeight: '580px' }}
               preserveAspectRatio="xMidYMid meet"
             >
@@ -317,8 +319,8 @@ export function BangladeshMapChart({
             </svg>
 
             {/* Quick Map Legend at Bottom Left */}
-            <div className="absolute bottom-2 left-2 bg-white/95 dark:bg-deepBlack-elevated/95 backdrop-blur-xs p-2 rounded-xl border border-slate-200/80 dark:border-deepBlack-border shadow-xs text-[10px] space-y-1 pointer-events-none">
-              <span className="font-bold text-slate-700 dark:text-slate-200 block uppercase tracking-wider text-[9px]">Territory Analytics</span>
+            <div className="absolute bottom-2 left-2 bg-white/95 dark:bg-deepBlack-elevated/95 backdrop-blur-xs p-2 rounded-xl border border-slate-200/80 dark:border-deepBlack-border shadow-xs text-[11px] space-y-1 pointer-events-none">
+              <span className="font-bold text-slate-700 dark:text-slate-200 block uppercase tracking-wider text-[11px]">Territory Analytics</span>
               <div className="flex items-center gap-1.5 text-slate-600 dark:text-slate-400">
                 <span className="w-2 h-2 rounded-full bg-blue-500 shrink-0" />
                 <span>Customer Delivery Destinations</span>
@@ -335,12 +337,12 @@ export function BangladeshMapChart({
               <div className="mb-5 p-4 rounded-xl bg-blue-50/70 dark:bg-blue-950/20 border border-blue-200/70 dark:border-blue-900/40 transition-all">
                 <div className="flex items-start justify-between">
                   <div>
-                    <span className="text-[10px] uppercase font-bold text-blue-700 dark:text-blue-400 tracking-wider">
+                    <span className="text-[11px] uppercase font-bold text-blue-700 dark:text-blue-400 tracking-wider">
                       Selected Division Detail
                     </span>
                     <h4 className="text-xl font-black text-navy-deep dark:text-white font-headline flex items-center gap-1.5 mt-0.5">
                       <span>{selectedDivision.name}</span>
-                      <span className="text-sm font-semibold text-slate-400 dark:text-slate-500">({selectedDivision.nameBn})</span>
+                      <span className="text-sm font-semibold text-slate-600 dark:text-slate-400">({selectedDivision.nameBn})</span>
                     </h4>
                   </div>
                   <button
@@ -355,21 +357,21 @@ export function BangladeshMapChart({
                 {/* Selected Division Metrics Grid */}
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 my-3.5 pt-3 border-t border-blue-100 dark:border-blue-900/40">
                   <div className="bg-white dark:bg-deepBlack-sidebar p-2.5 rounded-lg border border-blue-100 dark:border-deepBlack-border shadow-2xs">
-                    <span className="text-[10px] text-slate-400 uppercase font-semibold block">Dispatched Orders</span>
+                    <span className="text-[11px] text-slate-600 dark:text-slate-400 uppercase font-semibold block">Dispatched Orders</span>
                     <span className="text-base font-black text-slate-900 dark:text-white">{selectedDivision.dispatchedOrders.toLocaleString()}</span>
-                    <span className="text-[10px] text-blue-600 dark:text-blue-400 font-bold block">{selectedDivision.orderShare}% of BD</span>
+                    <span className="text-[11px] text-blue-600 dark:text-blue-400 font-bold block">{selectedDivision.orderShare}% of BD</span>
                   </div>
                   <div className="bg-white dark:bg-deepBlack-sidebar p-2.5 rounded-lg border border-blue-100 dark:border-deepBlack-border shadow-2xs">
-                    <span className="text-[10px] text-slate-400 uppercase font-semibold block">Realized Net Sales</span>
+                    <span className="text-[11px] text-slate-600 dark:text-slate-400 uppercase font-semibold block">Realized Net Sales</span>
                     <span className="text-base font-black text-emerald-600 dark:text-emerald-400">৳ {selectedDivision.netRevenue.toLocaleString()}</span>
-                    <span className="text-[10px] text-slate-500 dark:text-slate-400 font-medium block">AOV ৳{selectedDivision.aov.toLocaleString()}</span>
+                    <span className="text-[11px] text-slate-500 dark:text-slate-400 font-medium block">AOV ৳{selectedDivision.aov.toLocaleString()}</span>
                   </div>
                   <div className="bg-white dark:bg-deepBlack-sidebar p-2.5 rounded-lg border border-blue-100 dark:border-deepBlack-border shadow-2xs col-span-2 sm:col-span-1">
-                    <span className="text-[10px] text-slate-400 uppercase font-semibold block">Return Incidence</span>
+                    <span className="text-[11px] text-slate-600 dark:text-slate-400 uppercase font-semibold block">Return Incidence</span>
                     <span className={`text-base font-black ${selectedDivision.returnRate > 20 ? 'text-rose-600 dark:text-rose-400' : 'text-emerald-600 dark:text-emerald-400'}`}>
                       {selectedDivision.returnRate}%
                     </span>
-                    <span className="text-[10px] text-slate-500 dark:text-slate-400 font-medium block">
+                    <span className="text-[11px] text-slate-500 dark:text-slate-400 font-medium block">
                       {selectedDivision.returnedOrders} RTO / {selectedDivision.partialOrders} Part
                     </span>
                   </div>
@@ -388,7 +390,7 @@ export function BangladeshMapChart({
                           className="px-2 py-0.5 rounded-md bg-white dark:bg-deepBlack-sidebar border border-blue-200 dark:border-deepBlack-border text-xs font-semibold text-slate-800 dark:text-slate-200 shadow-2xs flex items-center gap-1"
                         >
                           <span>{d.name}</span>
-                          <span className="text-[10px] text-blue-600 dark:text-blue-400 font-bold">({d.count})</span>
+                          <span className="text-[11px] text-blue-600 dark:text-blue-400 font-bold">({d.count})</span>
                         </span>
                       ))}
                     </div>
@@ -399,9 +401,9 @@ export function BangladeshMapChart({
               <div className="mb-5 p-4 rounded-xl bg-slate-50 dark:bg-deepBlack-sidebar border border-slate-200 dark:border-deepBlack-border transition-all">
                 <div className="flex items-center justify-between">
                   <div>
-                    <span className="text-[10px] uppercase font-bold text-slate-400 tracking-wider">Hover Preview</span>
+                    <span className="text-[11px] uppercase font-bold text-slate-600 dark:text-slate-400 tracking-wider">Hover Preview</span>
                     <h4 className="text-lg font-black text-navy-deep dark:text-white font-headline">
-                      {hoveredDivision.name} <span className="text-xs text-slate-400 dark:text-slate-500 font-normal">({hoveredDivision.nameBn})</span>
+                      {hoveredDivision.name} <span className="text-xs text-slate-600 dark:text-slate-400 font-normal">({hoveredDivision.nameBn})</span>
                     </h4>
                   </div>
                   <span className="px-2 py-0.5 rounded-full text-xs font-bold bg-white dark:bg-deepBlack-card text-primary border border-slate-200 dark:border-deepBlack-border">
@@ -410,15 +412,15 @@ export function BangladeshMapChart({
                 </div>
                 <div className="grid grid-cols-3 gap-2 mt-2 pt-2 border-t border-slate-200/60 dark:border-deepBlack-border text-xs">
                   <div>
-                    <span className="text-[10px] text-slate-400 block">Orders</span>
+                    <span className="text-[11px] text-slate-600 dark:text-slate-400 block">Orders</span>
                     <strong className="text-slate-900 dark:text-white">{hoveredDivision.dispatchedOrders}</strong>
                   </div>
                   <div>
-                    <span className="text-[10px] text-slate-400 block">Net Sales</span>
+                    <span className="text-[11px] text-slate-600 dark:text-slate-400 block">Net Sales</span>
                     <strong className="text-emerald-600 dark:text-emerald-400">৳ {hoveredDivision.netRevenue.toLocaleString()}</strong>
                   </div>
                   <div>
-                    <span className="text-[10px] text-slate-400 block">Return Rate</span>
+                    <span className="text-[11px] text-slate-600 dark:text-slate-400 block">Return Rate</span>
                     <strong className={hoveredDivision.returnRate > 20 ? 'text-rose-600 dark:text-rose-400' : 'text-emerald-600 dark:text-emerald-400'}>
                       {hoveredDivision.returnRate}%
                     </strong>
@@ -428,7 +430,7 @@ export function BangladeshMapChart({
             ) : (
               <div className="mb-4">
                 <div className="flex items-center justify-between mb-2">
-                  <h4 className="text-xs font-bold text-slate-400 uppercase tracking-wider">
+                  <h4 className="text-xs font-bold text-slate-600 dark:text-slate-400 uppercase tracking-wider">
                     Division Performance Leaderboard
                   </h4>
                   <span className="text-[11px] text-slate-500 dark:text-slate-400 font-medium">Click map to inspect</span>
@@ -455,7 +457,16 @@ export function BangladeshMapChart({
                   return (
                     <div
                       key={div.id}
+                      role="button"
+                      tabIndex={0}
+                      aria-pressed={isSelected}
                       onClick={() => handleDivisionClick(div)}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                          e.preventDefault();
+                          handleDivisionClick(div);
+                        }
+                      }}
                       className={`p-2.5 rounded-xl border transition-all cursor-pointer ${
                         isSelected
                           ? 'bg-blue-50/80 dark:bg-blue-950/30 border-blue-300 dark:border-blue-700/60 shadow-xs'
@@ -469,7 +480,7 @@ export function BangladeshMapChart({
                             style={{ backgroundColor: div.color }}
                           />
                           <span className="font-bold text-slate-900 dark:text-white">{div.name}</span>
-                          <span className="text-[11px] text-slate-400 dark:text-slate-500 font-medium">({div.nameBn})</span>
+                          <span className="text-[11px] text-slate-600 dark:text-slate-400 font-medium">({div.nameBn})</span>
                         </div>
                         <div className="text-right">
                           <span className="font-black text-slate-900 dark:text-white mr-1.5">
@@ -479,7 +490,7 @@ export function BangladeshMapChart({
                               ? `৳ ${Math.round(div.netRevenue).toLocaleString()}`
                               : `${div.returnRate}%`}
                           </span>
-                          <span className="text-[10px] text-slate-400 dark:text-slate-500 font-semibold">
+                          <span className="text-[11px] text-slate-600 dark:text-slate-400 font-semibold">
                             ({div.orderShare}%)
                           </span>
                         </div>
@@ -507,7 +518,7 @@ export function BangladeshMapChart({
           {/* Nationwide District Summary Footer */}
           {topNationwideDistricts.length > 0 && (
             <div className="mt-4 pt-3.5 border-t border-slate-100 dark:border-deepBlack-border">
-              <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider block mb-2">
+              <span className="text-[11px] font-bold text-slate-600 dark:text-slate-400 uppercase tracking-wider block mb-2">
                 Top High-Velocity Destination Districts (Nationwide)
               </span>
               <div className="flex flex-wrap gap-1.5">
@@ -518,7 +529,7 @@ export function BangladeshMapChart({
                     title={`${d.division} Division • ${d.count} orders • ৳${d.revenue.toLocaleString()} sales`}
                   >
                     <span>{d.name}</span>
-                    <span className="text-[10px] text-slate-400 dark:text-slate-500 font-bold">{d.count}</span>
+                    <span className="text-[11px] text-slate-600 dark:text-slate-400 font-bold">{d.count}</span>
                   </span>
                 ))}
               </div>

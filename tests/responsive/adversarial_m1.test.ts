@@ -6,7 +6,7 @@ describe('Adversarial & Empirical Challenge: Milestone M1 (Multi-Device Navigati
   const mobileNavCode = readProjectFile('src/components/MobileBottomNav.tsx');
   const sidebarCode = readProjectFile('src/components/Sidebar.tsx');
   const headerCode = readProjectFile('src/components/Header.tsx');
-  const pageCode = readProjectFile('src/app/page.tsx');
+  const pageCode = readProjectFile('src/components/DashboardShell.tsx');
 
   // =========================================================================
   // SECTION 1: BREAKPOINT TRANSITIONS & VIEWPORT MUTUAL EXCLUSIVITY
@@ -158,8 +158,9 @@ describe('Adversarial & Empirical Challenge: Milestone M1 (Multi-Device Navigati
     });
 
     it('3.4 Cookie Synchronization: Page component stores and restores active tab via DEEN_COOKIE_KEYS.ACTIVE_TAB', () => {
-      expect(pageCode).toContain('setCookie(DEEN_COOKIE_KEYS.ACTIVE_TAB, target, { days: 30 })');
-      expect(pageCode).toContain('getCookie(DEEN_COOKIE_KEYS.ACTIVE_TAB)');
+      const dataContextCode = readProjectFile('src/context/DashboardDataContext.tsx');
+      expect(dataContextCode).toContain('setCookie(DEEN_COOKIE_KEYS.ACTIVE_TAB,');
+      expect(dataContextCode).toContain('getCookie(DEEN_COOKIE_KEYS.ACTIVE_TAB)');
       expect(DEEN_COOKIE_KEYS.ACTIVE_TAB).toBe('deen_active_tab');
     });
 

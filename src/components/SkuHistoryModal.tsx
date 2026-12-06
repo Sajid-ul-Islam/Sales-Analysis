@@ -229,7 +229,7 @@ export function SkuHistoryModal({
               <tbody className="divide-y divide-slate-100 dark:divide-deepBlack-border">
                 {filteredRows.length === 0 ? (
                   <tr>
-                    <td colSpan={7} className="py-8 text-center text-slate-400 dark:text-slate-500 text-xs">
+                    <td colSpan={7} className="py-8 text-center text-slate-600 dark:text-slate-400 text-xs">
                       No matching orders found for this SKU filter.
                     </td>
                   </tr>
@@ -246,7 +246,7 @@ export function SkuHistoryModal({
 
                         <td className="py-2.5 px-3">
                           <span className="font-semibold text-slate-800 dark:text-slate-200 block">{getExportCustomerName(r) || r.customerName || 'Customer'}</span>
-                          <span className="text-[10px] text-slate-400 dark:text-slate-500 font-mono">{getExportPhoneNumber(r) || r.phone || 'N/A'}</span>
+                          <span className="text-[11px] text-slate-600 dark:text-slate-400 font-mono">{getExportPhoneNumber(r) || r.phone || 'N/A'}</span>
                         </td>
 
                         <td className="py-2.5 px-3">
@@ -257,7 +257,7 @@ export function SkuHistoryModal({
 
                         <td className="py-2.5 px-3 text-center">
                           <span
-                            className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold border ${
+                            className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold border ${
                               isDelivered
                                 ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-300 border-emerald-300 dark:border-emerald-800/60'
                                 : isReturned
@@ -277,7 +277,7 @@ export function SkuHistoryModal({
                           {isDelivered ? (
                             <span className="text-emerald-700 dark:text-emerald-400">৳ {Math.round(r.netRevenueImpact).toLocaleString()}</span>
                           ) : (
-                            <span className="text-slate-400 dark:text-slate-500">৳ 0</span>
+                            <span className="text-slate-600 dark:text-slate-400">৳ 0</span>
                           )}
                         </td>
 

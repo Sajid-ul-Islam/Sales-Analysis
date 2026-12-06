@@ -65,13 +65,13 @@ export function NoSearchResults({
 
         {onSelectSuggestion && (
           <div className="mt-3 pt-2.5 border-t border-neutral-900 flex flex-wrap gap-1.5 items-center">
-            <span className="text-[10px] text-neutral-500 font-semibold uppercase tracking-wider">Quick Suggestions:</span>
+            <span className="text-[11px] text-neutral-500 font-semibold uppercase tracking-wider">Quick Suggestions:</span>
             {['Cumilla', 'Wari', 'Sylhet', 'Mirpur', 'Delivered', 'Returned'].map((sug) => (
               <button
                 key={sug}
                 type="button"
                 onClick={() => onSelectSuggestion(sug)}
-                className="px-2 py-0.5 rounded text-[10px] bg-neutral-900 hover:bg-neutral-800 text-neutral-300 hover:text-white border border-neutral-800 transition-colors"
+                className="px-2 py-0.5 rounded text-[11px] bg-neutral-900 hover:bg-neutral-800 text-neutral-300 hover:text-white border border-neutral-800 transition-colors"
               >
                 {sug}
               </button>

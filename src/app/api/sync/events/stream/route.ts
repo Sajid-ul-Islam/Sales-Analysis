@@ -1,5 +1,6 @@
-import { NextRequest } from 'next/server';
+import { NextRequest, NextResponse } from 'next/server';
 import { readSyncEvents, subscribeToSyncEvents, SyncEvent } from '@/lib/sync/eventLog';
+import { validateApiRequest } from '@/lib/auth/apiAuth';
 
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
@@ -10,6 +11,13 @@ export const runtime = 'nodejs';
  * WooCommerce and Pathao webhooks to connected browser clients.
  */
 export async function GET(req: NextRequest) {
+  const auth = validateApiRequest(req, { requiredRole: 'readonly', allowDemo: false });
+  if (!auth.authenticated) {
+    return NextResponse.json(
+      { success: false, message: auth.message },
+      { status: auth.statusCode }
+    );
+  }
   const url = new URL(req.url);
   const lastEventId =
     req.headers.get('last-event-id') ||

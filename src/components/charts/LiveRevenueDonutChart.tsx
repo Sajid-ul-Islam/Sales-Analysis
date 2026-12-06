@@ -130,13 +130,13 @@ export function LiveRevenueDonutChart({
   if (sourceItems.length === 0 && effectiveRevenue === 0) {
     return (
       <div className="relative flex flex-col items-center justify-center p-6 text-center select-none w-full min-h-[280px]">
-        <div className="w-14 h-14 rounded-full bg-slate-100 dark:bg-[#1A1A1A] flex items-center justify-center text-2xl mb-2 text-slate-400">
+        <div className="w-14 h-14 rounded-full bg-slate-100 dark:bg-[#1A1A1A] flex items-center justify-center text-2xl mb-2 text-slate-600 dark:text-slate-400">
           📦
         </div>
         <div className="text-xs font-bold text-slate-700 dark:text-slate-300">
           No dispatches recorded
         </div>
-        <div className="text-[11px] text-slate-400 dark:text-slate-500 mt-0.5">
+        <div className="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">
           Zero shipments dispatched on this operational date
         </div>
       </div>
@@ -217,8 +217,10 @@ export function LiveRevenueDonutChart({
       {/* Donut Chart Container - dynamically expands to fill available card width and height */}
       <div className="relative w-full flex-1 max-w-[560px] lg:max-w-[620px] aspect-square flex items-center justify-center mx-auto my-auto">
         <svg
+          width="340"
+          height="340"
           viewBox="0 0 340 340"
-          className="w-full h-full max-w-full max-h-full overflow-visible drop-shadow-xs"
+          className="w-full h-full max-w-full max-h-full shrink-0 overflow-visible drop-shadow-xs"
         >
             {/* Slice Paths */}
             {slicePaths.map((sp) => {

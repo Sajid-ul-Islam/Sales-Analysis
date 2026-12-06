@@ -38,7 +38,7 @@ export function AfterSalesHub({
             <div>
               <h2 className="text-base sm:text-lg font-black font-headline text-slate-900 dark:text-white flex items-center gap-2">
                 After-Sales & Reverse Logistics Hub
-                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-primary/10 text-primary border border-primary/20 font-sans uppercase">
+                <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-primary/10 text-primary border border-primary/20 font-sans uppercase">
                   Consolidated After-Sales
                 </span>
               </h2>
@@ -61,7 +61,7 @@ export function AfterSalesHub({
             >
               <RotateCcw className="w-4 h-4 text-rose-500" />
               <span>Returned Items</span>
-              <span className="text-[10px] px-1.5 py-0.5 rounded-full bg-rose-100 dark:bg-rose-950/40 text-rose-700 dark:text-rose-400 font-bold">
+              <span className="text-[11px] px-1.5 py-0.5 rounded-full bg-rose-100 dark:bg-rose-950/40 text-rose-700 dark:text-rose-400 font-bold">
                 {totalReturnedUnits.toLocaleString()}
               </span>
             </button>
@@ -76,7 +76,7 @@ export function AfterSalesHub({
             >
               <ArrowRightLeft className="w-4 h-4 text-blue-500" />
               <span>Size Exchanges</span>
-              <span className="text-[10px] px-1.5 py-0.5 rounded-full bg-blue-100 dark:bg-blue-950/40 text-blue-700 dark:text-blue-400 font-bold">
+              <span className="text-[11px] px-1.5 py-0.5 rounded-full bg-blue-100 dark:bg-blue-950/40 text-blue-700 dark:text-blue-400 font-bold">
                 {totalExchangesCount.toLocaleString()}
               </span>
             </button>

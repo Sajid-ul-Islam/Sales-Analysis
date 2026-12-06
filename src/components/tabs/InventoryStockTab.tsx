@@ -365,7 +365,7 @@ export function InventoryStockTab({ orders = [] }: InventoryStockTabProps) {
               {metrics.outOfStockCount}
             </span>
           </div>
-          <div className="text-[10px] text-slate-500 dark:text-slate-400 mt-1 flex justify-between">
+          <div className="text-[11px] text-slate-500 dark:text-slate-400 mt-1 flex justify-between">
             <span>Healthy</span>
             <span>Low (1-5)</span>
             <span>Zero</span>
@@ -433,7 +433,7 @@ export function InventoryStockTab({ orders = [] }: InventoryStockTabProps) {
               <loc.icon className="w-3.5 h-3.5 shrink-0" />
               <span>{loc.label}</span>
               <span
-                className={`text-[10px] px-1.5 py-0.2 rounded-full font-bold ${
+                className={`text-[11px] px-1.5 py-0.5 rounded-full font-bold ${
                   isActive
                     ? 'bg-blue-700/80 text-white'
                     : 'bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400'
@@ -465,7 +465,7 @@ export function InventoryStockTab({ orders = [] }: InventoryStockTabProps) {
             {searchTerm && (
               <button
                 onClick={() => setSearchTerm('')}
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer"
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-600 dark:text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer"
                 aria-label="Clear search"
               >
                 <X className="w-3.5 h-3.5" />
@@ -776,7 +776,7 @@ export function InventoryStockTab({ orders = [] }: InventoryStockTabProps) {
                           {r.productTitle}
                         </div>
                         {r.subCategory && r.subCategory !== r.category && (
-                          <div className="text-[10px] text-slate-500 dark:text-slate-400 truncate max-w-[180px] mt-0.5">
+                          <div className="text-[11px] text-slate-500 dark:text-slate-400 truncate max-w-[180px] mt-0.5">
                             {r.subCategory}
                           </div>
                         )}
@@ -803,7 +803,7 @@ export function InventoryStockTab({ orders = [] }: InventoryStockTabProps) {
                       {/* Category */}
                       <td className="py-2.5 px-3 whitespace-nowrap">
                         <span
-                          className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-semibold"
+                          className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] font-semibold"
                           style={{
                             backgroundColor: `${catColor}15`,
                             color: catColor,
@@ -893,17 +893,17 @@ export function InventoryStockTab({ orders = [] }: InventoryStockTabProps) {
                       {/* Status Badge */}
                       <td className="py-2.5 px-3.5 text-center whitespace-nowrap">
                         {r.stockStatus === 'IN_STOCK' ? (
-                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-50 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
+                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
                             <CheckCircle2 className="w-3 h-3 text-emerald-600 dark:text-emerald-400" />
                             <span>In Stock</span>
                           </span>
                         ) : r.stockStatus === 'LOW_STOCK' ? (
-                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-50 text-amber-700 dark:bg-amber-950/50 dark:text-amber-300 border border-amber-200 dark:border-amber-800">
+                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-700 dark:bg-amber-950/50 dark:text-amber-300 border border-amber-200 dark:border-amber-800">
                             <AlertTriangle className="w-3 h-3 text-amber-600 dark:text-amber-400" />
                             <span>Low Stock</span>
                           </span>
                         ) : (
-                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-rose-50 text-rose-700 dark:bg-rose-950/50 dark:text-rose-300 border border-rose-200 dark:border-rose-800">
+                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-rose-50 text-rose-700 dark:bg-rose-950/50 dark:text-rose-300 border border-rose-200 dark:border-rose-800">
                             <XCircle className="w-3 h-3 text-rose-600 dark:text-rose-400" />
                             <span>Out of Stock</span>
                           </span>
@@ -977,7 +977,7 @@ export function InventoryStockTab({ orders = [] }: InventoryStockTabProps) {
                       {/* Category */}
                       <td className="py-3 px-3 whitespace-nowrap">
                         <span
-                          className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-semibold"
+                          className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] font-semibold"
                           style={{
                             backgroundColor: `${catColor}15`,
                             color: catColor,

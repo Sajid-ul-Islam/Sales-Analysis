@@ -50,7 +50,7 @@ export function TopProductsLeaderboardChart({
             <h4 className="text-sm font-bold text-slate-900 dark:text-white font-headline">
               {title}
             </h4>
-            <p className="text-[11px] text-slate-400 dark:text-slate-500">
+            <p className="text-[11px] text-slate-600 dark:text-slate-400">
               Ranked by net delivered volume and revenue realization
             </p>
           </div>
@@ -94,9 +94,17 @@ export function TopProductsLeaderboardChart({
           return (
             <div
               key={prod.id}
+              role="button"
+              tabIndex={0}
               onMouseEnter={() => setHoveredId(prod.id)}
               onMouseLeave={() => setHoveredId(null)}
               onClick={() => onSelectProduct?.(prod)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  onSelectProduct?.(prod);
+                }
+              }}
               className={`p-2.5 rounded-xl border transition-all cursor-pointer ${
                 isHovered
                   ? 'bg-orange-50/40 dark:bg-orange-950/20 border-primary shadow-xs'
@@ -106,13 +114,13 @@ export function TopProductsLeaderboardChart({
               {/* Product Info Row */}
               <div className="flex items-center justify-between gap-2 mb-1.5 text-xs">
                 <div className="flex items-center gap-2 truncate min-w-0">
-                  <span className="w-5 h-5 rounded-md bg-slate-200/80 dark:bg-[#222222] text-slate-700 dark:text-slate-300 flex items-center justify-center text-[10px] font-mono font-bold shrink-0">
+                  <span className="w-5 h-5 rounded-md bg-slate-200/80 dark:bg-[#222222] text-slate-700 dark:text-slate-300 flex items-center justify-center text-[11px] font-mono font-bold shrink-0">
                     #{idx + 1}
                   </span>
                   <span className="font-bold text-slate-900 dark:text-white truncate font-headline">
                     {prod.title}
                   </span>
-                  <span className="px-1.5 py-0.2 rounded text-[10px] bg-slate-100 dark:bg-[#1C1C1C] text-slate-600 dark:text-slate-400 shrink-0 font-medium border border-slate-200/60 dark:border-[#262626]">
+                  <span className="px-1.5 py-0.5 rounded text-[11px] bg-slate-100 dark:bg-[#1C1C1C] text-slate-600 dark:text-slate-400 shrink-0 font-medium border border-slate-200/60 dark:border-[#262626]">
                     {prod.category}
                   </span>
                 </div>
@@ -120,7 +128,7 @@ export function TopProductsLeaderboardChart({
                 <div className="flex items-center gap-2 shrink-0">
                   {isHighReturn && (
                     <span
-                      className="flex items-center gap-1 text-[10px] font-bold text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-950/40 px-1.5 py-0.2 rounded border border-rose-200 dark:border-rose-900/50"
+                      className="flex items-center gap-1 text-[11px] font-bold text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-950/40 px-1.5 py-0.5 rounded border border-rose-200 dark:border-rose-900/50"
                       title={`High Return Rate: ${prod.returnRate.toFixed(1)}%`}
                     >
                       <AlertTriangle className="w-3 h-3" />
@@ -144,7 +152,7 @@ export function TopProductsLeaderboardChart({
               </div>
 
               {/* Subtitle / Details on Hover */}
-              <div className="flex items-center justify-between text-[10px] text-slate-400 mt-1 font-mono">
+              <div className="flex items-center justify-between text-[11px] text-slate-600 dark:text-slate-400 mt-1 font-mono">
                 <span>
                   Delivered: {prod.totalDeliveredUnits} pcs • Returned: {prod.totalReturnedUnits} pcs
                 </span>

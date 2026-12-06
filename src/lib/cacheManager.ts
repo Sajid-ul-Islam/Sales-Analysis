@@ -322,6 +322,7 @@ export function removeCacheItem(key: string): void {
   } catch (err) {
     console.error(`[CacheManager] Failed to remove item "${key}":`, err);
   }
+  removeIndexedDbItem(key).catch(() => {});
 }
 
 /**

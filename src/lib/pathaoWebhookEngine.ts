@@ -5,6 +5,7 @@
  */
 
 import { getSecrets } from './secrets';
+import { safeCompare } from './auth/session';
 
 export interface PathaoWebhookPayload {
   event?: string;
@@ -64,9 +65,9 @@ export function verifyPathaoWebhookSecret(providedSecret?: string | null): boole
   const secrets = getSecrets();
   const configuredSecret = secrets.pathao.webhook_secret || process.env.PATHAO_WEBHOOK_SECRET;
 
-  // If no secret configured in environment, allow in development/testing mode
+  // Fail closed in production when no webhook secret is configured; allow local dev/test
   if (!configuredSecret) {
-    return true;
+    return process.env.NODE_ENV !== 'production';
   }
 
   if (!providedSecret) {
@@ -76,7 +77,7 @@ export function verifyPathaoWebhookSecret(providedSecret?: string | null): boole
   const cleanProvided = providedSecret.replace(/^Bearer\s+/i, '').trim();
   const cleanConfigured = configuredSecret.replace(/^Bearer\s+/i, '').trim();
 
-  return cleanProvided === cleanConfigured;
+  return safeCompare(cleanProvided, cleanConfigured);
 }
 
 /**

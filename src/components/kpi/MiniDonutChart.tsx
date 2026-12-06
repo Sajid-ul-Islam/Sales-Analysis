@@ -83,7 +83,7 @@ export function MiniDonutChart({
 
       {centerText && (
         <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-          <span className={`text-[10px] font-black font-headline leading-none ${centerTextClass}`}>
+          <span className={`text-[11px] font-black font-headline leading-none ${centerTextClass}`}>
             {centerText}
           </span>
         </div>

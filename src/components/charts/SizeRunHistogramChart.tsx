@@ -108,7 +108,7 @@ export function SizeRunHistogramChart({
             <h4 className="text-sm font-bold text-slate-900 dark:text-white font-headline">
               {title}
             </h4>
-            <p className="text-[11px] text-slate-400 dark:text-slate-500">
+            <p className="text-[11px] text-slate-600 dark:text-slate-400">
               Units sold vs returned by apparel size to pinpoint fit & sizing defects
             </p>
           </div>
@@ -178,7 +178,7 @@ export function SizeRunHistogramChart({
             >
               {/* Return Rate Pill */}
               <span
-                className={`text-[9px] font-mono font-bold px-1 py-0.2 rounded mb-1 ${
+                className={`text-[11px] font-mono font-bold px-1 py-0.5 rounded mb-1 ${
                   isHighReturn
                     ? 'bg-rose-100 text-rose-700 dark:bg-rose-950/60 dark:text-rose-300'
                     : 'bg-slate-200/70 text-slate-600 dark:bg-[#202020] dark:text-slate-400'
@@ -208,7 +208,7 @@ export function SizeRunHistogramChart({
               <span className="text-xs font-bold font-mono text-slate-900 dark:text-white mt-1.5">
                 {s.size}
               </span>
-              <span className="text-[9px] font-mono text-slate-400">
+              <span className="text-[11px] font-mono text-slate-600 dark:text-slate-400">
                 {s.total} pcs
               </span>
             </div>

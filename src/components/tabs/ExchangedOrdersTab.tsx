@@ -19,7 +19,7 @@ import {
   compareOrdersByNumber,
   getExportCustomerName,
   getExportPhoneNumber,
-} from '@/lib/excelExport';
+} from '@/lib/exportUtils';
 
 interface ExchangedOrdersTabProps {
   exchangedOrders: ExchangedOrderRow[];
@@ -104,7 +104,7 @@ export function ExchangedOrdersTab({
               <ArrowRightLeft className="w-4 h-4" />
             </div>
             <div>
-              <span className="text-[10px] uppercase tracking-wider text-purple-600 dark:text-purple-400 font-bold">
+              <span className="text-[11px] uppercase tracking-wider text-purple-600 dark:text-purple-400 font-bold">
                 Customer Size & Product Exchange Ledger
               </span>
               <h2 className="font-headline text-base sm:text-lg font-bold text-navy-deep dark:text-white">
@@ -131,7 +131,16 @@ export function ExchangedOrdersTab({
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-5 gap-4 lg:gap-4.5 xl:gap-5">
         {/* Card 1: Total Exchanges & Items Qty */}
         <div
+          role="button"
+          tabIndex={0}
+          aria-pressed={statusFilter === 'ALL'}
           onClick={() => setStatusFilter('ALL')}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              setStatusFilter('ALL');
+            }
+          }}
           className={`kpi-card bg-white dark:bg-deepBlack-card p-3.5 sm:p-4.5 xl:p-5 rounded-2xl border transition-all flex flex-col justify-between cursor-pointer hover:shadow-md hover:-translate-y-0.5 active:scale-[0.99] relative overflow-hidden group min-w-0 ${
             statusFilter === 'ALL'
               ? 'border-purple-600 ring-2 ring-purple-600/20 shadow-sm'
@@ -140,7 +149,7 @@ export function ExchangedOrdersTab({
           title="Click to view all exchange orders"
         >
           <div className="flex items-center justify-between mb-3 min-w-0">
-            <span className="text-[10px] text-slate-400 uppercase font-bold tracking-wider truncate">Total Exchanges</span>
+            <span className="text-[11px] text-slate-600 dark:text-slate-400 uppercase font-bold tracking-wider truncate">Total Exchanges</span>
             <div className="flex items-center gap-1.5 shrink-0">
               <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-purple-50 dark:bg-purple-950/40 flex items-center justify-center text-purple-600 dark:text-purple-400 shadow-2xs group-hover:scale-105 transition-transform">
                 <ArrowRightLeft className="w-4 h-4" />
@@ -159,12 +168,12 @@ export function ExchangedOrdersTab({
               <span className="text-xs font-black font-headline">
                 {totalItemsQty.toLocaleString()}
               </span>
-              <span className="text-[10px] font-bold">items</span>
+              <span className="text-[11px] font-bold">items</span>
             </div>
           </div>
           <div className="text-[11px] text-slate-500 dark:text-slate-400 pt-3 border-t border-slate-100 dark:border-deepBlack-border flex items-center justify-between gap-1 flex-wrap min-w-0">
             <span className="truncate">{totalItemsQty.toLocaleString()} replacement items</span>
-            <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0 ${statusFilter === 'ALL' ? 'bg-purple-100 dark:bg-purple-900/60 text-purple-800 dark:text-purple-200' : 'text-slate-400 dark:text-slate-500'}`}>
+            <span className={`text-[11px] font-bold px-2 py-0.5 rounded-full shrink-0 ${statusFilter === 'ALL' ? 'bg-purple-100 dark:bg-purple-900/60 text-purple-800 dark:text-purple-200' : 'text-slate-600 dark:text-slate-400'}`}>
               {statusFilter === 'ALL' ? 'Active' : 'All'}
             </span>
           </div>
@@ -173,12 +182,20 @@ export function ExchangedOrdersTab({
 
         {/* Card 2: COD Collected */}
         <div
+          role="button"
+          tabIndex={0}
           onClick={() => setStatusFilter('ALL')}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              setStatusFilter('ALL');
+            }
+          }}
           className="kpi-card bg-white dark:bg-deepBlack-card p-3.5 sm:p-4.5 xl:p-5 rounded-2xl border border-slate-200/90 dark:border-deepBlack-border shadow-xs hover:border-emerald-300 hover:shadow-md hover:-translate-y-0.5 active:scale-[0.99] transition-all flex flex-col justify-between cursor-pointer relative overflow-hidden group min-w-0"
           title="Doorstep fee collected from customers"
         >
           <div className="flex items-center justify-between mb-3 min-w-0">
-            <span className="text-[10px] text-emerald-600 dark:text-emerald-400 uppercase font-bold tracking-wider truncate">COD Collected</span>
+            <span className="text-[11px] text-emerald-600 dark:text-emerald-400 uppercase font-bold tracking-wider truncate">COD Collected</span>
             <div className="flex items-center gap-1.5 shrink-0">
               <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 flex items-center justify-center text-emerald-600 dark:text-emerald-400 shadow-2xs group-hover:scale-105 transition-transform">
                 <DollarSign className="w-4 h-4" />
@@ -192,12 +209,12 @@ export function ExchangedOrdersTab({
             </div>
             <div className="text-xs font-semibold text-emerald-700 dark:text-emerald-400 mt-1 flex items-center gap-1 flex-wrap truncate">
               <span>Avg ৳{avgCod}</span>
-              <span className="text-[10px] text-slate-400 font-normal">/ exchange order</span>
+              <span className="text-[11px] text-slate-600 dark:text-slate-400 font-normal">/ exchange order</span>
             </div>
           </div>
           <div className="text-[11px] text-emerald-700 dark:text-emerald-400 font-bold pt-3 border-t border-slate-100 dark:border-deepBlack-border flex items-center justify-between gap-1 flex-wrap min-w-0">
             <span className="truncate">Doorstep Recovery</span>
-            <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200/60 dark:border-emerald-800/40 text-emerald-700 dark:text-emerald-300 shrink-0">
+            <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200/60 dark:border-emerald-800/40 text-emerald-700 dark:text-emerald-300 shrink-0">
               Recovered
             </span>
           </div>
@@ -206,12 +223,20 @@ export function ExchangedOrdersTab({
 
         {/* Card 3: Courier Net Expense */}
         <div
+          role="button"
+          tabIndex={0}
           onClick={() => setStatusFilter('ALL')}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              setStatusFilter('ALL');
+            }
+          }}
           className="kpi-card bg-white dark:bg-deepBlack-card p-3.5 sm:p-4.5 xl:p-5 rounded-2xl border border-slate-200/90 dark:border-deepBlack-border shadow-xs hover:border-blue-300 hover:shadow-md hover:-translate-y-0.5 active:scale-[0.99] transition-all flex flex-col justify-between cursor-pointer relative overflow-hidden group min-w-0"
           title="Courier charges incurred for replacement parcels"
         >
           <div className="flex items-center justify-between mb-3 min-w-0">
-            <span className="text-[10px] text-blue-600 dark:text-blue-400 uppercase font-bold tracking-wider truncate">Courier Cost</span>
+            <span className="text-[11px] text-blue-600 dark:text-blue-400 uppercase font-bold tracking-wider truncate">Courier Cost</span>
             <div className="flex items-center gap-1.5 shrink-0">
               <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-blue-50 dark:bg-blue-950/40 flex items-center justify-center text-blue-600 dark:text-blue-400 shadow-2xs group-hover:scale-105 transition-transform">
                 <Truck className="w-4 h-4" />
@@ -225,12 +250,12 @@ export function ExchangedOrdersTab({
             </div>
             <div className="text-xs font-semibold text-slate-500 dark:text-slate-400 mt-1 flex items-center gap-1 flex-wrap truncate">
               <span>Gross ৳{totalCharges.toLocaleString()}</span>
-              <span className="text-[10px] text-emerald-600 font-bold">(-৳{totalDiscounts.toLocaleString()} promo)</span>
+              <span className="text-[11px] text-emerald-600 font-bold">(-৳{totalDiscounts.toLocaleString()} promo)</span>
             </div>
           </div>
           <div className="text-[11px] text-slate-500 dark:text-slate-400 pt-3 border-t border-slate-100 dark:border-deepBlack-border flex items-center justify-between gap-1 flex-wrap min-w-0">
             <span className="truncate">After courier discount</span>
-            <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300 shrink-0">
+            <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300 shrink-0">
               Logistics
             </span>
           </div>
@@ -239,7 +264,16 @@ export function ExchangedOrdersTab({
 
         {/* Card 4: Matched in Order Ledger */}
         <div
+          role="button"
+          tabIndex={0}
+          aria-pressed={statusFilter === 'MATCHED'}
           onClick={() => setStatusFilter('MATCHED')}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              setStatusFilter('MATCHED');
+            }
+          }}
           className={`kpi-card bg-white dark:bg-deepBlack-card p-3.5 sm:p-4.5 xl:p-5 rounded-2xl border transition-all flex flex-col justify-between cursor-pointer hover:shadow-md hover:-translate-y-0.5 active:scale-[0.99] relative overflow-hidden group min-w-0 ${
             statusFilter === 'MATCHED'
               ? 'border-emerald-500 ring-2 ring-emerald-500/20 shadow-sm'
@@ -248,7 +282,7 @@ export function ExchangedOrdersTab({
           title="Click to filter by Matched in Order Ledger"
         >
           <div className="flex items-center justify-between mb-3 min-w-0">
-            <span className="text-[10px] text-emerald-600 dark:text-emerald-400 uppercase font-bold tracking-wider truncate">Ledger Matched</span>
+            <span className="text-[11px] text-emerald-600 dark:text-emerald-400 uppercase font-bold tracking-wider truncate">Ledger Matched</span>
             <div className="flex items-center gap-1.5 shrink-0">
               <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 flex items-center justify-center text-emerald-600 dark:text-emerald-400 shadow-2xs group-hover:scale-105 transition-transform">
                 <CheckCircle2 className="w-4 h-4" />
@@ -266,7 +300,7 @@ export function ExchangedOrdersTab({
           </div>
           <div className="text-[11px] text-emerald-700 dark:text-emerald-400 font-bold pt-3 border-t border-slate-100 dark:border-deepBlack-border flex items-center justify-between gap-1 flex-wrap min-w-0">
             <span className="truncate">Linked to Order ID</span>
-            <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0 ${statusFilter === 'MATCHED' ? 'bg-emerald-100 dark:bg-emerald-900/60 text-emerald-800 dark:text-emerald-200' : 'text-emerald-600 dark:text-emerald-400'}`}>
+            <span className={`text-[11px] font-bold px-2 py-0.5 rounded-full shrink-0 ${statusFilter === 'MATCHED' ? 'bg-emerald-100 dark:bg-emerald-900/60 text-emerald-800 dark:text-emerald-200' : 'text-emerald-600 dark:text-emerald-400'}`}>
               {statusFilter === 'MATCHED' ? 'Active Filter' : 'Verified'}
             </span>
           </div>
@@ -275,7 +309,16 @@ export function ExchangedOrdersTab({
 
         {/* Card 5: COD Net Offset */}
         <div
+          role="button"
+          tabIndex={0}
+          aria-pressed={statusFilter === 'DELIVERED'}
           onClick={() => setStatusFilter('DELIVERED')}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              setStatusFilter('DELIVERED');
+            }
+          }}
           className={`kpi-card bg-white dark:bg-deepBlack-card p-3.5 sm:p-4.5 xl:p-5 rounded-2xl border transition-all flex flex-col justify-between cursor-pointer hover:shadow-md hover:-translate-y-0.5 active:scale-[0.99] relative overflow-hidden group min-w-0 ${
             statusFilter === 'DELIVERED'
               ? 'border-primary ring-2 ring-primary/20 shadow-sm'
@@ -284,7 +327,7 @@ export function ExchangedOrdersTab({
           title="Click to view Delivered replacements"
         >
           <div className="flex items-center justify-between mb-3 min-w-0">
-            <span className="text-[10px] text-slate-400 uppercase font-bold tracking-wider truncate">Courier Recovery</span>
+            <span className="text-[11px] text-slate-600 dark:text-slate-400 uppercase font-bold tracking-wider truncate">Courier Recovery</span>
             <div className="flex items-center gap-1.5 shrink-0">
               <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-primary/10 flex items-center justify-center text-primary shadow-2xs group-hover:scale-105 transition-transform">
                 <Package className="w-4 h-4" />
@@ -302,7 +345,7 @@ export function ExchangedOrdersTab({
           </div>
           <div className="text-[11px] text-slate-500 dark:text-slate-400 pt-3 border-t border-slate-100 dark:border-deepBlack-border flex items-center justify-between gap-1 flex-wrap min-w-0">
             <span className="truncate">Doorstep fee vs expense</span>
-            <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0 ${statusFilter === 'DELIVERED' ? 'bg-primary/10 text-primary' : 'text-slate-400 dark:text-slate-500'}`}>
+            <span className={`text-[11px] font-bold px-2 py-0.5 rounded-full shrink-0 ${statusFilter === 'DELIVERED' ? 'bg-primary/10 text-primary' : 'text-slate-600 dark:text-slate-400'}`}>
               {statusFilter === 'DELIVERED' ? 'Delivered' : 'Offset'}
             </span>
           </div>
@@ -370,17 +413,17 @@ export function ExchangedOrdersTab({
       {/* Main Table */}
       <div className="bg-white dark:bg-deepBlack-card rounded-xl border border-slate-200/80 dark:border-deepBlack-border shadow-xs overflow-hidden">
         {/* Mobile Swipe Hint */}
-        <div className="md:hidden flex items-center justify-between px-3 py-1.5 text-[11px] text-slate-400 dark:text-slate-500 bg-slate-50/60 dark:bg-deepBlack-sidebar/60 border-b border-slate-100 dark:border-deepBlack-border">
+        <div className="md:hidden flex items-center justify-between px-3 py-1.5 text-[11px] text-slate-600 dark:text-slate-400 bg-slate-50/60 dark:bg-deepBlack-sidebar/60 border-b border-slate-100 dark:border-deepBlack-border">
           <span className="flex items-center gap-1.5">
             <span className="w-1.5 h-1.5 rounded-full bg-primary/70 animate-pulse" />
             <span>Swipe horizontally to view consignment & addresses</span>
           </span>
-          <span className="font-mono text-[10px] text-slate-400 dark:text-slate-500">Exchange ID pinned</span>
+          <span className="font-mono text-[11px] text-slate-600 dark:text-slate-400">Exchange ID pinned</span>
         </div>
 
-        <div className="overflow-x-auto min-w-0 max-h-[600px] overflow-y-auto">
+        <div className="overflow-x-auto min-w-0 max-h-[600px] overflow-y-auto w-full">
           <table className="w-full text-left border-collapse text-xs">
-            <thead className="bg-slate-50 dark:bg-deepBlack-sidebar text-slate-500 dark:text-slate-400 uppercase tracking-wider text-[10px] font-bold sticky top-0 z-10 border-b border-slate-200 dark:border-deepBlack-border">
+            <thead className="bg-slate-50 dark:bg-deepBlack-sidebar text-slate-500 dark:text-slate-400 uppercase tracking-wider text-[11px] font-bold sticky top-0 z-10 border-b border-slate-200 dark:border-deepBlack-border">
               <tr>
                 <th className="py-3 px-4 bg-slate-50 dark:bg-deepBlack-sidebar sticky top-0 left-0 z-20 min-w-[140px] border-r border-slate-200 dark:border-deepBlack-border shadow-[2px_0_4px_-1px_rgba(0,0,0,0.06)]">Order ID & Prefix</th>
                 <th className="py-3 px-3">Consignment ID</th>
@@ -397,10 +440,10 @@ export function ExchangedOrdersTab({
             <tbody className="divide-y divide-slate-100 dark:divide-deepBlack-border">
               {filteredOrders.length === 0 ? (
                 <tr>
-                  <td colSpan={10} className="py-12 text-center text-slate-400 dark:text-slate-500">
+                  <td colSpan={10} className="py-12 text-center text-slate-600 dark:text-slate-400">
                     <ArrowRightLeft className="w-8 h-8 mx-auto text-slate-300 dark:text-slate-600 mb-2" />
                     <p className="font-medium text-slate-600 dark:text-slate-300">No exchanged orders match your criteria</p>
-                    <p className="text-[11px] text-slate-400 dark:text-slate-500 mt-0.5">Try searching for a different order ID or clearing the filter.</p>
+                    <p className="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">Try searching for a different order ID or clearing the filter.</p>
                   </td>
                 </tr>
               ) : (
@@ -413,13 +456,13 @@ export function ExchangedOrdersTab({
                           #{order.orderId}
                         </span>
                         {order.rawOrderId !== order.orderId && (
-                          <span className="text-[10px] font-medium bg-purple-50 dark:bg-purple-950/40 text-purple-700 dark:text-purple-300 px-1.5 py-0.5 rounded border border-purple-200/60 dark:border-purple-800/40">
+                          <span className="text-[11px] font-medium bg-purple-50 dark:bg-purple-950/40 text-purple-700 dark:text-purple-300 px-1.5 py-0.5 rounded border border-purple-200/60 dark:border-purple-800/40">
                             {order.rawOrderId}
                           </span>
                         )}
                       </div>
                       {order.statusUpdatedOn && (
-                        <div className="text-[10px] text-slate-400 dark:text-slate-500 mt-0.5">
+                        <div className="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">
                           {order.statusUpdatedOn}
                         </div>
                       )}
@@ -455,7 +498,7 @@ export function ExchangedOrdersTab({
                         {order.quantity || 1} pcs
                       </span>
                       {order.itemDescription && (
-                        <div className="text-[10px] text-slate-400 dark:text-slate-500 truncate max-w-[130px] mt-0.5 mx-auto" title={order.itemDescription}>
+                        <div className="text-[11px] text-slate-600 dark:text-slate-400 truncate max-w-[130px] mt-0.5 mx-auto" title={order.itemDescription}>
                           {order.itemDescription}
                         </div>
                       )}
@@ -477,7 +520,7 @@ export function ExchangedOrdersTab({
                         ৳ {Math.max(0, order.courierCharge - order.discount).toLocaleString()}
                       </div>
                       {order.discount > 0 && (
-                        <div className="text-[10px] text-emerald-600 dark:text-emerald-400">
+                        <div className="text-[11px] text-emerald-600 dark:text-emerald-400">
                           -৳ {order.discount} disc
                         </div>
                       )}
@@ -485,7 +528,7 @@ export function ExchangedOrdersTab({
 
                     {/* Payment Status */}
                     <td className="py-3 px-3 text-center">
-                      <span className="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300 border border-blue-200/60 dark:border-blue-800/40">
+                      <span className="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-bold bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300 border border-blue-200/60 dark:border-blue-800/40">
                         {order.paymentStatus || 'Paid'}
                       </span>
                     </td>
@@ -493,12 +536,12 @@ export function ExchangedOrdersTab({
                     {/* Ledger Sync Status */}
                     <td className="py-3 px-4 text-center">
                       {order.matchedInOrders ? (
-                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border border-emerald-200/60 dark:border-emerald-800/40">
+                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border border-emerald-200/60 dark:border-emerald-800/40">
                           <CheckCircle2 className="w-3 h-3 text-emerald-600 dark:text-emerald-400" />
                           <span>Matched in Ledger</span>
                         </span>
                       ) : (
-                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-purple-50 dark:bg-purple-950/40 text-purple-700 dark:text-purple-300 border border-purple-200/60 dark:border-purple-800/40">
+                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-purple-50 dark:bg-purple-950/40 text-purple-700 dark:text-purple-300 border border-purple-200/60 dark:border-purple-800/40">
                           <span>Direct Exchange</span>
                         </span>
                       )}
@@ -513,7 +556,7 @@ export function ExchangedOrdersTab({
         {/* Footer info */}
         <div className="bg-slate-50/60 dark:bg-deepBlack-sidebar/60 px-4 py-2.5 border-t border-slate-200/80 dark:border-deepBlack-border flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
           <span>Showing {filteredOrders.length} of {totalCount} exchange records</span>
-          <span className="text-[11px] text-slate-400 dark:text-slate-500">Prefix &apos;D-&apos; automatically normalized for reconciliation</span>
+          <span className="text-[11px] text-slate-600 dark:text-slate-400">Prefix &apos;D-&apos; automatically normalized for reconciliation</span>
         </div>
       </div>
     </div>

@@ -108,7 +108,7 @@ export function LoadingProgress({
             <Clock className="w-3.5 h-3.5 shrink-0 text-amber-400" />
             <span>High-volume ledger detected. Calculating integer subset-sum matches & courier statuses...</span>
           </div>
-          <span className="text-neutral-400 font-mono text-[10px]">Edge compute active</span>
+          <span className="text-neutral-400 font-mono text-[11px]">Edge compute active</span>
         </div>
       )}
     </div>

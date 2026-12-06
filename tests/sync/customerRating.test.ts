@@ -7,7 +7,7 @@ import {
   fetchPathaoCustomerRating,
   getStoreHistoryIndex,
 } from '@/lib/customerRating';
-import { buildOrderWiseWorkbook } from '@/lib/orderGrouping';
+import { buildOrderWiseWorkbook } from '@/lib/orderGroupingExport';
 
 describe('Pathao Customer Rating & Phone Intelligence Engine', () => {
   describe('normalizeCustomerPhone', () => {

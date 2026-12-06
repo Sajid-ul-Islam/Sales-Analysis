@@ -84,13 +84,13 @@ export function LiveVolumeBarChart({
   if (sourceItems.length === 0) {
     return (
       <div className="relative flex flex-col items-center justify-center p-6 text-center select-none w-full min-h-[320px]">
-        <div className="w-14 h-14 rounded-full bg-slate-100 dark:bg-[#1A1A1A] flex items-center justify-center text-2xl mb-2 text-slate-400">
+        <div className="w-14 h-14 rounded-full bg-slate-100 dark:bg-[#1A1A1A] flex items-center justify-center text-2xl mb-2 text-slate-600 dark:text-slate-400">
           📊
         </div>
         <div className="text-xs font-bold text-slate-700 dark:text-slate-300">
           No volume data
         </div>
-        <div className="text-[11px] text-slate-400 dark:text-slate-500 mt-0.5">
+        <div className="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">
           Zero items dispatched for category analysis
         </div>
       </div>
@@ -143,8 +143,10 @@ export function LiveVolumeBarChart({
     <div className="relative flex flex-col p-1 select-none w-full h-full flex-1 justify-center">
       <div className="w-full overflow-x-auto min-w-0 flex-1 flex flex-col justify-center">
         <svg
+          width={chartWidth}
+          height={chartHeight}
           viewBox={`0 0 ${chartWidth} ${chartHeight}`}
-          className="w-full h-auto overflow-visible transition-all duration-300"
+          className="w-full h-auto shrink-0 overflow-visible transition-all duration-300"
           style={{
             minHeight: isModal ? '460px' : isFullWidth ? '420px' : `${Math.min(chartHeight - 40, 480)}px`,
             maxHeight: isModal ? '720px' : isFullWidth ? '640px' : `${chartHeight + 60}px`,

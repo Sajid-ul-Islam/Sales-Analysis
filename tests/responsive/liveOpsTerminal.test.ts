@@ -685,6 +685,65 @@ describe('Live Operations & Shipped Orders Engine (DEEN-OPS Specification)', () 
       expect(top2.productName).toBe('DEEN Twill Chino Pant');
       expect(top2.unitsSold).toBe(2);
     });
+
+    it('aggregates size variants (e.g. - M and - XL) by Master SKU in Top Performing Products & Executive Briefing', () => {
+      const orders: Partial<RawOrderRow>[] = [
+        {
+          'Order ID': '6001',
+          'Order Date': '2026-10-15T10:00:00Z',
+          'Status Modified Date': '2026-10-15T10:00:00Z',
+          'Item Name': 'DEEN Black Washed Twill Hooded Jacket - M',
+          SKU: '115-0101-004',
+          Quantity: 1,
+          'Item Cost': 2200,
+          'Order Amount': 2200,
+          'Delivery Status': 'shipped',
+          'Order Source': 'Online',
+        },
+        {
+          'Order ID': '6002',
+          'Order Date': '2026-10-15T11:00:00Z',
+          'Status Modified Date': '2026-10-15T11:00:00Z',
+          'Item Name': 'DEEN Black Washed Twill Hooded Jacket - XL',
+          SKU: '115-0101-004',
+          Quantity: 1,
+          'Item Cost': 2200,
+          'Order Amount': 2200,
+          'Delivery Status': 'shipped',
+          'Order Source': 'Online',
+        },
+        {
+          'Order ID': '6003',
+          'Order Date': '2026-10-15T12:00:00Z',
+          'Status Modified Date': '2026-10-15T12:00:00Z',
+          'Item Name': 'DEEN Breathable Face Mask',
+          SKU: '109-0502-001',
+          Quantity: 2,
+          'Item Cost': 200,
+          'Order Amount': 400,
+          'Delivery Status': 'shipped',
+          'Order Source': 'Online',
+        },
+      ];
+
+      const report = processLiveOpsData(orders as RawOrderRow[], {
+        view: 'Today Shipped',
+        customDate: '2026-10-15',
+        anchorDate: '2026-10-15',
+      });
+
+      expect(report.topProducts.length).toBe(2);
+      const jacket = report.topProducts.find((p) => p.sku === '115-0101-004');
+      expect(jacket).toBeDefined();
+      expect(jacket?.productName).toBe('DEEN Black Washed Twill Hooded Jacket');
+      expect(jacket?.unitsSold).toBe(2);
+      expect(jacket?.revenue).toBe(4400);
+      expect(report.executiveBriefing.clipboardText).toContain(
+        '• DEEN Black Washed Twill Hooded Jacket [115-0101-004] (2.0 pcs)'
+      );
+      expect(report.executiveBriefing.clipboardText).not.toContain('- M [115-0101-004]');
+      expect(report.executiveBriefing.clipboardText).not.toContain('- XL [115-0101-004]');
+    });
   });
 
   describe('Day Selection, Chart Data, and Hero KPI Synchronization', () => {

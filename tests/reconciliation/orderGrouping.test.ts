@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import * as XLSX from 'xlsx';
-import { groupOrdersByOrderId, filterOrderWiseGroups, buildOrderWiseWorkbook } from '@/lib/orderGrouping';
+import { groupOrdersByOrderId, filterOrderWiseGroups } from '@/lib/orderGrouping';
+import { buildOrderWiseWorkbook } from '@/lib/orderGroupingExport';
 import { RawOrderRow } from '@/types';
 
 describe('Order-Wise Grouping & Filtering Engine', () => {

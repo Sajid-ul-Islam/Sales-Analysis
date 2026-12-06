@@ -26,7 +26,7 @@ import {
   CourierMismatchRecord,
   AgenticActionProposal
 } from '@/types';
-import { getExportCustomerName, getExportPhoneNumber } from '@/lib/excelExport';
+import { getExportCustomerName, getExportPhoneNumber } from '@/lib/exportUtils';
 
 export type KpiExplainerType =
   | 'dispatched'
@@ -513,7 +513,7 @@ export function AIKpiExplainerModal({
                 <h3 className="font-headline font-black text-sm sm:text-base text-navy-deep dark:text-white">
                   {content.title}
                 </h3>
-                <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full border ${content.badgeColor}`}>
+                <span className={`text-[11px] font-bold px-2 py-0.5 rounded-full border ${content.badgeColor}`}>
                   {content.badgeText}
                 </span>
               </div>
@@ -523,8 +523,10 @@ export function AIKpiExplainerModal({
             </div>
           </div>
           <button
+            type="button"
             onClick={onClose}
-            className="p-1.5 rounded-lg text-slate-400 hover:text-navy-deep hover:bg-slate-100 dark:hover:bg-deepBlack-hover dark:hover:text-slate-200 transition-colors"
+            className="p-1.5 rounded-lg text-slate-400 hover:text-navy-deep hover:bg-slate-100 dark:hover:bg-deepBlack-hover dark:hover:text-slate-200 transition-colors active:scale-95"
+            aria-label="Close explainer"
             title="Close explainer"
           >
             <X className="w-4 h-4" />
@@ -536,7 +538,7 @@ export function AIKpiExplainerModal({
           {/* Headline Metric Card */}
           <div className="p-4 rounded-xl bg-gradient-to-br from-slate-50 to-orange-50/30 dark:from-deepBlack-sidebar dark:to-deepBlack-card border border-slate-200/90 dark:border-deepBlack-border flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
-              <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">
+              <span className="text-[11px] font-bold text-slate-600 dark:text-slate-400 uppercase tracking-wider">
                 {content.headlineLabel}
               </span>
               <div className="font-headline font-black text-2xl sm:text-3xl text-navy-deep dark:text-white tracking-tight mt-0.5">
@@ -554,7 +556,7 @@ export function AIKpiExplainerModal({
           {/* Formula & Policy Rule */}
           <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-deepBlack-sidebar border border-slate-200/80 dark:border-deepBlack-border text-xs space-y-1.5">
             <div className="flex items-center gap-2">
-              <span className="font-bold text-primary dark:text-orange-400 text-[10px] uppercase tracking-wider">
+              <span className="font-bold text-primary dark:text-orange-400 text-[11px] uppercase tracking-wider">
                 Reconciliation Formula:
               </span>
               <span className="font-mono text-[11px] text-slate-700 dark:text-slate-300 font-semibold">
@@ -568,7 +570,7 @@ export function AIKpiExplainerModal({
 
           {/* Root-Cause Drivers */}
           <div>
-            <h4 className="text-xs font-black uppercase tracking-wider text-slate-400 mb-2.5">
+            <h4 className="text-xs font-black uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-2.5">
               Primary Root-Cause Drivers
             </h4>
             <div className="space-y-2.5">
@@ -586,7 +588,7 @@ export function AIKpiExplainerModal({
                         </div>
                         <span className="font-bold text-xs text-navy-deep dark:text-white">{driver.title}</span>
                       </div>
-                      <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-deepBlack-hover text-slate-700 dark:text-slate-300 shrink-0">
+                      <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-deepBlack-hover text-slate-700 dark:text-slate-300 shrink-0">
                         {driver.badge}
                       </span>
                     </div>

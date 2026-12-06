@@ -33,8 +33,8 @@ export async function GET(req: NextRequest) {
       syncedAt: new Date().toISOString(),
     });
   } catch (err: unknown) {
-    const msg = err instanceof Error ? err.message : 'Unknown error';
-    return NextResponse.json({ success: false, error: msg }, { status: 500 });
+    console.error('[API /api/campaigns GET] Error:', err);
+    return NextResponse.json({ success: false, error: 'Failed to load campaigns' }, { status: 500 });
   }
 }
 
@@ -69,8 +69,8 @@ export async function POST(req: NextRequest) {
       message: 'Campaign saved successfully',
     });
   } catch (err: unknown) {
-    const msg = err instanceof Error ? err.message : 'Unknown error';
-    return NextResponse.json({ success: false, error: msg }, { status: 500 });
+    console.error('[API /api/campaigns GET] Error:', err);
+    return NextResponse.json({ success: false, error: 'Failed to load campaigns' }, { status: 500 });
   }
 }
 
@@ -96,7 +96,7 @@ export async function DELETE(req: NextRequest) {
       message: 'Campaign deleted successfully',
     });
   } catch (err: unknown) {
-    const msg = err instanceof Error ? err.message : 'Unknown error';
-    return NextResponse.json({ success: false, error: msg }, { status: 500 });
+    console.error('[API /api/campaigns GET] Error:', err);
+    return NextResponse.json({ success: false, error: 'Failed to load campaigns' }, { status: 500 });
   }
 }

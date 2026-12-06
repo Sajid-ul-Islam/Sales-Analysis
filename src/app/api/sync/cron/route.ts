@@ -1,6 +1,5 @@
 import { NextResponse } from 'next/server';
 import fs from 'fs';
-import path from 'path';
 import { batchFetchPathaoOrders, formatPathaoToReturnRows } from '@/lib/pathaoClient';
 import { fetchWooCommerceOrders, formatWooCommerceToOrderRows } from '@/lib/woocommerceClient';
 import { validateApiRequest } from '@/lib/auth/apiAuth';
@@ -8,6 +7,8 @@ import { getBaselineDataset } from '@/lib/baselineLoader';
 import { DatasetSnapshot, RawOrderRow } from '@/types';
 import { getDhakaDaysAgoIso, getDhakaTodayIso } from '@/lib/timezone';
 import { clearSampleDataMemoryCache } from '@/lib/sync/sampleDataCache';
+import { resolveWritableDataFilePath } from '@/lib/server/dataDir';
+import { clearBaselineMemoryCache } from '@/lib/baselineLoader';
 
 export const dynamic = 'force-dynamic';
 export const maxDuration = 60; // 60s max execution time for Vercel Cron
@@ -156,15 +157,14 @@ export async function GET(req: Request) {
 
     if (process.env.VITEST !== 'true' && process.env.NODE_ENV !== 'test') {
       try {
-        const localPath = path.join(process.cwd(), 'src', 'data', 'baselineSample.json');
-        if (fs.existsSync(path.dirname(localPath))) {
-          fs.writeFileSync(localPath, JSON.stringify(baseDataset, null, 2), 'utf-8');
-          clearSampleDataMemoryCache();
-          baselineSaved = true;
-          log.push(`Saved refreshed dataset directly to local baseline: ${localPath}`);
-        }
+        const localPath = resolveWritableDataFilePath('baselineSample.json');
+        fs.writeFileSync(localPath, JSON.stringify(baseDataset, null, 2), 'utf-8');
+        clearBaselineMemoryCache();
+        clearSampleDataMemoryCache();
+        baselineSaved = true;
+        log.push(`Saved refreshed dataset directly to Render/local baseline: ${localPath}`);
       } catch (fsErr) {
-        log.push(`Local filesystem write skipped (serverless environment): ${fsErr instanceof Error ? fsErr.message : String(fsErr)}`);
+        log.push(`Local filesystem write skipped (read-only filesystem): ${fsErr instanceof Error ? fsErr.message : String(fsErr)}`);
       }
     }
 

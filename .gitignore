@@ -15,6 +15,7 @@ node_modules/
 # Next.js, Web Builds & TypeScript
 # ==============================================================================
 .next/
+.next-dev/
 .netlify/
 out/
 build/
@@ -67,6 +68,7 @@ Sample Docs/
 data/lakehouse/partitions/*.parquet
 !data/lakehouse/partitions/.gitkeep
 archive/raw_orders/
+src/data/november2026_raw_orders.json
 scratch/
 .freebuff/
 

@@ -1,6 +1,6 @@
-import rawRegistry from '@/data/customerRegistry.json';
 import { RawOrderRow } from '@/types';
 import { CustomerMixMetric } from './liveOpsProcessor';
+import { loadServerDataJsonSync } from './server/jsonLoader';
 
 export interface CustomerBillingInfo {
   phone?: string | null;
@@ -195,7 +195,7 @@ interface MasterCustomerRegistryJson {
   emails?: Record<string, string>;
   name_city?: Record<string, string>;
 }
-const typedRegistry = rawRegistry as unknown as MasterCustomerRegistryJson;
+const typedRegistry = loadServerDataJsonSync<MasterCustomerRegistryJson>('customerRegistry.json') || {};
 const registryPhones: Record<string, string> = typedRegistry?.phones || {};
 const registryEmails: Record<string, string> = typedRegistry?.emails || {};
 const registryNameCity: Record<string, string> = typedRegistry?.name_city || {};

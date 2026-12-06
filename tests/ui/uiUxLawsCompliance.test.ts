@@ -124,7 +124,7 @@ describe('Core UI Design Principles, UX Honeycomb & Psychological Laws Complianc
   });
 
   it('enforces Feedback & Accessibility on main dashboard shell (aria-live toast, skip link, keyboard KPI cards & dropzones)', () => {
-    const pageContent = readRepoFile('src/app/page.tsx');
+    const pageContent = readRepoFile('src/components/DashboardShell.tsx');
     expect(pageContent).toContain('href="#mainContent"');
     expect(pageContent).toContain('role="status"');
     expect(pageContent).toContain('aria-live="polite"');

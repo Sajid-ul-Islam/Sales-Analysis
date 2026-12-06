@@ -243,7 +243,7 @@ export function SkuPerformanceTab({ skuList, allOrderItems = [], onSelectOrder }
               <Shirt className="w-4 h-4" />
             </div>
             <div>
-              <span className="text-[10px] uppercase tracking-wider text-primary dark:text-orange-400 font-bold">
+              <span className="text-[11px] uppercase tracking-wider text-primary dark:text-orange-400 font-bold">
                 Item & Product Catalog Analytics
               </span>
               <h2 className="font-headline text-base sm:text-lg font-bold text-navy-deep dark:text-white">
@@ -283,9 +283,19 @@ export function SkuPerformanceTab({ skuList, allOrderItems = [], onSelectOrder }
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-5 gap-4 lg:gap-4.5 xl:gap-5">
         {/* Card 1: Top Revenue SKU */}
         <div
+          role="button"
+          tabIndex={0}
+          aria-pressed={sortBy === 'deliveredRevenue'}
           onClick={() => {
             setSortBy('deliveredRevenue');
             if (topRevenueSku) setSearchTerm(topRevenueSku.sku);
+          }}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              setSortBy('deliveredRevenue');
+              if (topRevenueSku) setSearchTerm(topRevenueSku.sku);
+            }
           }}
           className={`kpi-card bg-white dark:bg-deepBlack-card p-3.5 sm:p-4.5 xl:p-5 rounded-2xl border transition-all flex flex-col justify-between cursor-pointer hover:shadow-md hover:-translate-y-0.5 active:scale-[0.99] relative overflow-hidden group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/40 min-w-0 ${
             sortBy === 'deliveredRevenue'
@@ -295,7 +305,7 @@ export function SkuPerformanceTab({ skuList, allOrderItems = [], onSelectOrder }
           title="Click to sort by Top Revenue and view this SKU"
         >
           <div className="flex items-center justify-between mb-3 min-w-0">
-            <span className="text-[10px] text-slate-400 dark:text-slate-500 uppercase font-bold tracking-wider truncate">Top Revenue SKU</span>
+            <span className="text-[11px] text-slate-600 dark:text-slate-400 uppercase font-bold tracking-wider truncate">Top Revenue SKU</span>
             <div className="flex items-center gap-1.5 shrink-0">
               <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 flex items-center justify-center text-emerald-600 dark:text-emerald-400 shadow-2xs group-hover:scale-105 transition-transform">
                 <TrendingUp className="w-4 h-4" />
@@ -322,9 +332,19 @@ export function SkuPerformanceTab({ skuList, allOrderItems = [], onSelectOrder }
 
         {/* Card 2: Highest Return SKU */}
         <div
+          role="button"
+          tabIndex={0}
+          aria-pressed={sortBy === 'returnedQty'}
           onClick={() => {
             setSortBy('returnedQty');
             if (topReturnedSku) setSearchTerm(topReturnedSku.sku);
+          }}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              setSortBy('returnedQty');
+              if (topReturnedSku) setSearchTerm(topReturnedSku.sku);
+            }
           }}
           className={`kpi-card bg-white dark:bg-deepBlack-card p-3.5 sm:p-4.5 xl:p-5 rounded-2xl border transition-all flex flex-col justify-between cursor-pointer hover:shadow-md hover:-translate-y-0.5 active:scale-[0.99] relative overflow-hidden group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500/40 min-w-0 ${
             sortBy === 'returnedQty'
@@ -334,7 +354,7 @@ export function SkuPerformanceTab({ skuList, allOrderItems = [], onSelectOrder }
           title="Click to sort by Return Volume and view this SKU"
         >
           <div className="flex items-center justify-between mb-3 min-w-0">
-            <span className="text-[10px] text-slate-400 dark:text-slate-500 uppercase font-bold tracking-wider truncate">Highest Returns</span>
+            <span className="text-[11px] text-slate-600 dark:text-slate-400 uppercase font-bold tracking-wider truncate">Highest Returns</span>
             <div className="flex items-center gap-1.5 shrink-0">
               <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-rose-50 dark:bg-rose-950/40 flex items-center justify-center text-rose-600 dark:text-rose-400 shadow-2xs group-hover:scale-105 transition-transform">
                 <RotateCcw className="w-4 h-4" />
@@ -361,7 +381,16 @@ export function SkuPerformanceTab({ skuList, allOrderItems = [], onSelectOrder }
 
         {/* Card 3: Total Return Value Loss */}
         <div
+          role="button"
+          tabIndex={0}
+          aria-pressed={sortBy === 'totalLoss'}
           onClick={() => setSortBy('totalLoss')}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              setSortBy('totalLoss');
+            }
+          }}
           className={`kpi-card bg-white dark:bg-deepBlack-card p-3.5 sm:p-4.5 xl:p-5 rounded-2xl border transition-all flex flex-col justify-between cursor-pointer hover:shadow-md hover:-translate-y-0.5 active:scale-[0.99] relative overflow-hidden group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500/40 min-w-0 ${
             sortBy === 'totalLoss'
               ? 'border-rose-500 ring-2 ring-rose-500/20 shadow-sm'
@@ -370,7 +399,7 @@ export function SkuPerformanceTab({ skuList, allOrderItems = [], onSelectOrder }
           title="Click to sort catalog by highest Return Financial Loss"
         >
           <div className="flex items-center justify-between mb-3 min-w-0">
-            <span className="text-[10px] text-slate-400 dark:text-slate-500 uppercase font-bold tracking-wider truncate">Return Revenue Loss</span>
+            <span className="text-[11px] text-slate-600 dark:text-slate-400 uppercase font-bold tracking-wider truncate">Return Revenue Loss</span>
             <div className="flex items-center gap-1.5 shrink-0">
               <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-rose-50 dark:bg-rose-950/40 flex items-center justify-center text-rose-600 dark:text-rose-400 shadow-2xs group-hover:scale-105 transition-transform">
                 <TrendingDown className="w-4 h-4" />
@@ -386,7 +415,7 @@ export function SkuPerformanceTab({ skuList, allOrderItems = [], onSelectOrder }
           </div>
           <div className="pt-3 border-t border-slate-100 dark:border-deepBlack-border flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400 gap-1 flex-wrap min-w-0">
             <span className="truncate">Across {skuList.length} catalog styles</span>
-            <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0 ${sortBy === 'totalLoss' ? 'bg-rose-100 dark:bg-rose-950/60 text-rose-800 dark:text-rose-300' : 'text-slate-400 dark:text-slate-500'}`}>
+            <span className={`text-[11px] font-bold px-2 py-0.5 rounded-full shrink-0 ${sortBy === 'totalLoss' ? 'bg-rose-100 dark:bg-rose-950/60 text-rose-800 dark:text-rose-300' : 'text-slate-600 dark:text-slate-400'}`}>
               {sortBy === 'totalLoss' ? 'Sorted' : 'Impact'}
             </span>
           </div>
@@ -395,7 +424,16 @@ export function SkuPerformanceTab({ skuList, allOrderItems = [], onSelectOrder }
 
         {/* Card 4: Total Units Audited */}
         <div
+          role="button"
+          tabIndex={0}
+          aria-pressed={sortBy === 'grossQty'}
           onClick={() => setSortBy('grossQty')}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              setSortBy('grossQty');
+            }
+          }}
           className={`kpi-card bg-white dark:bg-deepBlack-card p-3.5 sm:p-4.5 xl:p-5 rounded-2xl border transition-all flex flex-col justify-between cursor-pointer hover:shadow-md hover:-translate-y-0.5 active:scale-[0.99] relative overflow-hidden group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/40 min-w-0 ${
             sortBy === 'grossQty'
               ? 'border-blue-500 ring-2 ring-blue-500/20 shadow-sm'
@@ -404,7 +442,7 @@ export function SkuPerformanceTab({ skuList, allOrderItems = [], onSelectOrder }
           title="Click to sort catalog by Gross Dispatched Volume"
         >
           <div className="flex items-center justify-between mb-3 min-w-0">
-            <span className="text-[10px] text-slate-400 dark:text-slate-500 uppercase font-bold tracking-wider truncate">Total Units Audited</span>
+            <span className="text-[11px] text-slate-600 dark:text-slate-400 uppercase font-bold tracking-wider truncate">Total Units Audited</span>
             <div className="flex items-center gap-1.5 shrink-0">
               <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-blue-50 dark:bg-blue-950/40 flex items-center justify-center text-blue-600 dark:text-blue-400 shadow-2xs group-hover:scale-105 transition-transform">
                 <PackageCheck className="w-4 h-4" />
@@ -429,9 +467,19 @@ export function SkuPerformanceTab({ skuList, allOrderItems = [], onSelectOrder }
 
         {/* Card 5: Catalog Return Rate */}
         <div
+          role="button"
+          tabIndex={0}
+          aria-pressed={filterHighReturnOnly}
           onClick={() => {
             setFilterHighReturnOnly(!filterHighReturnOnly);
             setSortBy('returnRate');
+          }}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              setFilterHighReturnOnly(!filterHighReturnOnly);
+              setSortBy('returnRate');
+            }
           }}
           className={`kpi-card bg-white dark:bg-deepBlack-card p-3.5 sm:p-4.5 xl:p-5 rounded-2xl border transition-all flex flex-col justify-between cursor-pointer hover:shadow-md hover:-translate-y-0.5 active:scale-[0.99] relative overflow-hidden group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500/40 min-w-0 ${
             filterHighReturnOnly
@@ -441,7 +489,7 @@ export function SkuPerformanceTab({ skuList, allOrderItems = [], onSelectOrder }
           title="Click to toggle filter for items with >15% return rate"
         >
           <div className="flex items-center justify-between mb-3 min-w-0">
-            <span className="text-[10px] text-slate-400 dark:text-slate-500 uppercase font-bold tracking-wider truncate">Catalog Return Rate</span>
+            <span className="text-[11px] text-slate-600 dark:text-slate-400 uppercase font-bold tracking-wider truncate">Catalog Return Rate</span>
             <div className="flex items-center gap-1.5 shrink-0">
               <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-amber-50 dark:bg-amber-950/40 flex items-center justify-center text-amber-600 dark:text-amber-400 shadow-2xs group-hover:scale-105 transition-transform">
                 <AlertTriangle className="w-4 h-4" />
@@ -457,7 +505,7 @@ export function SkuPerformanceTab({ skuList, allOrderItems = [], onSelectOrder }
           </div>
           <div className="pt-3 border-t border-slate-100 dark:border-deepBlack-border flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400 gap-1 flex-wrap min-w-0">
             <span className="truncate">{skuList.filter(s => s.returnRate > 15).length} items &gt; 15% RTO</span>
-            <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0 ${filterHighReturnOnly ? 'bg-amber-200 dark:bg-amber-900/50 text-amber-800 dark:text-amber-200' : 'bg-slate-100 dark:bg-deepBlack-elevated text-slate-600 dark:text-slate-400'}`}>
+            <span className={`text-[11px] font-bold px-2 py-0.5 rounded-full shrink-0 ${filterHighReturnOnly ? 'bg-amber-200 dark:bg-amber-900/50 text-amber-800 dark:text-amber-200' : 'bg-slate-100 dark:bg-deepBlack-elevated text-slate-600 dark:text-slate-400'}`}>
               {filterHighReturnOnly ? 'Filtered >15%' : 'Click to filter'}
             </span>
           </div>
@@ -523,17 +571,17 @@ export function SkuPerformanceTab({ skuList, allOrderItems = [], onSelectOrder }
       {/* SKU Performance Table */}
       <div className="bg-white dark:bg-deepBlack-card rounded-xl border border-slate-200/80 dark:border-deepBlack-border shadow-xs overflow-hidden">
         {/* Mobile Swipe Hint */}
-        <div className="md:hidden flex items-center justify-between px-3 py-1.5 text-[11px] text-slate-400 dark:text-slate-500 bg-slate-50/60 dark:bg-deepBlack-sidebar/60 border-b border-slate-100 dark:border-deepBlack-border">
+        <div className="md:hidden flex items-center justify-between px-3 py-1.5 text-[11px] text-slate-600 dark:text-slate-400 bg-slate-50/60 dark:bg-deepBlack-sidebar/60 border-b border-slate-100 dark:border-deepBlack-border">
           <span className="flex items-center gap-1.5">
             <span className="w-1.5 h-1.5 rounded-full bg-primary/70 animate-pulse" />
             <span>Swipe horizontally to inspect unit economics</span>
           </span>
-          <span className="font-mono text-[10px] text-slate-400 dark:text-slate-500">SKU pinned</span>
+          <span className="font-mono text-[11px] text-slate-600 dark:text-slate-400">SKU pinned</span>
         </div>
 
-        <div className="overflow-x-auto min-w-0 max-h-[600px] overflow-y-auto">
+        <div className="overflow-x-auto min-w-0 max-h-[600px] overflow-y-auto w-full">
           <table className="w-full text-left text-xs border-collapse">
-            <thead className="bg-slate-50 dark:bg-deepBlack-sidebar text-slate-500 dark:text-slate-400 uppercase tracking-wider text-[10px] font-bold sticky top-0 z-10 border-b border-slate-200 dark:border-deepBlack-border">
+            <thead className="bg-slate-50 dark:bg-deepBlack-sidebar text-slate-500 dark:text-slate-400 uppercase tracking-wider text-[11px] font-bold sticky top-0 z-10 border-b border-slate-200 dark:border-deepBlack-border">
               <tr>
                 <th className="py-3 px-4 bg-slate-50 dark:bg-deepBlack-sidebar sticky top-0 left-0 z-20 min-w-[130px] border-r border-slate-200 dark:border-deepBlack-border shadow-[2px_0_4px_-1px_rgba(0,0,0,0.06)]">SKU Code</th>
                 <th className="py-3 px-3">Product Description</th>
@@ -553,10 +601,10 @@ export function SkuPerformanceTab({ skuList, allOrderItems = [], onSelectOrder }
             <tbody className="divide-y divide-slate-100 dark:divide-deepBlack-border font-medium text-slate-700 dark:text-slate-200">
               {paginatedSkus.length === 0 ? (
                 <tr>
-                  <td colSpan={13} className="py-12 text-center text-slate-400 dark:text-slate-500">
+                  <td colSpan={13} className="py-12 text-center text-slate-600 dark:text-slate-400">
                     <Shirt className="w-8 h-8 mx-auto text-slate-300 dark:text-slate-600 mb-2" />
                     <p className="font-medium text-slate-600 dark:text-slate-300">No SKU items match your search or filter</p>
-                    <p className="text-[11px] text-slate-400 dark:text-slate-500 mt-0.5">Try clearing the category filter or searching by code.</p>
+                    <p className="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">Try clearing the category filter or searching by code.</p>
                   </td>
                 </tr>
               ) : (
@@ -597,10 +645,20 @@ export function SkuPerformanceTab({ skuList, allOrderItems = [], onSelectOrder }
                   return (
                     <tr
                       key={`${s.sku}-${idx}`}
+                      role="button"
+                      tabIndex={0}
                       onClick={() => {
                         setSelectedSku(s.sku);
                         setSelectedSkuData(s);
                         setIsSkuModalOpen(true);
+                      }}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                          e.preventDefault();
+                          setSelectedSku(s.sku);
+                          setSelectedSkuData(s);
+                          setIsSkuModalOpen(true);
+                        }
                       }}
                       className="hover:bg-orange-50/40 dark:hover:bg-deepBlack-hover cursor-pointer transition-colors group"
                       title="Click to view all orders and delivery history for this SKU"
@@ -622,7 +680,7 @@ export function SkuPerformanceTab({ skuList, allOrderItems = [], onSelectOrder }
 
                       {/* Category Badge */}
                       <td className="py-3 px-3 whitespace-nowrap">
-                        <span className="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold bg-slate-100 dark:bg-deepBlack-sidebar text-slate-700 dark:text-slate-300 border border-slate-200/50 dark:border-deepBlack-border">
+                        <span className="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-bold bg-slate-100 dark:bg-deepBlack-sidebar text-slate-700 dark:text-slate-300 border border-slate-200/50 dark:border-deepBlack-border">
                           {s.category || 'Apparel'}
                         </span>
                       </td>
@@ -637,19 +695,19 @@ export function SkuPerformanceTab({ skuList, allOrderItems = [], onSelectOrder }
                         {unitCogsVal !== null ? (
                           <span className="inline-flex items-center gap-1 text-slate-700 dark:text-slate-300">
                             <span>৳ {Math.round(unitCogsVal).toLocaleString()}</span>
-                            <span className="text-[8px] font-bold px-1 rounded bg-emerald-50 dark:bg-emerald-950/50 text-emerald-600 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800">
+                            <span className="text-[11px] font-bold px-1 rounded bg-emerald-50 dark:bg-emerald-950/50 text-emerald-600 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800">
                               {cogsSrc === 'MANAGEMENT_SPECIFIED' ? 'MGMT' : 'WC'}
                             </span>
                           </span>
                         ) : (
-                          <span className="text-[10px] font-semibold text-amber-600 dark:text-amber-400">didn&apos;tget</span>
+                          <span className="text-[11px] font-semibold text-amber-600 dark:text-amber-400">didn&apos;tget</span>
                         )}
                       </td>
 
                       {/* Total Delivered COGS */}
                       <td className="py-3 px-3 text-right font-mono whitespace-nowrap text-slate-600 dark:text-slate-300">
                         {totalCogsVal !== null ? `৳ ${Math.round(totalCogsVal).toLocaleString()}` : (
-                          <span className="text-[10px] font-semibold text-amber-600 dark:text-amber-400">didn&apos;tget</span>
+                          <span className="text-[11px] font-semibold text-amber-600 dark:text-amber-400">didn&apos;tget</span>
                         )}
                       </td>
 
@@ -668,7 +726,7 @@ export function SkuPerformanceTab({ skuList, allOrderItems = [], onSelectOrder }
                             {grossMarginVal.toFixed(1)}%
                           </span>
                         ) : (
-                          <span className="text-[10px] font-semibold text-amber-600 dark:text-amber-400">didn&apos;tget</span>
+                          <span className="text-[11px] font-semibold text-amber-600 dark:text-amber-400">didn&apos;tget</span>
                         )}
                       </td>
 
@@ -689,7 +747,7 @@ export function SkuPerformanceTab({ skuList, allOrderItems = [], onSelectOrder }
 
                       {/* Return Rate */}
                       <td className="py-3 px-3 text-center">
-                        <span className={`inline-block px-2 py-0.5 rounded-full text-[10px] font-bold border ${rateColor}`}>
+                        <span className={`inline-block px-2 py-0.5 rounded-full text-[11px] font-bold border ${rateColor}`}>
                           {s.returnRate.toFixed(1)}%
                         </span>
                       </td>

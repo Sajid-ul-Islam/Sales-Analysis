@@ -48,7 +48,7 @@ export function ChannelCategoryStackedBarChart({
             <h4 className="text-sm font-bold text-slate-900 dark:text-white font-headline">
               {title}
             </h4>
-            <p className="text-[11px] text-slate-400 dark:text-slate-500">
+            <p className="text-[11px] text-slate-600 dark:text-slate-400">
               Breakdown of top apparel categories across retail branches & e-commerce
             </p>
           </div>
@@ -128,7 +128,7 @@ export function ChannelCategoryStackedBarChart({
                         width: `${pct}%`,
                         backgroundColor: ch.color,
                       }}
-                      className="h-full transition-all duration-300 hover:brightness-110 cursor-pointer relative group flex items-center justify-center text-[10px] font-mono font-bold text-white overflow-hidden px-0.5"
+                      className="h-full transition-all duration-300 hover:brightness-110 cursor-pointer relative group flex items-center justify-center text-[11px] font-mono font-bold text-white overflow-hidden px-0.5"
                       onMouseEnter={() =>
                         setHoveredInfo({
                           cat: catRow.category,

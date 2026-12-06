@@ -89,7 +89,7 @@ export function ProductRiskQuadrantChart({
             <h4 className="text-sm font-bold text-slate-900 dark:text-white font-headline">
               {title}
             </h4>
-            <p className="text-[11px] text-slate-400 dark:text-slate-500">
+            <p className="text-[11px] text-slate-600 dark:text-slate-400">
               Identifies core volume drivers vs high-RTO sizing defect items
             </p>
           </div>
@@ -115,8 +115,10 @@ export function ProductRiskQuadrantChart({
       {/* SVG Scatter Plot Container */}
       <div className="relative w-full overflow-hidden">
         <svg
+          width={width}
+          height={height}
           viewBox={`0 0 ${width} ${height}`}
-          className="w-full h-auto text-slate-400 dark:text-slate-600 select-none"
+          className="w-full h-auto shrink-0 text-slate-400 dark:text-slate-600 select-none"
         >
           {/* Quadrant Background Tints */}
           {/* Top-Right: Sizing / Defect Alert (High Vol, High Return) */}
@@ -176,28 +178,28 @@ export function ProductRiskQuadrantChart({
           <text
             x={padLeft + 8}
             y={padTop + 16}
-            className="text-[10px] font-bold fill-amber-600 dark:fill-amber-400 opacity-60"
+            className="text-[11px] font-bold fill-amber-600 dark:fill-amber-400 opacity-60"
           >
             DISCONTINUE CANDIDATES
           </text>
           <text
             x={xSplit + 8}
             y={padTop + 16}
-            className="text-[10px] font-bold fill-rose-600 dark:fill-rose-400 opacity-60"
+            className="text-[11px] font-bold fill-rose-600 dark:fill-rose-400 opacity-60"
           >
             ⚠️ SIZING & DEFECT ALERTS (High Volume)
           </text>
           <text
             x={padLeft + 8}
             y={padTop + chartH - 8}
-            className="text-[10px] font-bold fill-slate-500 dark:fill-slate-400 opacity-60"
+            className="text-[11px] font-bold fill-slate-500 dark:fill-slate-400 opacity-60"
           >
             NICHE CATALOG
           </text>
           <text
             x={xSplit + 8}
             y={padTop + chartH - 8}
-            className="text-[10px] font-bold fill-emerald-600 dark:fill-emerald-400 opacity-60"
+            className="text-[11px] font-bold fill-emerald-600 dark:fill-emerald-400 opacity-60"
           >
             ⭐ CORE REVENUE STARS
           </text>
@@ -215,7 +217,7 @@ export function ProductRiskQuadrantChart({
             x={padLeft - 6}
             y={padTop + 10}
             textAnchor="end"
-            className="text-[9px] font-mono fill-slate-400"
+            className="text-[11px] font-mono fill-slate-400"
           >
             {Math.round(maxReturnRate)}%
           </text>
@@ -223,7 +225,7 @@ export function ProductRiskQuadrantChart({
             x={padLeft - 6}
             y={ySplit + 3}
             textAnchor="end"
-            className="text-[9px] font-mono font-bold fill-rose-500"
+            className="text-[11px] font-mono font-bold fill-rose-500"
           >
             {returnThreshold}%
           </text>
@@ -231,7 +233,7 @@ export function ProductRiskQuadrantChart({
             x={padLeft - 6}
             y={padTop + chartH}
             textAnchor="end"
-            className="text-[9px] font-mono fill-slate-400"
+            className="text-[11px] font-mono fill-slate-400"
           >
             0%
           </text>
@@ -249,7 +251,7 @@ export function ProductRiskQuadrantChart({
             x={padLeft}
             y={padTop + chartH + 16}
             textAnchor="start"
-            className="text-[9px] font-mono fill-slate-400"
+            className="text-[11px] font-mono fill-slate-400"
           >
             0 pcs
           </text>
@@ -257,7 +259,7 @@ export function ProductRiskQuadrantChart({
             x={xSplit}
             y={padTop + chartH + 16}
             textAnchor="middle"
-            className="text-[9px] font-mono fill-slate-500 font-bold"
+            className="text-[11px] font-mono fill-slate-500 font-bold"
           >
             {medianVolume} pcs (Median)
           </text>
@@ -265,7 +267,7 @@ export function ProductRiskQuadrantChart({
             x={padLeft + chartW}
             y={padTop + chartH + 16}
             textAnchor="end"
-            className="text-[9px] font-mono fill-slate-400"
+            className="text-[11px] font-mono fill-slate-400"
           >
             {maxVolume} pcs
           </text>
@@ -312,7 +314,7 @@ export function ProductRiskQuadrantChart({
             <span className="font-bold text-slate-900 dark:text-white font-headline">
               {hoveredProduct.title}
             </span>
-            <span className="ml-2 px-1.5 py-0.2 rounded text-[10px] bg-slate-200/80 dark:bg-[#202020] text-slate-600 dark:text-slate-400">
+            <span className="ml-2 px-1.5 py-0.5 rounded text-[11px] bg-slate-200/80 dark:bg-[#202020] text-slate-600 dark:text-slate-400">
               {hoveredProduct.category}
             </span>
           </div>

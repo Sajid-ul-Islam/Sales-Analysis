@@ -92,7 +92,7 @@ export function FinancialLeakageWaterfallChart({
             <h4 className="text-sm font-bold text-slate-900 dark:text-white font-headline">
               {title}
             </h4>
-            <p className="text-[11px] text-slate-400 dark:text-slate-500">
+            <p className="text-[11px] text-slate-600 dark:text-slate-400">
               Step-by-step financial erosion from gross dispatch to actual bank-settled cash
             </p>
           </div>
@@ -143,14 +143,14 @@ export function FinancialLeakageWaterfallChart({
             >
               {/* Header */}
               <div>
-                <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wide">
+                <span className="text-[11px] font-bold text-slate-600 dark:text-slate-400 uppercase tracking-wide">
                   Step {idx + 1}
                 </span>
                 <p className="text-xs font-bold text-slate-900 dark:text-white truncate font-headline mt-0.5">
                   {step.label}
                 </p>
                 {step.subLabel && (
-                  <p className="text-[10px] text-slate-400 truncate">
+                  <p className="text-[11px] text-slate-600 dark:text-slate-400 truncate">
                     {step.subLabel}
                   </p>
                 )}
@@ -158,7 +158,7 @@ export function FinancialLeakageWaterfallChart({
 
               {/* Vertical Step Bar (Height ~140px) */}
               <div className="h-32 flex flex-col items-center justify-end my-2">
-                <span className={`text-[10px] font-mono font-bold mb-1 ${textColor}`}>
+                <span className={`text-[11px] font-mono font-bold mb-1 ${textColor}`}>
                   {isDeduction ? '-' : ''}৳{Math.round(step.amount / 1000)}k
                 </span>
                 <div

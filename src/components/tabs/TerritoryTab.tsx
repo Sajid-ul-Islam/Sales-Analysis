@@ -224,12 +224,12 @@ export function TerritoryTab({ summary: s, orders = [], onSelectOrder: _onSelect
 
           <div className="grid grid-cols-2 gap-4 my-5 py-4 border-y border-slate-100 dark:border-deepBlack-border">
             <div className="min-w-0">
-              <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider block">Dispatched</span>
+              <span className="text-[11px] font-semibold text-slate-600 dark:text-slate-400 uppercase tracking-wider block">Dispatched</span>
               <span className="text-2xl font-black text-slate-900 dark:text-white kpi-metric-number truncate block" title={s.insideOrders.toLocaleString()}>{s.insideOrders.toLocaleString()}</span>
               <span className="text-[11px] text-slate-500 dark:text-slate-400 block mt-0.5 truncate">{insideNetOrders.toLocaleString()} Net Delivered</span>
             </div>
             <div className="min-w-0">
-              <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider block">Net Sales</span>
+              <span className="text-[11px] font-semibold text-slate-600 dark:text-slate-400 uppercase tracking-wider block">Net Sales</span>
               <span className="text-2xl font-black text-emerald-600 dark:text-emerald-400 kpi-metric-number truncate block" title={`৳ ${Math.round(s.insideNetRevenue).toLocaleString()}`}>৳ {Math.round(s.insideNetRevenue).toLocaleString()}</span>
               <span className="text-[11px] text-slate-500 dark:text-slate-400 block mt-0.5">Delivered net</span>
             </div>
@@ -268,12 +268,12 @@ export function TerritoryTab({ summary: s, orders = [], onSelectOrder: _onSelect
 
           <div className="grid grid-cols-2 gap-4 my-5 py-4 border-y border-slate-100 dark:border-deepBlack-border">
             <div className="min-w-0">
-              <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider block">Dispatched</span>
+              <span className="text-[11px] font-semibold text-slate-600 dark:text-slate-400 uppercase tracking-wider block">Dispatched</span>
               <span className="text-2xl font-black text-slate-900 dark:text-white kpi-metric-number truncate block" title={s.outsideOrders.toLocaleString()}>{s.outsideOrders.toLocaleString()}</span>
               <span className="text-[11px] text-slate-500 dark:text-slate-400 block mt-0.5 truncate">{outsideNetOrders.toLocaleString()} Net Delivered</span>
             </div>
             <div className="min-w-0">
-              <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider block">Net Sales</span>
+              <span className="text-[11px] font-semibold text-slate-600 dark:text-slate-400 uppercase tracking-wider block">Net Sales</span>
               <span className="text-2xl font-black text-emerald-600 dark:text-emerald-400 kpi-metric-number truncate block" title={`৳ ${Math.round(s.outsideNetRevenue).toLocaleString()}`}>৳ {Math.round(s.outsideNetRevenue).toLocaleString()}</span>
               <span className="text-[11px] text-slate-500 dark:text-slate-400 block mt-0.5">Delivered net</span>
             </div>
@@ -356,7 +356,7 @@ export function TerritoryTab({ summary: s, orders = [], onSelectOrder: _onSelect
                 <button
                   type="button"
                   onClick={() => setDistrictSearch('')}
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 text-xs"
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-600 dark:text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 text-xs"
                 >
                   ✕
                 </button>
@@ -410,7 +410,7 @@ export function TerritoryTab({ summary: s, orders = [], onSelectOrder: _onSelect
               }`}
             >
               <span>{d.name}</span>
-              <span className={`text-[10px] ${selectedDistrict === d.name ? 'text-blue-100' : 'text-slate-400'}`}>
+              <span className={`text-[11px] ${selectedDistrict === d.name ? 'text-blue-100' : 'text-slate-600 dark:text-slate-400'}`}>
                 ({d.dispatchedOrders})
               </span>
             </button>
@@ -427,7 +427,7 @@ export function TerritoryTab({ summary: s, orders = [], onSelectOrder: _onSelect
               <div>
                 <div className="flex items-center gap-2">
                   <h4 className="text-base font-black text-navy-deep dark:text-white">{activeDistrictMetric.name}</h4>
-                  <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-white dark:bg-deepBlack-sidebar text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800/50">
+                  <span className="px-2 py-0.5 rounded-full text-[11px] font-bold bg-white dark:bg-deepBlack-sidebar text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800/50">
                     {activeDistrictMetric.division} Division
                   </span>
                 </div>
@@ -437,21 +437,21 @@ export function TerritoryTab({ summary: s, orders = [], onSelectOrder: _onSelect
 
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
               <div className="bg-white dark:bg-deepBlack-sidebar px-3 py-2 rounded-lg border border-blue-100 dark:border-blue-900/30">
-                <span className="text-[10px] text-slate-400 uppercase font-semibold block">Dispatched</span>
+                <span className="text-[11px] text-slate-600 dark:text-slate-400 uppercase font-semibold block">Dispatched</span>
                 <span className="text-sm font-black text-slate-900 dark:text-white">{activeDistrictMetric.dispatchedOrders}</span>
               </div>
               <div className="bg-white dark:bg-deepBlack-sidebar px-3 py-2 rounded-lg border border-blue-100 dark:border-blue-900/30">
-                <span className="text-[10px] text-slate-400 uppercase font-semibold block">Delivered</span>
+                <span className="text-[11px] text-slate-600 dark:text-slate-400 uppercase font-semibold block">Delivered</span>
                 <span className="text-sm font-black text-emerald-600 dark:text-emerald-400">{activeDistrictMetric.deliveredOrders}</span>
               </div>
               <div className="bg-white dark:bg-deepBlack-sidebar px-3 py-2 rounded-lg border border-blue-100 dark:border-blue-900/30">
-                <span className="text-[10px] text-slate-400 uppercase font-semibold block">Return Rate</span>
+                <span className="text-[11px] text-slate-600 dark:text-slate-400 uppercase font-semibold block">Return Rate</span>
                 <span className={`text-sm font-black ${activeDistrictMetric.returnRate > 20 ? 'text-rose-600 dark:text-rose-400' : 'text-emerald-600 dark:text-emerald-400'}`}>
                   {activeDistrictMetric.returnRate}%
                 </span>
               </div>
               <div className="bg-white dark:bg-deepBlack-sidebar px-3 py-2 rounded-lg border border-blue-100 dark:border-blue-900/30">
-                <span className="text-[10px] text-slate-400 uppercase font-semibold block">Net Sales</span>
+                <span className="text-[11px] text-slate-600 dark:text-slate-400 uppercase font-semibold block">Net Sales</span>
                 <span className="text-sm font-black text-emerald-600 dark:text-emerald-400">৳ {activeDistrictMetric.netRevenue.toLocaleString()}</span>
               </div>
             </div>
@@ -480,7 +480,7 @@ export function TerritoryTab({ summary: s, orders = [], onSelectOrder: _onSelect
           </span>
         </div>
 
-        <div className="overflow-x-auto min-w-0">
+        <div className="overflow-x-auto min-w-0 w-full">
           <table className="w-full text-left text-xs">
             <thead className="bg-slate-50 dark:bg-deepBlack-sidebar text-slate-600 dark:text-slate-300 font-bold uppercase tracking-wider border-b border-slate-200 dark:border-deepBlack-border">
               <tr>
@@ -514,7 +514,7 @@ export function TerritoryTab({ summary: s, orders = [], onSelectOrder: _onSelect
                         />
                         <div>
                           <strong className="text-slate-900 dark:text-white block">{div.name}</strong>
-                          <span className="text-[10px] text-slate-400">{div.nameBn}</span>
+                          <span className="text-[11px] text-slate-600 dark:text-slate-400">{div.nameBn}</span>
                         </div>
                       </div>
                     </td>
@@ -600,7 +600,7 @@ export function TerritoryTab({ summary: s, orders = [], onSelectOrder: _onSelect
           <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">Logistics Courier Audit</span>
         </div>
 
-        <div className="overflow-x-auto min-w-0">
+        <div className="overflow-x-auto min-w-0 w-full">
           <table className="w-full text-left text-xs">
             <thead className="bg-slate-50 dark:bg-deepBlack-sidebar text-slate-600 dark:text-slate-300 font-bold uppercase tracking-wider border-b border-slate-200 dark:border-deepBlack-border">
               <tr>

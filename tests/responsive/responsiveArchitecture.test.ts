@@ -599,7 +599,7 @@ describe('DEEN Commerce Responsive Architecture Test Suite (Tiers 1 - 4)', () =>
       });
 
       it('2.3.4: Viewport 1920px (Full HD container limit): max-w-[1920px] centers page without edge bleed', () => {
-        const pageContent = readProjectFile('src/app/page.tsx');
+        const pageContent = readProjectFile('src/components/DashboardShell.tsx');
         expect(pageContent).toContain('max-w-[1920px] mx-auto');
       });
 
@@ -765,7 +765,7 @@ describe('DEEN Commerce Responsive Architecture Test Suite (Tiers 1 - 4)', () =>
       });
 
       it('2.5.8: Root CSS color variables fallback values (var(--primary, #EB5A19))', () => {
-        const pageContent = readProjectFile('src/app/page.tsx');
+        const pageContent = readProjectFile('src/components/DashboardShell.tsx');
         expect(pageContent).toContain('var(--bg-surface, #FFFFFF)');
       });
 

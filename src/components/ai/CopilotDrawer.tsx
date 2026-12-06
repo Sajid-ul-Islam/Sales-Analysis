@@ -351,7 +351,7 @@ export function CopilotDrawer({
                 <button
                   type="button"
                   onClick={() => setIsBYOKModalOpen(true)}
-                  className="px-2 py-0.5 rounded-full text-[9px] font-extrabold bg-white/10 hover:bg-white/20 text-slate-200 hover:text-white border border-white/20 uppercase tracking-wider flex items-center gap-1 transition-colors cursor-pointer"
+                  className="px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-white/10 hover:bg-white/20 text-slate-200 hover:text-white border border-white/20 uppercase tracking-wider flex items-center gap-1 transition-colors cursor-pointer"
                   title="Configure Bring Your Own Key (BYOK)"
                 >
                   <Key className="w-2.5 h-2.5 text-orange-400" />
@@ -379,7 +379,7 @@ export function CopilotDrawer({
             {/* Clear History with Confirm */}
             {confirmClear ? (
               <div className="flex items-center gap-1.5 bg-rose-950/80 p-1 rounded-lg border border-rose-500/40 animate-fadeIn">
-                <span className="text-[10px] text-rose-200 px-1 font-bold">Clear all?</span>
+                <span className="text-[11px] text-rose-200 px-1 font-bold">Clear all?</span>
                 <button
                   type="button"
                   onClick={handleClearHistory}
@@ -425,7 +425,7 @@ export function CopilotDrawer({
             <span className="relative flex h-2 w-2 shrink-0">
               <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
             </span>
-            <span className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider shrink-0">
+            <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider shrink-0">
               Context:
             </span>
             <span className="text-xs font-bold text-primary-dark dark:text-orange-400 truncate">
@@ -435,7 +435,7 @@ export function CopilotDrawer({
               {currentContext.badge}
             </span>
           </div>
-          <span className="text-[11px] text-slate-400 dark:text-slate-500 truncate hidden sm:inline">
+          <span className="text-[11px] text-slate-600 dark:text-slate-400 truncate hidden sm:inline">
             Auto-adapted analytics
           </span>
         </div>
@@ -443,7 +443,7 @@ export function CopilotDrawer({
         {/* Suggestion Chips Bar */}
         <div className="px-4 py-2 bg-slate-50 dark:bg-deepBlack-sidebar border-b border-slate-100 dark:border-deepBlack-border flex items-center justify-between gap-2 overflow-x-auto no-scrollbar shrink-0">
           <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5">
-            <span className="text-[11px] uppercase font-bold text-slate-400 dark:text-slate-500 shrink-0">Suggestions:</span>
+            <span className="text-[11px] uppercase font-bold text-slate-600 dark:text-slate-400 shrink-0">Suggestions:</span>
             {currentContext.prompts.map((qp, idx) => (
               <button
                 key={idx}
@@ -619,12 +619,12 @@ export function CopilotDrawer({
                           <Database className="w-3.5 h-3.5 text-cyan-500" />
                           <span className="font-semibold">In-Memory SQL:</span>
                           <span>{m.sqlMeta.rowCount} rows</span>
-                          <span className="text-slate-400">({m.sqlMeta.executionTimeMs}ms)</span>
+                          <span className="text-slate-600 dark:text-slate-400">({m.sqlMeta.executionTimeMs}ms)</span>
                         </div>
                         <button
                           type="button"
                           onClick={() => toggleSqlExpand(m.id)}
-                          className="text-[10px] font-semibold text-primary-dark dark:text-orange-400 hover:underline cursor-pointer"
+                          className="text-[11px] font-semibold text-primary-dark dark:text-orange-400 hover:underline cursor-pointer"
                         >
                           {expandedSqlMsgs.has(m.id) ? 'Hide SQL' : 'View SQL'}
                         </button>
@@ -632,7 +632,7 @@ export function CopilotDrawer({
 
                       {expandedSqlMsgs.has(m.id) && (
                         <div className="mt-1.5 p-2.5 bg-slate-900 border border-slate-800 rounded-lg text-slate-100 text-[11px] font-mono relative group/sql">
-                          <div className="flex items-center justify-between pb-1.5 mb-1.5 border-b border-slate-800 text-[10px] text-slate-400">
+                          <div className="flex items-center justify-between pb-1.5 mb-1.5 border-b border-slate-800 text-[11px] text-slate-400">
                             <span className="flex items-center gap-1.5">
                               <Terminal className="w-3 h-3 text-cyan-400" />
                               <span>AlaSQL Engine (Read-Only)</span>
@@ -667,13 +667,13 @@ export function CopilotDrawer({
                   {/* Applied Business Rules & Policies Badge */}
                   {!isUser && m.appliedRules && m.appliedRules.length > 0 && (
                     <div className="flex flex-wrap items-center gap-1.5 mt-2.5 pt-2 border-t border-slate-100 dark:border-deepBlack-border">
-                      <span className="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider">
+                      <span className="text-[11px] font-bold text-slate-600 dark:text-slate-400 uppercase tracking-wider">
                         Rules Applied:
                       </span>
                       {m.appliedRules.map((rule, rIdx) => (
                         <span
                           key={rIdx}
-                          className="text-[10px] font-semibold px-2 py-0.5 rounded-md bg-orange-50 dark:bg-orange-950/40 text-primary-dark dark:text-orange-400 border border-orange-200/60 dark:border-orange-900/40"
+                          className="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-orange-50 dark:bg-orange-950/40 text-primary-dark dark:text-orange-400 border border-orange-200/60 dark:border-orange-900/40"
                         >
                           {rule}
                         </span>
@@ -686,7 +686,7 @@ export function CopilotDrawer({
                     <div className="mt-3 p-3.5 rounded-xl bg-orange-50/70 dark:bg-orange-950/30 border border-orange-200/90 dark:border-orange-800/40 text-xs">
                       <div className="flex items-center justify-between gap-2 mb-2">
                         <div className="flex items-center gap-1.5">
-                          <div className="w-5 h-5 rounded-md bg-primary text-white flex items-center justify-center font-bold text-[10px]">
+                          <div className="w-5 h-5 rounded-md bg-primary text-white flex items-center justify-center font-bold text-[11px]">
                             ⚡
                           </div>
                           <span className="font-bold text-navy-deep dark:text-orange-200 text-xs">
@@ -715,7 +715,7 @@ export function CopilotDrawer({
                             </span>
                           ))}
                           {m.agenticAction.affectedCount > 4 && (
-                            <span className="text-[11px] text-slate-400 self-center">
+                            <span className="text-[11px] text-slate-600 dark:text-slate-400 self-center">
                               +{m.agenticAction.affectedCount - 4} more
                             </span>
                           )}
@@ -756,8 +756,8 @@ export function CopilotDrawer({
 
                   {/* Message Meta & Action Bar */}
                   <div
-                    className={`flex items-center justify-between gap-3 mt-2.5 pt-2 border-t text-[10px] ${
-                      isUser ? 'border-white/20 text-white/80' : 'border-slate-100 dark:border-[#1F1F1F] text-slate-400 dark:text-slate-500'
+                    className={`flex items-center justify-between gap-3 mt-2.5 pt-2 border-t text-[11px] ${
+                      isUser ? 'border-white/20 text-white/80' : 'border-slate-100 dark:border-[#1F1F1F] text-slate-600 dark:text-slate-400'
                     }`}
                   >
                     <span className="font-mono">{m.timestamp}</span>
@@ -767,7 +767,7 @@ export function CopilotDrawer({
                         <button
                           type="button"
                           onClick={() => setInputQuery(m.text)}
-                          className="hover:underline flex items-center gap-1 text-[10px] text-white/90 cursor-pointer"
+                          className="hover:underline flex items-center gap-1 text-[11px] text-white/90 cursor-pointer"
                           title="Re-use this prompt in input"
                         >
                           <CornerDownLeft className="w-3 h-3" />
@@ -777,7 +777,7 @@ export function CopilotDrawer({
                         <button
                           type="button"
                           onClick={() => handleCopyMessage(m.id, m.text)}
-                          className="hover:text-slate-700 dark:hover:text-slate-200 flex items-center gap-1 text-[10px] cursor-pointer"
+                          className="hover:text-slate-700 dark:hover:text-slate-200 flex items-center gap-1 text-[11px] cursor-pointer"
                           title="Copy message text"
                         >
                           {copiedMsgId === m.id ? (
@@ -813,7 +813,7 @@ export function CopilotDrawer({
               </div>
               <div>
                 <span className="font-bold text-slate-800 dark:text-slate-200 block">DEEN Assistant is analyzing...</span>
-                <span className="text-[11px] text-slate-400 dark:text-slate-500">Auditing territory ratio, SKUs & COD margins</span>
+                <span className="text-[11px] text-slate-600 dark:text-slate-400">Auditing territory ratio, SKUs & COD margins</span>
               </div>
             </div>
           )}

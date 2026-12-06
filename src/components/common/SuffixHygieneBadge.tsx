@@ -37,7 +37,7 @@ export function SuffixHygieneBadge({
     return (
       <span className="inline-flex items-center gap-1.5 font-mono">
         <span>{targetId}</span>
-        <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded border uppercase tracking-wider ${colorClass}`}>
+        <span className={`text-[11px] font-bold px-1.5 py-0.5 rounded border uppercase tracking-wider ${colorClass}`}>
           {validation.branchCode}
         </span>
       </span>
@@ -64,6 +64,7 @@ export function SuffixHygieneBadge({
             onApplyFix(sanitizedFix);
           }}
           className="ml-1 p-0.5 hover:bg-rose-900/60 rounded text-rose-300 hover:text-white transition-colors cursor-pointer"
+          aria-label={`Auto-sanitize order ID to ${sanitizedFix}`}
           title={`Auto-sanitize to ${sanitizedFix}`}
         >
           <Wand2 className="w-2.5 h-2.5" />

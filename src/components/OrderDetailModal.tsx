@@ -221,13 +221,13 @@ export function OrderDetailModal({
             <div className="flex items-center justify-between">
               <h3 className="font-headline font-bold text-sm text-slate-900 dark:text-white flex items-center gap-2">
                 <span>Items in Order & Fulfillment Outcomes</span>
-                <span className="text-xs font-normal text-slate-400 dark:text-slate-500">
+                <span className="text-xs font-normal text-slate-600 dark:text-slate-400">
                   (Toggle any status below to manually override & recalculate)
                 </span>
               </h3>
             </div>
 
-            <div className="border border-slate-200 dark:border-deepBlack-border rounded-xl overflow-x-auto min-w-0 shadow-2xs">
+            <div className="border border-slate-200 dark:border-deepBlack-border rounded-xl overflow-x-auto min-w-0 shadow-2xs w-full">
               <table className="w-full text-left text-xs min-w-[600px]">
                 <thead className="bg-slate-50 dark:bg-deepBlack-sidebar border-b border-slate-200 dark:border-deepBlack-border text-slate-600 dark:text-slate-300 font-bold">
                   <tr>
@@ -265,7 +265,7 @@ export function OrderDetailModal({
                           <div className="flex flex-col items-center gap-1">
                             <StatusBadge status={effectiveStatus} isPaidReturn={it.isPaidReturn} size="sm" />
                             {isOverridden && (
-                              <span className="text-[9px] font-bold text-primary dark:text-orange-400 flex items-center gap-0.5">
+                              <span className="text-[11px] font-bold text-primary dark:text-orange-400 flex items-center gap-0.5">
                                 <AlertCircle className="w-2.5 h-2.5" /> Manual Override
                               </span>
                             )}
@@ -295,6 +295,7 @@ export function OrderDetailModal({
                                 type="button"
                                 onClick={() => handleResetOverride(it.sku)}
                                 className="p-1 rounded-md text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition-colors cursor-pointer"
+                                aria-label="Reset item to auto-calculated status"
                                 title="Reset to auto-calculated status"
                               >
                                 <RotateCcw className="w-3.5 h-3.5" />

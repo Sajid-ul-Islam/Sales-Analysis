@@ -143,11 +143,11 @@ export function AICourierDisputeCard({ mismatches }: AICourierDisputeCardProps) 
               <h3 className="font-headline font-bold text-sm sm:text-base text-navy-deep dark:text-white">
                 AI Courier Financial Leakage & Dispute Claims Auditor
               </h3>
-              <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-100 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300">
+              <span className="px-2 py-0.5 rounded-full text-[11px] font-bold bg-rose-100 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300">
                 Revenue Recovery
               </span>
               {cachedTime && (
-                <span className="px-2 py-0.5 rounded-full text-[10px] font-mono font-semibold bg-slate-100 dark:bg-deepBlack-sidebar text-slate-500 dark:text-slate-400 border border-slate-200 dark:border-deepBlack-border hidden sm:inline">
+                <span className="px-2 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-slate-100 dark:bg-deepBlack-sidebar text-slate-500 dark:text-slate-400 border border-slate-200 dark:border-deepBlack-border hidden sm:inline">
                   Cached: {cachedTime}
                 </span>
               )}
@@ -225,33 +225,33 @@ export function AICourierDisputeCard({ mismatches }: AICourierDisputeCardProps) 
           {/* Key Financial Leakage Metrics */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div className="bg-white dark:bg-deepBlack-card p-3.5 rounded-xl border border-rose-200 dark:border-rose-900/40 shadow-2xs">
-              <span className="text-[10px] uppercase font-bold text-rose-600 dark:text-rose-400 tracking-wider block">
+              <span className="text-[11px] uppercase font-bold text-rose-600 dark:text-rose-400 tracking-wider block">
                 Total Revenue at Risk
               </span>
               <div className="text-2xl font-black text-rose-600 dark:text-rose-400 font-headline mt-1">
                 ৳ {(audit.totalLeakageAmount || 0).toLocaleString()}
               </div>
-              <span className="text-[10px] text-slate-500 dark:text-slate-400">Unsettled COD & unverified returns</span>
+              <span className="text-[11px] text-slate-500 dark:text-slate-400">Unsettled COD & unverified returns</span>
             </div>
 
             <div className="bg-white dark:bg-deepBlack-card p-3.5 rounded-xl border border-amber-200 dark:border-amber-900/40 shadow-2xs">
-              <span className="text-[10px] uppercase font-bold text-amber-700 dark:text-amber-400 tracking-wider block">
+              <span className="text-[11px] uppercase font-bold text-amber-700 dark:text-amber-400 tracking-wider block">
                 Unremitted COD Settlements
               </span>
               <div className="text-2xl font-black text-amber-700 dark:text-amber-400 font-headline mt-1">
                 {audit.unremittedCodCount || 0} <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">parcels</span>
               </div>
-              <span className="text-[10px] text-slate-500 dark:text-slate-400">Delivered but cash not transferred</span>
+              <span className="text-[11px] text-slate-500 dark:text-slate-400">Delivered but cash not transferred</span>
             </div>
 
             <div className="bg-white dark:bg-deepBlack-card p-3.5 rounded-xl border border-slate-200 dark:border-deepBlack-border shadow-2xs">
-              <span className="text-[10px] uppercase font-bold text-slate-600 dark:text-slate-400 tracking-wider block">
+              <span className="text-[11px] uppercase font-bold text-slate-600 dark:text-slate-400 tracking-wider block">
                 Suspected Ghost Returns
               </span>
               <div className="text-2xl font-black text-slate-800 dark:text-white font-headline mt-1">
                 {audit.ghostReturnCount || 0} <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">parcels</span>
               </div>
-              <span className="text-[10px] text-slate-500 dark:text-slate-400">Marked returned without warehouse scan</span>
+              <span className="text-[11px] text-slate-500 dark:text-slate-400">Marked returned without warehouse scan</span>
             </div>
           </div>
 
@@ -295,10 +295,10 @@ export function AICourierDisputeCard({ mismatches }: AICourierDisputeCardProps) 
           {audit.highPriorityClaims && audit.highPriorityClaims.length > 0 && (
             <div className="bg-white dark:bg-deepBlack-card rounded-xl border border-slate-200 dark:border-deepBlack-border overflow-hidden shadow-2xs">
               <div className="px-3.5 py-2.5 bg-slate-50 dark:bg-deepBlack-sidebar border-b border-slate-100 dark:border-deepBlack-border flex items-center justify-between">
-                <span className="text-[10px] uppercase font-bold text-slate-500 dark:text-slate-400 tracking-wider">
+                <span className="text-[11px] uppercase font-bold text-slate-500 dark:text-slate-400 tracking-wider">
                   Top Priority Discrepancies Requiring Immediate Settlement Adjustment
                 </span>
-                <span className="text-[10px] text-slate-400 dark:text-slate-500">Showing top {audit.highPriorityClaims.length}</span>
+                <span className="text-[11px] text-slate-600 dark:text-slate-400">Showing top {audit.highPriorityClaims.length}</span>
               </div>
               <div className="divide-y divide-slate-100 dark:divide-deepBlack-border text-xs">
                 {audit.highPriorityClaims.map((claim: HighPriorityClaim, cIdx: number) => (
@@ -308,14 +308,14 @@ export function AICourierDisputeCard({ mismatches }: AICourierDisputeCardProps) 
                       <div>
                         <div className="flex items-center gap-1.5">
                           <strong className="text-slate-900 dark:text-white font-mono">Order #{claim.orderId}</strong>
-                          <span className="text-[10px] text-slate-400 dark:text-slate-500 font-mono">({claim.consignmentId})</span>
+                          <span className="text-[11px] text-slate-600 dark:text-slate-400 font-mono">({claim.consignmentId})</span>
                         </div>
                         <span className="text-[11px] text-slate-500 dark:text-slate-400 block">{claim.actionNeeded}</span>
                       </div>
                     </div>
                     <div className="text-right shrink-0">
                       <span className="font-black text-rose-600 dark:text-rose-400 block">৳ {claim.financialLoss?.toLocaleString()}</span>
-                      <span className="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase">{claim.discrepancyType}</span>
+                      <span className="text-[11px] font-bold text-slate-600 dark:text-slate-400 uppercase">{claim.discrepancyType}</span>
                     </div>
                   </div>
                 ))}

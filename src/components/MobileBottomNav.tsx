@@ -200,7 +200,7 @@ export function MobileBottomNav({
           <div className="relative">
             <ClipboardList className={`w-5 h-5 shrink-0 transition-transform duration-150 ${activeTab === 'tabOrders' ? 'scale-105' : 'group-hover:scale-105'}`} />
             {orderCount !== undefined && orderCount > 0 && (
-              <span className="absolute -top-1 -right-2 px-1 rounded-full text-[9px] font-bold bg-slate-900 text-white min-w-[15px] text-center leading-tight">
+              <span className="absolute -top-1 -right-2 px-1 rounded-full text-[11px] font-bold bg-slate-900 text-white min-w-[15px] text-center leading-tight">
                 {orderCount > 99 ? '99+' : orderCount}
               </span>
             )}
@@ -231,7 +231,7 @@ export function MobileBottomNav({
           <div className="relative">
             <RotateCcw className={`w-5 h-5 shrink-0 transition-transform duration-150 ${activeTab === 'tabItemReturns' ? 'scale-105' : 'group-hover:scale-105'}`} />
             {returnCount > 0 && (
-              <span className="absolute -top-1 -right-2 px-1 rounded-full text-[9px] font-bold bg-rose-600 text-white min-w-[15px] text-center leading-tight">
+              <span className="absolute -top-1 -right-2 px-1 rounded-full text-[11px] font-bold bg-rose-600 text-white min-w-[15px] text-center leading-tight">
                 {returnCount > 99 ? '99+' : returnCount}
               </span>
             )}

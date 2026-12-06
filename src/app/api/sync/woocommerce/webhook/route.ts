@@ -1,27 +1,42 @@
 import { NextResponse } from 'next/server';
+import crypto from 'crypto';
 import { appendSyncEvent } from '@/lib/sync/eventLog';
 import { formatWooCommerceToOrderRows, WcOrder } from '@/lib/woocommerceClient';
+import { safeCompare } from '@/lib/auth/session';
 
 export const dynamic = 'force-dynamic';
 
-function verifyWcWebhookAuth(req: Request): boolean {
+function verifyWcWebhookAuth(req: Request, rawBody: string): boolean {
   const configuredSecret =
     process.env.WC_WEBHOOK_SECRET ||
     process.env.INTERNAL_SYNC_SECRET ||
     process.env.ADMIN_API_SECRET;
 
-  // If no secret configured in environment, allow in development/test mode
+  // Fail closed in production when no webhook secret is configured; allow local dev/test
   if (!configuredSecret) {
-    return true;
+    return process.env.NODE_ENV !== 'production';
   }
 
+  const cleanConfigured = configuredSecret.replace(/^Bearer\s+/i, '').trim();
+
+  // 1. Standard WooCommerce HMAC-SHA256 base64 signature header
+  const wcSignature = req.headers.get('x-wc-webhook-signature')?.trim();
+  if (wcSignature) {
+    const expectedHmac = crypto
+      .createHmac('sha256', cleanConfigured)
+      .update(rawBody, 'utf8')
+      .digest('base64');
+    if (safeCompare(wcSignature, expectedHmac)) {
+      return true;
+    }
+  }
+
+  // 2. Direct shared secret header/query fallback
   const url = new URL(req.url);
   const secretParam = url.searchParams.get('secret');
-
   const authHeader =
     req.headers.get('x-wc-webhook-secret') ||
     req.headers.get('x-webhook-secret') ||
-    req.headers.get('x-wc-webhook-signature') ||
     req.headers.get('authorization') ||
     secretParam;
 
@@ -30,9 +45,7 @@ function verifyWcWebhookAuth(req: Request): boolean {
   }
 
   const cleanProvided = authHeader.replace(/^Bearer\s+/i, '').trim();
-  const cleanConfigured = configuredSecret.replace(/^Bearer\s+/i, '').trim();
-
-  return cleanProvided === cleanConfigured;
+  return safeCompare(cleanProvided, cleanConfigured);
 }
 
 /**
@@ -64,8 +77,10 @@ export async function GET(req: Request) {
  */
 export async function POST(req: Request) {
   try {
+    const rawBody = await req.text();
+
     // 1. Authenticate request
-    if (!verifyWcWebhookAuth(req)) {
+    if (!verifyWcWebhookAuth(req, rawBody)) {
       return NextResponse.json(
         {
           success: false,
@@ -89,7 +104,12 @@ export async function POST(req: Request) {
     }
 
     // 2. Parse payload
-    const body = await req.json().catch(() => null);
+    let body: unknown = null;
+    try {
+      body = rawBody ? JSON.parse(rawBody) : null;
+    } catch {
+      body = null;
+    }
     if (!body || typeof body !== 'object') {
       return NextResponse.json(
         {
@@ -160,12 +180,11 @@ export async function POST(req: Request) {
     });
   } catch (error: unknown) {
     console.error('[WcWebhook] Processing error:', error);
-    const msg = error instanceof Error ? error.message : 'Internal error';
     return NextResponse.json(
       {
         success: false,
         statusCode: 500,
-        message: `Failed to process WooCommerce webhook: ${msg}`,
+        message: 'Failed to process WooCommerce webhook.',
       },
       { status: 500 }
     );

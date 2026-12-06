@@ -97,8 +97,8 @@ export async function middleware(req: NextRequest) {
   // 6. Protected Page routes (e.g. /) -> Redirect to /login
   if (!isValidSession) {
     const loginUrl = new URL('/login', req.url);
-    if (pathname !== '/') {
-      loginUrl.searchParams.set('redirect', pathname);
+    if (pathname !== '/' || Boolean(req.nextUrl.search)) {
+      loginUrl.searchParams.set('redirect', `${pathname}${req.nextUrl.search || ''}`);
     }
     return NextResponse.redirect(loginUrl);
   }

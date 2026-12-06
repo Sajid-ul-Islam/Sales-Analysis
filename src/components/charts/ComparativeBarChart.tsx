@@ -123,7 +123,7 @@ export function ComparativeBarChart({
             <div className="absolute inset-x-0 top-6 bottom-24 flex flex-col justify-between pointer-events-none z-0">
               {yTicks.map((tick, idx) => (
                 <div key={idx} className="flex items-center w-full">
-                  <span className="text-[10px] font-mono text-slate-400 dark:text-white w-11 text-right pr-2 shrink-0 select-none transition-colors">
+                  <span className="text-[11px] font-mono text-slate-400 dark:text-white w-11 text-right pr-2 shrink-0 select-none transition-colors">
                     {tick.toLocaleString()}
                   </span>
                   <div className="w-full border-b border-dashed border-slate-200/90 dark:border-slate-800 h-px" />
@@ -150,7 +150,7 @@ export function ComparativeBarChart({
                       <div className="h-52 w-full flex items-end justify-center gap-1.5 sm:gap-2 px-1 relative">
                         {/* Hover Tooltip Info */}
                         {isHovered && (
-                          <div className="absolute -top-14 bg-slate-900 text-white text-[10px] py-1.5 px-2.5 rounded-lg shadow-xl z-30 pointer-events-none whitespace-nowrap animate-in fade-in duration-100 flex flex-col items-center">
+                          <div className="absolute -top-14 bg-slate-900 text-white text-[11px] py-1.5 px-2.5 rounded-lg shadow-xl z-30 pointer-events-none whitespace-nowrap animate-in fade-in duration-100 flex flex-col items-center">
                             <span className="font-bold">{item.name}</span>
                             <div className="flex items-center gap-2 mt-0.5 text-slate-300">
                               <span className="text-emerald-400 font-semibold">{secondaryLabel}: {item.secondaryValue}</span>
@@ -163,7 +163,7 @@ export function ComparativeBarChart({
 
                         {/* Secondary Column: Retained Units (Emerald) */}
                         <div className="flex flex-col items-center h-full justify-end relative flex-1 max-w-[32px]">
-                          <span className="text-[10px] font-mono font-bold text-emerald-700 dark:text-emerald-400 mb-1 opacity-90 group-hover:opacity-100 transition-opacity">
+                          <span className="text-[11px] font-mono font-bold text-emerald-700 dark:text-emerald-400 mb-1 opacity-90 group-hover:opacity-100 transition-opacity">
                             {item.secondaryValue > 0 ? item.secondaryValue : ''}
                           </span>
                           <div
@@ -175,7 +175,7 @@ export function ComparativeBarChart({
 
                         {/* Primary Column: Returned Units (Orange) */}
                         <div className="flex flex-col items-center h-full justify-end relative flex-1 max-w-[32px]">
-                          <span className="text-[10px] font-mono font-bold text-orange-700 dark:text-orange-400 mb-1 opacity-90 group-hover:opacity-100 transition-opacity">
+                          <span className="text-[11px] font-mono font-bold text-orange-700 dark:text-orange-400 mb-1 opacity-90 group-hover:opacity-100 transition-opacity">
                             {item.primaryValue > 0 ? item.primaryValue : ''}
                           </span>
                           <div
@@ -201,13 +201,13 @@ export function ComparativeBarChart({
                         </span>
 
                         {item.badgeText && (
-                          <span className="mt-1 px-1.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-emerald-50 text-emerald-700 border border-emerald-200/80">
+                          <span className="mt-1 px-1.5 py-0.5 rounded-full text-[11px] font-mono font-bold bg-emerald-50 text-emerald-700 border border-emerald-200/80">
                             {item.badgeText}
                           </span>
                         )}
 
                         {item.subText && (
-                          <span className="mt-0.5 text-[10px] font-mono text-slate-500 dark:text-slate-300 font-medium truncate max-w-full">
+                          <span className="mt-0.5 text-[11px] font-mono text-slate-500 dark:text-slate-300 font-medium truncate max-w-full">
                             {item.subText}
                           </span>
                         )}
@@ -239,7 +239,7 @@ export function ComparativeBarChart({
                     </span>
                     {item.status && (
                       <span
-                        className={`text-[10px] font-bold px-1.5 py-0.2 rounded-full uppercase ${
+                        className={`text-[11px] font-bold px-1.5 py-0.5 rounded-full uppercase ${
                           item.status === 'ACTIVE'
                             ? 'bg-emerald-100 text-emerald-800'
                             : 'bg-slate-200 text-slate-700'
@@ -260,7 +260,7 @@ export function ComparativeBarChart({
 
                 <div className="space-y-1.5">
                   <div className="flex items-center gap-2">
-                    <span className="text-[10px] text-slate-400 dark:text-slate-300 w-16 shrink-0">{secondaryLabel}</span>
+                    <span className="text-[11px] text-slate-400 dark:text-slate-300 w-16 shrink-0">{secondaryLabel}</span>
                     <div className="w-full bg-slate-200/60 dark:bg-[#1A1A1A] h-2.5 rounded-full overflow-hidden">
                       <div
                         className="bg-emerald-500 h-full rounded-full transition-all duration-500"
@@ -273,7 +273,7 @@ export function ComparativeBarChart({
                   </div>
 
                   <div className="flex items-center gap-2">
-                    <span className="text-[10px] text-slate-400 dark:text-slate-300 w-16 shrink-0">{primaryLabel}</span>
+                    <span className="text-[11px] text-slate-400 dark:text-slate-300 w-16 shrink-0">{primaryLabel}</span>
                     <div className="w-full bg-slate-200/60 dark:bg-[#1A1A1A] h-2.5 rounded-full overflow-hidden">
                       <div
                         className="bg-orange-500 h-full rounded-full transition-all duration-500"

@@ -85,12 +85,11 @@ export async function POST(req: Request) {
     return jsonWithEdgeCache(payload, 'SYSTEM_STATUS', { req, etag });
   } catch (error: unknown) {
     console.error('Live terminal sync error:', error);
-    const msg = error instanceof Error ? error.message : 'Failed to sync Live Operations Terminal';
     return NextResponse.json(
       {
         success: false,
-        error: msg,
-        message: msg,
+        error: 'Failed to sync Live Operations Terminal',
+        message: 'Failed to sync Live Operations Terminal',
         orders: [],
       },
       { status: 500 }

@@ -103,7 +103,7 @@ export function CustomerRiskTierChart({
             <h4 className="text-sm font-bold text-slate-900 dark:text-white font-headline">
               {title}
             </h4>
-            <p className="text-[11px] text-slate-400 dark:text-slate-500">
+            <p className="text-[11px] text-slate-600 dark:text-slate-400">
               Aggregated from customer purchase history and Pathao delivery ratings
             </p>
           </div>
@@ -125,9 +125,19 @@ export function CustomerRiskTierChart({
         {tiers.map((t) => (
           <div
             key={t.id}
+            role="button"
+            tabIndex={0}
+            aria-label={`${t.label}: ${t.count} profiles (${t.share.toFixed(1)}%)`}
+            aria-pressed={selectedFilter === t.id}
             style={{ width: `${t.share}%`, backgroundColor: t.color }}
             className="h-full transition-all duration-300 hover:brightness-110 cursor-pointer"
             onClick={() => onSelectTier?.(selectedFilter === t.id ? 'ALL' : t.id)}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                onSelectTier?.(selectedFilter === t.id ? 'ALL' : t.id);
+              }
+            }}
             title={`${t.label}: ${t.count} profiles (${t.share.toFixed(1)}%)`}
           />
         ))}
@@ -142,7 +152,16 @@ export function CustomerRiskTierChart({
           return (
             <div
               key={t.id}
+              role="button"
+              tabIndex={0}
+              aria-pressed={isSelected}
               onClick={() => onSelectTier?.(isSelected ? 'ALL' : t.id)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  onSelectTier?.(isSelected ? 'ALL' : t.id);
+                }
+              }}
               className={`p-3.5 rounded-xl border transition-all cursor-pointer flex flex-col justify-between ${
                 isSelected
                   ? 'ring-2 ring-primary border-primary bg-orange-50/20 dark:bg-orange-950/20'
@@ -158,14 +177,14 @@ export function CustomerRiskTierChart({
                     </span>
                   </div>
                   <span
-                    className="text-[10px] font-mono font-bold px-1.5 py-0.2 rounded"
+                    className="text-[11px] font-mono font-bold px-1.5 py-0.5 rounded"
                     style={{ backgroundColor: `${t.color}15`, color: t.color }}
                   >
                     {t.share.toFixed(1)}%
                   </span>
                 </div>
 
-                <p className="text-[10px] text-slate-400 mb-2">
+                <p className="text-[11px] text-slate-600 dark:text-slate-400 mb-2">
                   {t.sub}
                 </p>
               </div>

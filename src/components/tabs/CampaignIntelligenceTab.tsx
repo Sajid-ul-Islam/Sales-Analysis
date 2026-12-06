@@ -400,7 +400,7 @@ export function CampaignIntelligenceTab({
             <div className="bg-deepBlack-card border border-deepBlack-border rounded-xl p-3.5">
               <span className="text-[11px] font-medium text-neutral-400 uppercase tracking-wider block">Delivered Net Revenue</span>
               <div className="text-xl font-bold text-white mt-1">৳{overviewKpis.deliveredCampaignRevenue.toLocaleString()}</div>
-              <span className="text-[10px] text-emerald-400 flex items-center gap-1 mt-1">
+              <span className="text-[11px] text-emerald-400 flex items-center gap-1 mt-1">
                 <CheckCircle2 className="w-3 h-3" /> Realized Delivered Cash
               </span>
             </div>
@@ -408,7 +408,7 @@ export function CampaignIntelligenceTab({
             <div className="bg-deepBlack-card border border-deepBlack-border rounded-xl p-3.5">
               <span className="text-[11px] font-medium text-neutral-400 uppercase tracking-wider block">Delivered ROAS</span>
               <div className="text-xl font-bold text-primary mt-1">{overviewKpis.deliveredRoas.toFixed(2)}x</div>
-              <span className="text-[10px] text-neutral-400 mt-1 block">vs ৳{overviewKpis.campaignAdSpend.toLocaleString()} Ad Spend</span>
+              <span className="text-[11px] text-neutral-400 mt-1 block">vs ৳{overviewKpis.campaignAdSpend.toLocaleString()} Ad Spend</span>
             </div>
 
             <div className="bg-deepBlack-card border border-deepBlack-border rounded-xl p-3.5">
@@ -416,25 +416,25 @@ export function CampaignIntelligenceTab({
               <div className={`text-xl font-bold mt-1 ${overviewKpis.campaignContributionMargin >= 0 ? 'text-emerald-400' : 'text-rose-400'}`}>
                 ৳{overviewKpis.campaignContributionMargin.toLocaleString()}
               </div>
-              <span className="text-[10px] text-neutral-400 mt-1 block">{overviewKpis.netMarginPercent}% Net Realized Yield</span>
+              <span className="text-[11px] text-neutral-400 mt-1 block">{overviewKpis.netMarginPercent}% Net Realized Yield</span>
             </div>
 
             <div className="bg-deepBlack-card border border-deepBlack-border rounded-xl p-3.5">
               <span className="text-[11px] font-medium text-neutral-400 uppercase tracking-wider block">Average Order Value</span>
               <div className="text-xl font-bold text-white mt-1">৳{overviewKpis.averageOrderValue.toLocaleString()}</div>
-              <span className="text-[10px] text-neutral-400 mt-1 block">Delivered AOV</span>
+              <span className="text-[11px] text-neutral-400 mt-1 block">Delivered AOV</span>
             </div>
 
             <div className="bg-deepBlack-card border border-deepBlack-border rounded-xl p-3.5">
               <span className="text-[11px] font-medium text-neutral-400 uppercase tracking-wider block">Delivery Retention</span>
               <div className="text-xl font-bold text-emerald-400 mt-1">{overviewKpis.deliveryRetentionRate}%</div>
-              <span className="text-[10px] text-neutral-400 mt-1 block">{overviewKpis.deliveredOrdersCount} of {overviewKpis.placedOrdersCount} orders</span>
+              <span className="text-[11px] text-neutral-400 mt-1 block">{overviewKpis.deliveredOrdersCount} of {overviewKpis.placedOrdersCount} orders</span>
             </div>
 
             <div className="bg-deepBlack-card border border-deepBlack-border rounded-xl p-3.5">
               <span className="text-[11px] font-medium text-neutral-400 uppercase tracking-wider block">Blended CAC</span>
               <div className="text-xl font-bold text-white mt-1">৳{overviewKpis.customerAcquisitionCost.toLocaleString()}</div>
-              <span className="text-[10px] text-neutral-400 mt-1 block">Per Delivered Customer</span>
+              <span className="text-[11px] text-neutral-400 mt-1 block">Per Delivered Customer</span>
             </div>
           </div>
 
@@ -556,13 +556,22 @@ export function CampaignIntelligenceTab({
               return (
                 <div
                   key={camp.id}
+                  role="button"
+                  tabIndex={0}
+                  aria-pressed={isSelected}
                   onClick={() => setSelectedCampaignId(camp.id)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      setSelectedCampaignId(camp.id);
+                    }
+                  }}
                   className={`bg-deepBlack-card border rounded-xl p-4.5 cursor-pointer transition-all hover:border-primary/50 relative ${
                     isSelected ? 'border-primary ring-1 ring-primary/40' : 'border-deepBlack-border'
                   }`}
                 >
                   <div className="flex items-start justify-between gap-2">
-                    <span className={`px-2 py-0.5 rounded text-[10px] font-semibold uppercase tracking-wider border ${statusColors[camp.status]}`}>
+                    <span className={`px-2 py-0.5 rounded text-[11px] font-semibold uppercase tracking-wider border ${statusColors[camp.status]}`}>
                       {camp.status}
                     </span>
                     <span className="text-[11px] text-neutral-400 flex items-center gap-1">
@@ -577,15 +586,15 @@ export function CampaignIntelligenceTab({
 
                   <div className="mt-4 pt-3 border-t border-deepBlack-border grid grid-cols-3 gap-2 text-center">
                     <div>
-                      <span className="text-[10px] text-neutral-400 block">Budget</span>
+                      <span className="text-[11px] text-neutral-400 block">Budget</span>
                       <span className="text-xs font-semibold text-white">৳{(camp.adBudget / 1000).toFixed(0)}k</span>
                     </div>
                     <div>
-                      <span className="text-[10px] text-neutral-400 block">Target Orders</span>
+                      <span className="text-[11px] text-neutral-400 block">Target Orders</span>
                       <span className="text-xs font-semibold text-white">{camp.expectedOrders}</span>
                     </div>
                     <div>
-                      <span className="text-[10px] text-neutral-400 block">Exp. Net Margin</span>
+                      <span className="text-[11px] text-neutral-400 block">Exp. Net Margin</span>
                       <span className="text-xs font-semibold text-emerald-400">৳{(camp.expectedContributionMargin / 1000).toFixed(0)}k</span>
                     </div>
                   </div>
@@ -606,11 +615,13 @@ export function CampaignIntelligenceTab({
                         <Sparkles className="w-3 h-3" /> Creatives
                       </button>
                       <button
+                        type="button"
                         onClick={(e) => {
                           e.stopPropagation();
                           handleDeleteCampaign(camp.id);
                         }}
                         className="text-neutral-500 hover:text-rose-400 p-1"
+                        aria-label={`Delete campaign ${camp.name}`}
                         title="Delete campaign"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
@@ -660,7 +671,7 @@ export function CampaignIntelligenceTab({
                     <div className="flex items-center justify-between">
                       <span className="text-xs font-bold text-white uppercase tracking-wider">Tier {idx + 1}</span>
                       <span
-                        className={`text-[10px] font-semibold px-2 py-0.5 rounded border ${
+                        className={`text-[11px] font-semibold px-2 py-0.5 rounded border ${
                           evalItem.isSustainable
                             ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20'
                             : 'bg-rose-500/10 text-rose-400 border-rose-500/20'
@@ -750,7 +761,7 @@ export function CampaignIntelligenceTab({
                   <div key={bundle.id} className="bg-deepBlack-elevated border border-deepBlack-border rounded-xl p-4 flex flex-col justify-between">
                     <div>
                       <div className="flex items-start justify-between gap-2">
-                        <span className={`text-[10px] font-semibold px-2 py-0.5 rounded border uppercase ${badgeColor}`}>
+                        <span className={`text-[11px] font-semibold px-2 py-0.5 rounded border uppercase ${badgeColor}`}>
                           {bundle.status}
                         </span>
                         {bundle.coPurchaseLift && (
@@ -885,17 +896,17 @@ export function CampaignIntelligenceTab({
 
                   <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 mt-4 text-center">
                     <div className="bg-deepBlack-card p-2.5 rounded border border-deepBlack-border">
-                      <span className="text-[10px] text-neutral-400 block">Total Benefit Value</span>
+                      <span className="text-[11px] text-neutral-400 block">Total Benefit Value</span>
                       <span className="text-sm font-bold text-white">৳{conflictResult.totalDiscountAmount.toLocaleString()}</span>
                     </div>
                     <div className="bg-deepBlack-card p-2.5 rounded border border-deepBlack-border">
-                      <span className="text-[10px] text-neutral-400 block">Effective Discount Depth</span>
+                      <span className="text-[11px] text-neutral-400 block">Effective Discount Depth</span>
                       <span className={`text-sm font-bold ${conflictResult.effectiveDiscountPercent > 35 ? 'text-rose-400' : 'text-primary'}`}>
                         {conflictResult.effectiveDiscountPercent}%
                       </span>
                     </div>
                     <div className="bg-deepBlack-card p-2.5 rounded border border-deepBlack-border">
-                      <span className="text-[10px] text-neutral-400 block">Net Realized Margin</span>
+                      <span className="text-[11px] text-neutral-400 block">Net Realized Margin</span>
                       <span className={`text-sm font-bold ${conflictResult.netMarginPercent >= 20 ? 'text-emerald-400' : 'text-rose-400'}`}>
                         {conflictResult.netMarginPercent}%
                       </span>
@@ -953,17 +964,17 @@ export function CampaignIntelligenceTab({
                 <div key={rec.productId} className="bg-deepBlack-card border border-deepBlack-border rounded-xl p-3 flex flex-col justify-between">
                   <div>
                     <div className="flex items-center justify-between">
-                      <span className="text-[10px] font-bold text-primary">#{i + 1} Rec</span>
-                      <span className="text-[10px] font-semibold text-emerald-400 bg-emerald-500/10 px-1.5 py-0.5 rounded">
+                      <span className="text-[11px] font-bold text-primary">#{i + 1} Rec</span>
+                      <span className="text-[11px] font-semibold text-emerald-400 bg-emerald-500/10 px-1.5 py-0.5 rounded">
                         Score: {rec.recommendationScore}
                       </span>
                     </div>
                     <h4 className="text-xs font-bold text-white mt-1.5 line-clamp-2" title={rec.title}>
                       {rec.title}
                     </h4>
-                    <span className="text-[10px] text-neutral-400 block mt-0.5">{rec.category} • ৳{rec.avgPrice.toLocaleString()}</span>
+                    <span className="text-[11px] text-neutral-400 block mt-0.5">{rec.category} • ৳{rec.avgPrice.toLocaleString()}</span>
 
-                    <div className="mt-2 text-[10px] space-y-0.5 text-neutral-400">
+                    <div className="mt-2 text-[11px] space-y-0.5 text-neutral-400">
                       <div className="flex justify-between">
                         <span>Delivered:</span>
                         <span className="text-white font-medium">{rec.deliveredUnits} pcs (৳{rec.deliveredSales.toLocaleString()})</span>
@@ -975,7 +986,7 @@ export function CampaignIntelligenceTab({
                     </div>
                   </div>
 
-                  <div className="mt-2.5 pt-2 border-t border-deepBlack-border text-[10px] text-neutral-300">
+                  <div className="mt-2.5 pt-2 border-t border-deepBlack-border text-[11px] text-neutral-300">
                     <strong className="text-primary block">Why:</strong> {rec.reason}
                   </div>
                 </div>
@@ -1000,7 +1011,7 @@ export function CampaignIntelligenceTab({
               </div>
             </div>
 
-            <div className="overflow-x-auto min-w-0">
+            <div className="overflow-x-auto min-w-0 w-full">
               <table className="w-full text-left text-xs">
                 <thead>
                   <tr className="border-b border-deepBlack-border text-neutral-400 text-[11px]">
@@ -1089,7 +1100,7 @@ export function CampaignIntelligenceTab({
                 </div>
 
                 <div className="mt-4 pt-3 border-t border-deepBlack-border space-y-1 text-xs">
-                  <span className="text-[10px] text-neutral-400 uppercase tracking-wider block font-semibold">Suggested Campaign</span>
+                  <span className="text-[11px] text-neutral-400 uppercase tracking-wider block font-semibold">Suggested Campaign</span>
                   <div className="text-xs font-semibold text-white">{seg.suggestedCampaign}</div>
                   <div className="text-[11px] text-primary mt-1">{seg.suggestedOffer}</div>
                 </div>
@@ -1226,7 +1237,7 @@ export function CampaignIntelligenceTab({
                         {scen.scenarioName} SCENARIO
                       </span>
                       {isExpected && (
-                        <span className="text-[10px] font-semibold bg-primary text-white px-2 py-0.5 rounded">
+                        <span className="text-[11px] font-semibold bg-primary text-white px-2 py-0.5 rounded">
                           BASE CASE
                         </span>
                       )}
@@ -1305,7 +1316,7 @@ export function CampaignIntelligenceTab({
                       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                         <div className="flex items-center gap-2">
                           <h4 className="text-sm font-bold text-white">{camp.name}</h4>
-                          <span className="text-[10px] bg-primary/10 text-primary px-2 py-0.5 rounded font-semibold border border-primary/20">
+                          <span className="text-[11px] bg-primary/10 text-primary px-2 py-0.5 rounded font-semibold border border-primary/20">
                             {camp.templateType}
                           </span>
                         </div>
@@ -1362,7 +1373,7 @@ export function CampaignIntelligenceTab({
               </div>
             </div>
 
-            <div className="overflow-x-auto min-w-0">
+            <div className="overflow-x-auto min-w-0 w-full">
               <table className="w-full text-left text-xs">
                 <thead>
                   <tr className="border-b border-deepBlack-border text-neutral-400 text-[11px]">
@@ -1391,7 +1402,7 @@ export function CampaignIntelligenceTab({
                         ৳{chan.contributionMargin.toLocaleString()}
                       </td>
                       <td className="py-3 px-3">
-                        <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-deepBlack-card text-neutral-400 border border-deepBlack-border">
+                        <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-deepBlack-card text-neutral-400 border border-deepBlack-border">
                           {chan.source}
                         </span>
                       </td>
@@ -1471,10 +1482,10 @@ export function CampaignIntelligenceTab({
                     {/* English Copy Section */}
                     <div className="mt-3.5 bg-deepBlack-elevated p-3 rounded-lg border border-deepBlack-border/70 space-y-1.5">
                       <div className="flex items-center justify-between">
-                        <span className="text-[10px] font-bold text-neutral-400 uppercase">English Copy</span>
+                        <span className="text-[11px] font-bold text-neutral-400 uppercase">English Copy</span>
                         <button
                           onClick={() => copyToClipboard(`${brief.headlineEn}\n\n${brief.primaryTextEn}`, `${brief.id}-en`)}
-                          className="text-[10px] text-neutral-400 hover:text-white flex items-center gap-1"
+                          className="text-[11px] text-neutral-400 hover:text-white flex items-center gap-1"
                         >
                           {copiedId === `${brief.id}-en` ? <Check className="w-3 h-3 text-emerald-400" /> : <Copy className="w-3 h-3" />}
                           {copiedId === `${brief.id}-en` ? 'Copied' : 'Copy'}
@@ -1487,10 +1498,10 @@ export function CampaignIntelligenceTab({
                     {/* Bengali Copy Section */}
                     <div className="mt-2.5 bg-deepBlack-elevated p-3 rounded-lg border border-deepBlack-border/70 space-y-1.5">
                       <div className="flex items-center justify-between">
-                        <span className="text-[10px] font-bold text-primary uppercase">বাংলা কপি (Bengali)</span>
+                        <span className="text-[11px] font-bold text-primary uppercase">বাংলা কপি (Bengali)</span>
                         <button
                           onClick={() => copyToClipboard(`${brief.headlineBn}\n\n${brief.primaryTextBn}`, `${brief.id}-bn`)}
-                          className="text-[10px] text-neutral-400 hover:text-white flex items-center gap-1"
+                          className="text-[11px] text-neutral-400 hover:text-white flex items-center gap-1"
                         >
                           {copiedId === `${brief.id}-bn` ? <Check className="w-3 h-3 text-emerald-400" /> : <Copy className="w-3 h-3" />}
                           {copiedId === `${brief.id}-bn` ? 'কপি হয়েছে' : 'কপি করুন'}
@@ -1502,7 +1513,7 @@ export function CampaignIntelligenceTab({
 
                     {brief.videoScriptOutline && (
                       <div className="mt-2.5 bg-deepBlack-card p-3 rounded border border-deepBlack-border/60 text-xs text-neutral-300">
-                        <span className="text-[10px] font-bold text-amber-400 uppercase block mb-1">Video Storyboard / Script Outline</span>
+                        <span className="text-[11px] font-bold text-amber-400 uppercase block mb-1">Video Storyboard / Script Outline</span>
                         <pre className="text-[11px] font-mono whitespace-pre-wrap text-neutral-300">{brief.videoScriptOutline}</pre>
                       </div>
                     )}

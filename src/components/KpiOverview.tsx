@@ -296,7 +296,7 @@ export function KpiOverview({
               </div>
               <div className="min-w-0">
                 <span className="text-[11px] font-black text-slate-700 dark:text-slate-300 uppercase tracking-wider block truncate">Dispatched</span>
-                <span className="text-[10px] text-orange-700 dark:text-orange-300 font-bold bg-orange-50 dark:bg-orange-950/40 px-2 py-0.5 rounded-full border border-orange-200/60 dark:border-orange-800/40 inline-block mt-0.5">
+                <span className="text-[11px] text-orange-700 dark:text-orange-300 font-bold bg-orange-50 dark:bg-orange-950/40 px-2 py-0.5 rounded-full border border-orange-200/60 dark:border-orange-800/40 inline-block mt-0.5">
                   Pipeline
                 </span>
               </div>
@@ -309,6 +309,7 @@ export function KpiOverview({
                   setExplainerKpi('dispatched');
                 }}
                 className="p-1 rounded-md hover:bg-orange-100 dark:hover:bg-orange-950/60 text-primary dark:text-orange-400 transition-colors flex items-center"
+                aria-label="AI Root-Cause Explainer for Total Dispatched"
                 title="AI Root-Cause Explainer"
               >
                 <Sparkles className="w-3.5 h-3.5" />
@@ -342,7 +343,7 @@ export function KpiOverview({
                     </div>
                     <div className="text-xs font-semibold text-slate-500 dark:text-slate-400 mt-0.5 flex flex-wrap items-baseline gap-x-1.5 gap-y-0.5 min-w-0">
                       <span className="font-bold text-navy-deep dark:text-slate-200 truncate">৳ {grossSalesAmount.toLocaleString()}</span>
-                      <span className="text-[10px] text-slate-400 dark:text-slate-500 shrink-0">gross</span>
+                      <span className="text-[11px] text-slate-600 dark:text-slate-400 shrink-0">gross</span>
                     </div>
                   </div>
 
@@ -361,23 +362,23 @@ export function KpiOverview({
                     />
 
                     {/* Semantic Category Micro-Metrics beside Donut */}
-                    <div className="kpi-donut-micro-metrics flex flex-col text-[10px] sm:text-[11px] font-black leading-tight shrink-0">
+                    <div className="kpi-donut-micro-metrics flex flex-col text-[11px] sm:text-[11px] font-black leading-tight shrink-0">
                       <span className="text-emerald-700 dark:text-emerald-400 flex items-center gap-1" title={`${deliveredCount.toLocaleString()} Delivered Orders (${delivPct}%)`}>
                         <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0"></span>
                         <span>{deliveredCount.toLocaleString()}</span>
-                        <span className="text-[9px] text-slate-400 font-semibold">Deliv</span>
+                        <span className="text-[11px] text-slate-600 dark:text-slate-400 font-semibold">Deliv</span>
                       </span>
                       <span className="text-rose-600 dark:text-rose-400 flex items-center gap-1 mt-1" title={`${returnedCount.toLocaleString()} Returned Orders (${returnPct}%)`}>
                         <span className="w-1.5 h-1.5 rounded-full bg-rose-500 shrink-0"></span>
                         <span>{returnedCount.toLocaleString()}</span>
-                        <span className="text-[9px] text-slate-400 font-semibold">Return</span>
+                        <span className="text-[11px] text-slate-600 dark:text-slate-400 font-semibold">Return</span>
                       </span>
                     </div>
                   </div>
                 </div>
 
                 {/* Granular Category Breakdown Micro-Pills */}
-                <div className="flex items-center gap-1 mt-2.5 pt-2 border-t border-slate-100 dark:border-[#1F1F1F] text-[10px] font-bold flex-wrap">
+                <div className="flex items-center gap-1 mt-2.5 pt-2 border-t border-slate-100 dark:border-[#1F1F1F] text-[11px] font-bold flex-wrap">
                   <span className="px-1.5 py-0.5 rounded bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 flex items-center gap-1 shrink-0" title={`Delivered: ${deliveredCount.toLocaleString()}`}>
                     <span className="w-1 h-1 rounded-full bg-emerald-500" />
                     <span>{deliveredCount.toLocaleString()} Kept</span>
@@ -434,7 +435,7 @@ export function KpiOverview({
               </div>
               <div className="min-w-0">
                 <span className="text-[11px] font-black text-slate-700 dark:text-slate-300 uppercase tracking-wider block truncate">Delivered</span>
-                <span className="text-[10px] text-emerald-700 dark:text-emerald-300 font-bold bg-emerald-50 dark:bg-emerald-950/40 px-2 py-0.5 rounded-full border border-emerald-200/60 dark:border-emerald-800/40 inline-block mt-0.5">
+                <span className="text-[11px] text-emerald-700 dark:text-emerald-300 font-bold bg-emerald-50 dark:bg-emerald-950/40 px-2 py-0.5 rounded-full border border-emerald-200/60 dark:border-emerald-800/40 inline-block mt-0.5">
                   {deliverySuccessRate}% Kept
                 </span>
               </div>
@@ -447,6 +448,7 @@ export function KpiOverview({
                   setExplainerKpi('delivered');
                 }}
                 className="p-1 rounded-md hover:bg-emerald-100 dark:hover:bg-emerald-950/60 text-emerald-700 dark:text-emerald-400 transition-colors flex items-center"
+                aria-label="AI Root-Cause Explainer for Clean Delivered"
                 title="AI Root-Cause Explainer"
               >
                 <Sparkles className="w-3.5 h-3.5" />
@@ -475,7 +477,7 @@ export function KpiOverview({
                     </div>
                     <div className="text-xs font-semibold text-slate-500 dark:text-slate-400 mt-0.5 flex flex-wrap items-baseline gap-x-1.5 gap-y-0.5 min-w-0">
                       <span className="font-bold text-emerald-700 dark:text-emerald-400 truncate">৳ {deliveredSalesAmount.toLocaleString()}</span>
-                      <span className="text-[10px] text-slate-400 dark:text-slate-500 shrink-0">net</span>
+                      <span className="text-[11px] text-slate-600 dark:text-slate-400 shrink-0">net</span>
                     </div>
                   </div>
 
@@ -491,16 +493,16 @@ export function KpiOverview({
                     />
 
                     {/* Number Rendering with Donut Chart with Semantic Labels */}
-                    <div className="kpi-donut-micro-metrics flex flex-col text-[10px] sm:text-[11px] font-black leading-tight shrink-0">
+                    <div className="kpi-donut-micro-metrics flex flex-col text-[11px] sm:text-[11px] font-black leading-tight shrink-0">
                       <span className="text-emerald-700 dark:text-emerald-400 flex items-center gap-1" title={`${deliveredCount.toLocaleString()} Delivered / Kept Orders`}>
                         <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0"></span>
                         <span>{deliveredCount.toLocaleString()}</span>
-                        <span className="text-[9px] text-slate-400 font-semibold">Kept</span>
+                        <span className="text-[11px] text-slate-600 dark:text-slate-400 font-semibold">Kept</span>
                       </span>
                       <span className="text-rose-600 dark:text-rose-400 flex items-center gap-1 mt-1" title={`${lossCount.toLocaleString()} Return / Lost Orders`}>
                         <span className="w-1.5 h-1.5 rounded-full bg-rose-500 shrink-0"></span>
                         <span>{lossCount.toLocaleString()}</span>
-                        <span className="text-[9px] text-slate-400 font-semibold">Loss</span>
+                        <span className="text-[11px] text-slate-600 dark:text-slate-400 font-semibold">Loss</span>
                       </span>
                     </div>
                   </div>
@@ -541,7 +543,7 @@ export function KpiOverview({
               <span className="text-xs font-bold text-navy-deep dark:text-white">Returns</span>
             </div>
             <div className="flex items-center gap-1.5 shrink-0">
-              <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-50 dark:bg-rose-950/40 border border-rose-200/60 dark:border-rose-800/40 text-rose-600 dark:text-rose-400 whitespace-nowrap">
+              <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-rose-50 dark:bg-rose-950/40 border border-rose-200/60 dark:border-rose-800/40 text-rose-600 dark:text-rose-400 whitespace-nowrap">
                 {returnPercentage}% RTO
               </span>
               <button
@@ -551,6 +553,7 @@ export function KpiOverview({
                   setExplainerKpi('returns');
                 }}
                 className="p-1 rounded-md hover:bg-rose-100 dark:hover:bg-rose-950/60 text-rose-600 dark:text-rose-400 transition-colors flex items-center"
+                aria-label="AI Root-Cause Explainer for Returned Orders"
                 title="AI Root-Cause Explainer"
               >
                 <Sparkles className="w-3.5 h-3.5" />
@@ -585,7 +588,7 @@ export function KpiOverview({
                       </div>
                       <div className="text-[11px] sm:text-xs font-semibold text-slate-500 dark:text-slate-400 mt-1 flex flex-wrap items-baseline gap-x-1.5 gap-y-0.5 min-w-0">
                         <span className="font-bold text-rose-600 dark:text-rose-400 truncate">৳ {totalReturnedAmount.toLocaleString()}</span>
-                        <span className="text-[10px] text-slate-400 dark:text-slate-500 shrink-0">loss</span>
+                        <span className="text-[11px] text-slate-600 dark:text-slate-400 shrink-0">loss</span>
                       </div>
                     </div>
 
@@ -601,16 +604,16 @@ export function KpiOverview({
                       />
 
                       {/* Number Rendering with Donut Chart with Semantic Labels */}
-                      <div className="kpi-donut-micro-metrics flex flex-col text-[10px] sm:text-[11px] font-black leading-tight shrink-0">
+                      <div className="kpi-donut-micro-metrics flex flex-col text-[11px] sm:text-[11px] font-black leading-tight shrink-0">
                         <span className="text-emerald-700 dark:text-emerald-400 flex items-center gap-1" title={`${paidCount} Paid (Delivery Fee Recovered)`}>
                           <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0"></span>
                           <span>{paidCount}</span>
-                          <span className="text-[9px] text-slate-400 font-semibold">Paid</span>
+                          <span className="text-[11px] text-slate-600 dark:text-slate-400 font-semibold">Paid</span>
                         </span>
                         <span className="text-rose-600 dark:text-rose-400 flex items-center gap-1 mt-1" title={`${unpaidCount} Unpaid (Brand Loss)`}>
                           <span className="w-1.5 h-1.5 rounded-full bg-rose-500 shrink-0"></span>
                           <span>{unpaidCount}</span>
-                          <span className="text-[9px] text-slate-400 font-semibold">Unpaid</span>
+                          <span className="text-[11px] text-slate-600 dark:text-slate-400 font-semibold">Unpaid</span>
                         </span>
                       </div>
                     </div>
@@ -625,7 +628,7 @@ export function KpiOverview({
                     </span>
                   </div>
                   <div
-                    className="flex flex-wrap items-center justify-between gap-x-1.5 gap-y-0.5 text-[10px] px-2 py-0.5 rounded-md bg-slate-50 dark:bg-deepBlack-elevated border border-slate-100 dark:border-deepBlack-border text-slate-600 dark:text-slate-300 font-medium"
+                    className="flex flex-wrap items-center justify-between gap-x-1.5 gap-y-0.5 text-[11px] px-2 py-0.5 rounded-md bg-slate-50 dark:bg-deepBlack-elevated border border-slate-100 dark:border-deepBlack-border text-slate-600 dark:text-slate-300 font-medium"
                     title={`SKU Return Balance: ${rtoQty.toLocaleString()} pcs RTO + ${partialQty.toLocaleString()} pcs Partials = ${totalRetQty.toLocaleString()} pcs Total Returns`}
                   >
                     <span className="text-rose-600 dark:text-rose-400 font-bold whitespace-nowrap">{rtoQty.toLocaleString()} RTO</span>
@@ -664,7 +667,7 @@ export function KpiOverview({
               <span className="text-xs font-bold text-navy-deep dark:text-white">Partials</span>
             </div>
             <div className="flex items-center gap-1.5 shrink-0">
-              <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-50 dark:bg-amber-950/40 border border-amber-200/60 dark:border-amber-800/40 text-amber-600 dark:text-amber-400 whitespace-nowrap">
+              <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-amber-50 dark:bg-amber-950/40 border border-amber-200/60 dark:border-amber-800/40 text-amber-600 dark:text-amber-400 whitespace-nowrap">
                 {partialPercentage}% Split
               </span>
               <button
@@ -674,6 +677,7 @@ export function KpiOverview({
                   setExplainerKpi('partials');
                 }}
                 className="p-1 rounded-md hover:bg-amber-100 dark:hover:bg-amber-950/60 text-amber-600 dark:text-amber-400 transition-colors flex items-center"
+                aria-label="AI Root-Cause Explainer for Partial Deliveries"
                 title="AI Root-Cause Explainer"
               >
                 <Sparkles className="w-3.5 h-3.5" />
@@ -704,7 +708,7 @@ export function KpiOverview({
                       </div>
                       <div className="text-[11px] sm:text-xs font-semibold text-slate-500 dark:text-slate-400 mt-1 flex flex-wrap items-baseline gap-x-1.5 gap-y-0.5 min-w-0">
                         <span className="font-bold text-rose-600 dark:text-rose-400 truncate">৳ {partialReturnedAmount.toLocaleString()}</span>
-                        <span className="text-[10px] text-slate-400 dark:text-slate-500 shrink-0">loss</span>
+                        <span className="text-[11px] text-slate-600 dark:text-slate-400 shrink-0">loss</span>
                       </div>
                     </div>
 
@@ -720,16 +724,16 @@ export function KpiOverview({
                       />
 
                       {/* Number Rendering with Donut Chart with Semantic Labels */}
-                      <div className="kpi-donut-micro-metrics flex flex-col text-[10px] sm:text-[11px] font-black leading-tight shrink-0">
+                      <div className="kpi-donut-micro-metrics flex flex-col text-[11px] sm:text-[11px] font-black leading-tight shrink-0">
                         <span className="text-emerald-700 dark:text-emerald-400 flex items-center gap-1" title={`${partialKept} Kept Items`}>
                           <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0"></span>
                           <span>{partialKept}</span>
-                          <span className="text-[9px] text-slate-400 font-semibold">Kept</span>
+                          <span className="text-[11px] text-slate-600 dark:text-slate-400 font-semibold">Kept</span>
                         </span>
                         <span className="text-rose-600 dark:text-rose-400 flex items-center gap-1 mt-1" title={`${partialRet} Returned Items`}>
                           <span className="w-1.5 h-1.5 rounded-full bg-rose-500 shrink-0"></span>
                           <span>{partialRet}</span>
-                          <span className="text-[9px] text-slate-400 font-semibold">Ret</span>
+                          <span className="text-[11px] text-slate-600 dark:text-slate-400 font-semibold">Ret</span>
                         </span>
                       </div>
                     </div>
@@ -771,7 +775,7 @@ export function KpiOverview({
               <span className="text-xs font-bold text-navy-deep dark:text-white">Exchanges</span>
             </div>
             <div className="flex items-center gap-1.5 shrink-0">
-              <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-purple-50 dark:bg-purple-950/40 border border-purple-200/60 dark:border-purple-800/40 text-purple-700 dark:text-purple-300 whitespace-nowrap">
+              <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-purple-50 dark:bg-purple-950/40 border border-purple-200/60 dark:border-purple-800/40 text-purple-700 dark:text-purple-300 whitespace-nowrap">
                 {exchangePercentage}% Swap
               </span>
               <button
@@ -781,6 +785,7 @@ export function KpiOverview({
                   setExplainerKpi('exchanges');
                 }}
                 className="p-1 rounded-md hover:bg-purple-100 dark:hover:bg-purple-950/60 text-purple-700 dark:text-purple-400 transition-colors flex items-center"
+                aria-label="AI Root-Cause Explainer for Exchanges"
                 title="AI Root-Cause Explainer"
               >
                 <Sparkles className="w-3.5 h-3.5" />
@@ -816,7 +821,7 @@ export function KpiOverview({
                         <span className={`font-bold truncate ${netExchange >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}`}>
                           {netExchange >= 0 ? `+৳ ${netExchange.toLocaleString()}` : `-৳ ${Math.abs(netExchange).toLocaleString()}`}
                         </span>
-                        <span className="text-[10px] text-slate-400 dark:text-slate-500 shrink-0">net</span>
+                        <span className="text-[11px] text-slate-600 dark:text-slate-400 shrink-0">net</span>
                       </div>
                     </div>
 
@@ -832,16 +837,16 @@ export function KpiOverview({
                       />
 
                       {/* Number Rendering with Donut Chart with Semantic Labels */}
-                      <div className="kpi-donut-micro-metrics flex flex-col text-[10px] sm:text-[11px] font-black leading-tight shrink-0">
+                      <div className="kpi-donut-micro-metrics flex flex-col text-[11px] sm:text-[11px] font-black leading-tight shrink-0">
                         <span className="text-emerald-700 dark:text-emerald-400 flex items-center gap-1" title={`৳ ${exchangeCollected.toLocaleString()} Collected from Customer`}>
                           <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0"></span>
                           <span>৳{exchangeCollected.toLocaleString()}</span>
-                          <span className="text-[9px] text-slate-400 font-semibold">COD</span>
+                          <span className="text-[11px] text-slate-600 dark:text-slate-400 font-semibold">COD</span>
                         </span>
                         <span className="text-rose-600 dark:text-rose-400 flex items-center gap-1 mt-1" title={`৳ ${exchangePathaoCharge.toLocaleString()} Charged by Pathao Courier`}>
                           <span className="w-1.5 h-1.5 rounded-full bg-rose-500 shrink-0"></span>
                           <span>৳{exchangePathaoCharge.toLocaleString()}</span>
-                          <span className="text-[9px] text-slate-400 font-semibold">Cost</span>
+                          <span className="text-[11px] text-slate-600 dark:text-slate-400 font-semibold">Cost</span>
                         </span>
                       </div>
                     </div>
@@ -879,7 +884,7 @@ export function KpiOverview({
           title="Click to view Executive Performance Breakdown"
         >
           <div className="flex items-center justify-between mb-3">
-            <span className="text-[10px] text-slate-400 dark:text-slate-500 uppercase font-bold tracking-wider truncate">
+            <span className="text-[11px] text-slate-600 dark:text-slate-400 uppercase font-bold tracking-wider truncate">
               Realized Revenue
             </span>
             <div className="flex items-center gap-2 shrink-0">
@@ -909,7 +914,7 @@ export function KpiOverview({
                     </div>
                     <div className="text-[11px] sm:text-xs font-semibold text-slate-500 dark:text-slate-400 mt-1 flex flex-wrap items-baseline gap-x-1.5 gap-y-0.5 min-w-0">
                       <span className="truncate">Avg ৳{s.fullDeliveredOrders > 0 ? Math.round(deliveredRev / s.fullDeliveredOrders).toLocaleString() : '0'}</span>
-                      <span className="text-[10px] text-slate-400 dark:text-slate-500 shrink-0">/ kept</span>
+                      <span className="text-[11px] text-slate-600 dark:text-slate-400 shrink-0">/ kept</span>
                     </div>
                   </div>
 
@@ -925,16 +930,16 @@ export function KpiOverview({
                     />
 
                     {/* Number Rendering with Donut Chart with Semantic Labels */}
-                    <div className="kpi-donut-micro-metrics flex flex-col text-[10px] sm:text-[11px] font-black leading-tight shrink-0">
+                    <div className="kpi-donut-micro-metrics flex flex-col text-[11px] sm:text-[11px] font-black leading-tight shrink-0">
                       <span className="text-emerald-700 dark:text-emerald-400 flex items-center gap-1" title={`৳ ${deliveredRev.toLocaleString()} Realized Cash`}>
                         <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0"></span>
                         <span>৳{deliveredRev >= 1000000 ? `${(deliveredRev / 1000000).toFixed(2)}M` : `${Math.round(deliveredRev / 1000)}k`}</span>
-                        <span className="text-[9px] text-slate-400 dark:text-slate-500 font-semibold">Realized</span>
+                        <span className="text-[11px] text-slate-600 dark:text-slate-400 font-semibold">Realized</span>
                       </span>
                       <span className="text-rose-600 dark:text-rose-400 flex items-center gap-1 mt-1" title={`৳ ${leakageRev.toLocaleString()} Return Leakage Loss`}>
                         <span className="w-1.5 h-1.5 rounded-full bg-rose-500 shrink-0"></span>
                         <span>৳{leakageRev >= 1000000 ? `${(leakageRev / 1000000).toFixed(2)}M` : `${Math.round(leakageRev / 1000)}k`}</span>
-                        <span className="text-[9px] text-slate-400 dark:text-slate-500 font-semibold">Loss</span>
+                        <span className="text-[11px] text-slate-600 dark:text-slate-400 font-semibold">Loss</span>
                       </span>
                     </div>
                   </div>
@@ -944,10 +949,10 @@ export function KpiOverview({
           })()}
 
           <div className="flex flex-wrap items-center justify-between gap-1 pt-2.5 border-t border-slate-100 dark:border-deepBlack-border text-xs min-w-0">
-            <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200/60 dark:border-emerald-800/40 text-emerald-700 dark:text-emerald-300 truncate">
+            <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200/60 dark:border-emerald-800/40 text-emerald-700 dark:text-emerald-300 truncate">
               Gross: ৳ {Math.round(s.grossRevenue).toLocaleString()}
             </span>
-            <span className="text-[10px] text-slate-400 dark:text-slate-500 group-hover:text-emerald-700 dark:group-hover:text-emerald-400 font-medium transition-colors shrink-0">
+            <span className="text-[11px] text-slate-600 dark:text-slate-400 group-hover:text-emerald-700 dark:group-hover:text-emerald-400 font-medium transition-colors shrink-0">
               Details →
             </span>
           </div>
@@ -970,7 +975,7 @@ export function KpiOverview({
           title="Click to view Unit Economics & Sales Calculation"
         >
           <div className="flex items-center justify-between mb-3">
-            <span className="text-[10px] text-slate-400 dark:text-slate-500 uppercase font-bold tracking-wider truncate">
+            <span className="text-[11px] text-slate-600 dark:text-slate-400 uppercase font-bold tracking-wider truncate">
               Contribution Margin
             </span>
             <div className="flex items-center gap-2 shrink-0">
@@ -1022,7 +1027,7 @@ export function KpiOverview({
                       >
                         ৳ {s.fullDeliveredOrders > 0 ? Math.round(netMarginAmount / s.fullDeliveredOrders).toLocaleString() : '0'}
                       </span>
-                      <span className="text-[10px] text-slate-400 dark:text-slate-500 shrink-0">/ kept</span>
+                      <span className="text-[11px] text-slate-600 dark:text-slate-400 shrink-0">/ kept</span>
                     </div>
                   </div>
 
@@ -1042,7 +1047,7 @@ export function KpiOverview({
                     />
 
                     {/* Number Rendering with Donut Chart with Semantic Labels */}
-                    <div className="kpi-donut-micro-metrics flex flex-col text-[10px] sm:text-[11px] font-black leading-tight shrink-0">
+                    <div className="kpi-donut-micro-metrics flex flex-col text-[11px] sm:text-[11px] font-black leading-tight shrink-0">
                       <span
                         className={`flex items-center gap-1 ${
                           actualGrossMarginPct < 0
@@ -1057,12 +1062,12 @@ export function KpiOverview({
                           }`}
                         ></span>
                         <span>{actualGrossMarginPct}%</span>
-                        <span className="text-[9px] text-slate-400 dark:text-slate-500 font-semibold">GM</span>
+                        <span className="text-[11px] text-slate-600 dark:text-slate-400 font-semibold">GM</span>
                       </span>
                       <span className="text-purple-700 dark:text-purple-400 flex items-center gap-1 mt-1" title={`${roasVal}x Return on Ad Spend`}>
                         <span className="w-1.5 h-1.5 rounded-full bg-purple-500 shrink-0"></span>
                         <span>{roasVal}x</span>
-                        <span className="text-[9px] text-slate-400 dark:text-slate-500 font-semibold">ROAS</span>
+                        <span className="text-[11px] text-slate-600 dark:text-slate-400 font-semibold">ROAS</span>
                       </span>
                     </div>
                   </div>
@@ -1071,12 +1076,12 @@ export function KpiOverview({
             );
           })()}
 
-          <div className="text-[10px] text-slate-500 dark:text-slate-400 pt-2.5 border-t border-slate-100 dark:border-deepBlack-border flex flex-wrap items-center justify-between gap-1 min-w-0">
+          <div className="text-[11px] text-slate-500 dark:text-slate-400 pt-2.5 border-t border-slate-100 dark:border-deepBlack-border flex flex-wrap items-center justify-between gap-1 min-w-0">
             <span className="truncate font-mono">
               COGS: ৳{Math.round(s.unitEconomics.actualCogs ?? s.unitEconomics.estimatedCogs ?? 0).toLocaleString()}
               {typeof s.unitEconomics.cogsRatioPercent === 'number' ? ` (${s.unitEconomics.cogsRatioPercent}%)` : ''}
             </span>
-            <span className="text-[10px] text-slate-400 dark:text-slate-500 group-hover:text-amber-700 dark:group-hover:text-amber-400 font-medium transition-colors shrink-0">
+            <span className="text-[11px] text-slate-600 dark:text-slate-400 group-hover:text-amber-700 dark:group-hover:text-amber-400 font-medium transition-colors shrink-0">
               Details →
             </span>
           </div>
@@ -1099,7 +1104,7 @@ export function KpiOverview({
           title="Click to view Pathao Courier Audit & manifests"
         >
           <div className="flex items-center justify-between mb-3">
-            <span className="text-[10px] text-slate-400 dark:text-slate-500 uppercase font-bold tracking-wider truncate">
+            <span className="text-[11px] text-slate-600 dark:text-slate-400 uppercase font-bold tracking-wider truncate">
               Courier Cost
             </span>
             <div className="flex items-center gap-2 shrink-0">
@@ -1129,7 +1134,7 @@ export function KpiOverview({
                       </div>
                       <div className="text-[11px] sm:text-xs font-semibold text-slate-500 dark:text-slate-400 mt-1 flex flex-wrap items-baseline gap-x-1.5 gap-y-0.5 min-w-0" title={`Dhaka (৳50): ${s.courierCost.collectedInsideCount} • Outside (৳90): ${s.courierCost.collectedOutsideCount}`}>
                         <span className="font-bold text-slate-700 dark:text-slate-200 truncate">৳ {netCost.toLocaleString()}</span>
-                        <span className="text-[10px] text-slate-400 dark:text-slate-500 shrink-0">net fee</span>
+                        <span className="text-[11px] text-slate-600 dark:text-slate-400 shrink-0">net fee</span>
                       </div>
                     </div>
 
@@ -1145,23 +1150,23 @@ export function KpiOverview({
                       />
 
                       {/* Number Rendering with Donut Chart with Semantic Labels */}
-                      <div className="kpi-donut-micro-metrics flex flex-col text-[10px] sm:text-[11px] font-black leading-tight shrink-0">
+                      <div className="kpi-donut-micro-metrics flex flex-col text-[11px] sm:text-[11px] font-black leading-tight shrink-0">
                         <span className="text-emerald-700 dark:text-emerald-400 flex items-center gap-1" title={`+৳ ${feeCollected.toLocaleString()} Delivery Fee Collected from Customers`}>
                           <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0"></span>
                           <span>৳{feeCollected.toLocaleString()}</span>
-                          <span className="text-[9px] text-slate-400 dark:text-slate-500 font-semibold">Fee</span>
+                          <span className="text-[11px] text-slate-600 dark:text-slate-400 font-semibold">Fee</span>
                         </span>
                         <span className="text-rose-600 dark:text-rose-400 flex items-center gap-1 mt-1" title={`৳ ${netCharge.toLocaleString()} Total Pathao Courier Charge`}>
                           <span className="w-1.5 h-1.5 rounded-full bg-rose-500 shrink-0"></span>
                           <span>৳{netCharge.toLocaleString()}</span>
-                          <span className="text-[9px] text-slate-400 dark:text-slate-500 font-semibold">Bill</span>
+                          <span className="text-[11px] text-slate-600 dark:text-slate-400 font-semibold">Bill</span>
                         </span>
                       </div>
                     </div>
                   </div>
                 </div>
 
-                <div className="text-[10px] text-slate-500 dark:text-slate-400 pt-2.5 border-t border-slate-100 dark:border-deepBlack-border flex flex-wrap items-center justify-between gap-1 min-w-0">
+                <div className="text-[11px] text-slate-500 dark:text-slate-400 pt-2.5 border-t border-slate-100 dark:border-deepBlack-border flex flex-wrap items-center justify-between gap-1 min-w-0">
                   <span className="truncate" title={`Fee: ${s.courierCost.collectedInsideCount} Dhaka (৳50) • ${s.courierCost.collectedOutsideCount} Outside (৳90)`}>
                     Dhaka: {s.courierCost.collectedInsideCount} • Out: {s.courierCost.collectedOutsideCount}
                   </span>
@@ -1191,7 +1196,7 @@ export function KpiOverview({
           title="Click to view Territory Performance"
         >
           <div className="flex items-center justify-between mb-3">
-            <span className="text-[10px] text-slate-400 dark:text-slate-500 uppercase font-bold tracking-wider truncate">
+            <span className="text-[11px] text-slate-600 dark:text-slate-400 uppercase font-bold tracking-wider truncate">
               Territory
             </span>
             <div className="flex items-center gap-2 shrink-0">
@@ -1236,24 +1241,24 @@ export function KpiOverview({
                     />
 
                     {/* Number Rendering with Semantic Labels */}
-                    <div className="kpi-donut-micro-metrics flex flex-col text-[10px] sm:text-[11px] font-black leading-tight shrink-0">
+                    <div className="kpi-donut-micro-metrics flex flex-col text-[11px] sm:text-[11px] font-black leading-tight shrink-0">
                       <span className="text-indigo-700 dark:text-indigo-400 flex items-center gap-1" title={`${Math.round(s.outsideOrders).toLocaleString()} Outside Dhaka`}>
                         <span className="w-1.5 h-1.5 rounded-full bg-indigo-600 shrink-0"></span>
                         <span>{Math.round(s.outsideOrders).toLocaleString()}</span>
-                        <span className="text-[9px] text-slate-400 dark:text-slate-500 font-semibold">Out</span>
+                        <span className="text-[11px] text-slate-600 dark:text-slate-400 font-semibold">Out</span>
                       </span>
                       <span className="text-amber-700 dark:text-amber-400 flex items-center gap-1 mt-1" title={`${Math.round(s.insideOrders).toLocaleString()} Inside Dhaka`}>
                         <span className="w-1.5 h-1.5 rounded-full bg-amber-400 shrink-0"></span>
                         <span>{Math.round(s.insideOrders).toLocaleString()}</span>
-                        <span className="text-[9px] text-slate-400 dark:text-slate-500 font-semibold">In</span>
+                        <span className="text-[11px] text-slate-600 dark:text-slate-400 font-semibold">In</span>
                       </span>
                     </div>
                   </div>
                 </div>
 
-                <div className="text-[10px] text-slate-500 dark:text-slate-400 pt-2.5 border-t border-slate-100 dark:border-deepBlack-border flex flex-wrap items-center justify-between gap-1 min-w-0">
+                <div className="text-[11px] text-slate-500 dark:text-slate-400 pt-2.5 border-t border-slate-100 dark:border-deepBlack-border flex flex-wrap items-center justify-between gap-1 min-w-0">
                   <span className="truncate">Outside: <strong className="text-indigo-700 dark:text-indigo-400 font-bold">{outsidePct}%</strong></span>
-                  <span className="text-slate-400 dark:text-slate-500 font-medium truncate">Inside: <strong className="text-amber-700 dark:text-amber-400 font-bold">{insidePct}%</strong></span>
+                  <span className="text-slate-600 dark:text-slate-400 font-medium truncate">Inside: <strong className="text-amber-700 dark:text-amber-400 font-bold">{insidePct}%</strong></span>
                 </div>
               </>
             );
@@ -1277,7 +1282,7 @@ export function KpiOverview({
           title="Click to view Status Matrix & Payment Breakdown"
         >
           <div className="flex items-center justify-between mb-3">
-            <span className="text-[10px] text-slate-400 dark:text-slate-500 uppercase font-bold tracking-wider truncate">
+            <span className="text-[11px] text-slate-600 dark:text-slate-400 uppercase font-bold tracking-wider truncate">
               Payment Ratio
             </span>
             <div className="flex items-center gap-2 shrink-0">
@@ -1313,24 +1318,24 @@ export function KpiOverview({
               />
 
               {/* Number Rendering with Semantic Labels */}
-              <div className="kpi-donut-micro-metrics flex flex-col text-[10px] sm:text-[11px] font-black leading-tight shrink-0">
+              <div className="kpi-donut-micro-metrics flex flex-col text-[11px] sm:text-[11px] font-black leading-tight shrink-0">
                 <span className="text-orange-600 dark:text-orange-400 flex items-center gap-1" title={`${paymentMetrics.codOrders.toLocaleString()} COD Orders`}>
                   <span className="w-1.5 h-1.5 rounded-full bg-orange-500 shrink-0"></span>
                   <span>{paymentMetrics.codOrders.toLocaleString()}</span>
-                  <span className="text-[9px] text-slate-400 dark:text-slate-500 font-semibold">COD</span>
+                  <span className="text-[11px] text-slate-600 dark:text-slate-400 font-semibold">COD</span>
                 </span>
                 <span className="text-sky-600 dark:text-sky-400 flex items-center gap-1 mt-1" title={`${paymentMetrics.onlineOrders.toLocaleString()} Online Prepaid Orders`}>
                   <span className="w-1.5 h-1.5 rounded-full bg-sky-500 shrink-0"></span>
                   <span>{paymentMetrics.onlineOrders.toLocaleString()}</span>
-                  <span className="text-[9px] text-slate-400 dark:text-slate-500 font-semibold">Paid</span>
+                  <span className="text-[11px] text-slate-600 dark:text-slate-400 font-semibold">Paid</span>
                 </span>
               </div>
             </div>
           </div>
 
-          <div className="text-[10px] text-slate-500 dark:text-slate-400 pt-2.5 border-t border-slate-100 dark:border-deepBlack-border flex flex-wrap items-center justify-between gap-1 min-w-0">
+          <div className="text-[11px] text-slate-500 dark:text-slate-400 pt-2.5 border-t border-slate-100 dark:border-deepBlack-border flex flex-wrap items-center justify-between gap-1 min-w-0">
             <span className="truncate">COD: <strong className="text-orange-600 dark:text-orange-400 font-bold">{paymentMetrics.codPct}%</strong></span>
-            <span className="text-slate-400 dark:text-slate-500 font-medium truncate">Online: <strong className="text-sky-600 dark:text-sky-400 font-bold">{paymentMetrics.onlinePct}%</strong></span>
+            <span className="text-slate-600 dark:text-slate-400 font-medium truncate">Online: <strong className="text-sky-600 dark:text-sky-400 font-bold">{paymentMetrics.onlinePct}%</strong></span>
           </div>
           <div className="absolute bottom-0 left-0 right-0 h-1 bg-orange-500"></div>
         </div>

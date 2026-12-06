@@ -64,7 +64,7 @@ export function ChannelComparisonBarChart({
             <h4 className="text-sm font-bold text-slate-900 dark:text-white font-headline">
               {title}
             </h4>
-            <p className="text-[11px] text-slate-400 dark:text-slate-500">
+            <p className="text-[11px] text-slate-600 dark:text-slate-400">
               Online E-Commerce vs Mirpur, Cumilla, Wari, and Sylhet Outlets
             </p>
           </div>
@@ -163,7 +163,7 @@ export function ChannelComparisonBarChart({
                   {ch.shortLabel}
                 </span>
                 <span
-                  className="px-1.5 py-0.5 rounded text-[10px] font-mono font-bold"
+                  className="px-1.5 py-0.5 rounded text-[11px] font-mono font-bold"
                   style={{
                     backgroundColor: `${ch.color}15`,
                     color: ch.color,
@@ -179,7 +179,7 @@ export function ChannelComparisonBarChart({
                   <>
                     {/* Revenue Bar */}
                     <div className="w-1/3 flex flex-col items-center h-full justify-end group">
-                      <span className="text-[9px] font-mono font-bold text-slate-500 mb-0.5 opacity-0 group-hover:opacity-100 transition-opacity">
+                      <span className="text-[11px] font-mono font-bold text-slate-500 mb-0.5 opacity-0 group-hover:opacity-100 transition-opacity">
                         ৳{Math.round(ch.revenue / 1000)}k
                       </span>
                       <div
@@ -191,7 +191,7 @@ export function ChannelComparisonBarChart({
 
                     {/* COGS Bar */}
                     <div className="w-1/3 flex flex-col items-center h-full justify-end group">
-                      <span className="text-[9px] font-mono font-bold text-slate-500 mb-0.5 opacity-0 group-hover:opacity-100 transition-opacity">
+                      <span className="text-[11px] font-mono font-bold text-slate-500 mb-0.5 opacity-0 group-hover:opacity-100 transition-opacity">
                         ৳{Math.round(ch.cogs / 1000)}k
                       </span>
                       <div
@@ -203,7 +203,7 @@ export function ChannelComparisonBarChart({
 
                     {/* Profit Bar */}
                     <div className="w-1/3 flex flex-col items-center h-full justify-end group">
-                      <span className="text-[9px] font-mono font-bold text-slate-500 mb-0.5 opacity-0 group-hover:opacity-100 transition-opacity">
+                      <span className="text-[11px] font-mono font-bold text-slate-500 mb-0.5 opacity-0 group-hover:opacity-100 transition-opacity">
                         ৳{Math.round(ch.profit / 1000)}k
                       </span>
                       <div
@@ -217,7 +217,7 @@ export function ChannelComparisonBarChart({
 
                 {metricMode === 'revenue' && (
                   <div className="w-full flex flex-col items-center h-full justify-end">
-                    <span className="text-[10px] font-mono font-bold text-sky-600 dark:text-sky-400 mb-1">
+                    <span className="text-[11px] font-mono font-bold text-sky-600 dark:text-sky-400 mb-1">
                       ৳{Math.round(ch.revenue).toLocaleString()}
                     </span>
                     <div
@@ -229,7 +229,7 @@ export function ChannelComparisonBarChart({
 
                 {metricMode === 'profit' && (
                   <div className="w-full flex flex-col items-center h-full justify-end">
-                    <span className="text-[10px] font-mono font-bold text-emerald-600 dark:text-emerald-400 mb-1">
+                    <span className="text-[11px] font-mono font-bold text-emerald-600 dark:text-emerald-400 mb-1">
                       ৳{Math.round(ch.profit).toLocaleString()}
                     </span>
                     <div
@@ -241,7 +241,7 @@ export function ChannelComparisonBarChart({
 
                 {metricMode === 'units' && (
                   <div className="w-full flex flex-col items-center h-full justify-end">
-                    <span className="text-[10px] font-mono font-bold text-primary mb-1">
+                    <span className="text-[11px] font-mono font-bold text-primary mb-1">
                       {ch.units.toLocaleString()} pcs
                     </span>
                     <div
@@ -254,7 +254,7 @@ export function ChannelComparisonBarChart({
 
               {/* Bottom Quick Card Footer */}
               <div className="pt-2 mt-2 border-t border-slate-200/60 dark:border-[#222222] flex items-center justify-between text-[11px]">
-                <span className="text-slate-400">Net Sales:</span>
+                <span className="text-slate-600 dark:text-slate-400">Net Sales:</span>
                 <span className="font-mono font-bold text-slate-800 dark:text-slate-200">
                   ৳{Math.round(ch.revenue).toLocaleString()}
                 </span>
@@ -281,7 +281,7 @@ export function ChannelComparisonBarChart({
             <span className="text-sky-600 dark:text-sky-400">
               Sales: ৳{Math.round(activeChannel.revenue).toLocaleString()}
             </span>
-            <span className="text-slate-400">
+            <span className="text-slate-600 dark:text-slate-400">
               COGS: ৳{Math.round(activeChannel.cogs).toLocaleString()}
             </span>
             <span className="text-emerald-600 dark:text-emerald-400">

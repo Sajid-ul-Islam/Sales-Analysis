@@ -138,11 +138,10 @@ export async function POST(req: Request) {
     });
   } catch (error: unknown) {
     console.error('Pathao sync error:', error);
-    const msg = error instanceof Error ? error.message : 'Failed to sync with Pathao';
     return NextResponse.json({
       success: false,
-      message: msg,
-      error: msg
-    });
+      message: 'Failed to sync with Pathao',
+      error: 'Failed to sync with Pathao'
+    }, { status: 500 });
   }
 }

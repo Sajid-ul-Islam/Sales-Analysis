@@ -22,6 +22,7 @@ import {
 
 import { DeenLogo, DeenLogoMark } from './DeenLogo';
 import { useAuth } from '@/context/AuthContext';
+import { tabIdToSlugPath } from '@/lib/viewRoutes';
 
 export interface SidebarProps {
   activeTab: string;
@@ -318,6 +319,17 @@ export function Sidebar({
     }
   };
 
+  const handleItemNavigate = (id: string, e?: React.MouseEvent) => {
+    if (e && (e.ctrlKey || e.metaKey || e.button === 1)) {
+      e.preventDefault();
+      if (typeof window !== 'undefined') {
+        window.open(tabIdToSlugPath(id), '_blank', 'noopener,noreferrer');
+      }
+      return;
+    }
+    handleItemClick(id);
+  };
+
   // Close mobile drawer on Escape key press
   useEffect(() => {
     if (!mobileOpen) return;
@@ -403,7 +415,10 @@ export function Sidebar({
                     <button
                       key={item.id}
                       type="button"
-                      onClick={() => handleItemClick(item.id)}
+                      onClick={(e) => handleItemNavigate(item.id, e)}
+                      onAuxClick={(e) => {
+                        if (e.button === 1) handleItemNavigate(item.id, e);
+                      }}
                       onMouseEnter={(e) => showTooltip(item.label, item.countBadge, e.currentTarget)}
                       onMouseLeave={hideTooltip}
                       onFocus={(e) => showTooltip(item.label, item.countBadge, e.currentTarget)}
@@ -433,7 +448,7 @@ export function Sidebar({
 
                       {/* Count badge pill */}
                       {item.countBadge !== undefined && item.countBadge > 0 && (
-                        <span className="absolute -top-1 -right-1 text-[9px] font-bold px-1.5 py-0.2 rounded-full min-w-[16px] text-center shadow-xs bg-rose-500 text-white leading-tight flex items-center justify-center">
+                        <span className="absolute -top-1 -right-1 text-[11px] font-bold px-1.5 py-0.5 rounded-full min-w-[16px] text-center shadow-xs bg-rose-500 text-white leading-tight flex items-center justify-center">
                           {item.countBadge > 99 ? '99+' : item.countBadge}
                         </span>
                       )}
@@ -478,7 +493,7 @@ export function Sidebar({
             <div className="absolute right-full top-1/2 -translate-y-1/2 border-4 border-transparent border-r-slate-900 dark:border-r-slate-800" />
             <span>{activeTooltip.label}</span>
             {activeTooltip.count !== undefined && activeTooltip.count > 0 && (
-              <span className="px-1.5 py-0.2 rounded-full text-[9px] font-bold bg-rose-500 text-white">
+              <span className="px-1.5 py-0.5 rounded-full text-[11px] font-bold bg-rose-500 text-white">
                 {activeTooltip.count}
               </span>
             )}
@@ -571,7 +586,10 @@ export function Sidebar({
                     <button
                       key={item.id}
                       type="button"
-                      onClick={() => handleItemClick(item.id)}
+                      onClick={(e) => handleItemNavigate(item.id, e)}
+                      onAuxClick={(e) => {
+                        if (e.button === 1) handleItemNavigate(item.id, e);
+                      }}
                       aria-current={isActive ? 'page' : undefined}
                       className={`w-full min-h-[44px] flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-medium transition-all text-left group relative focus:outline-none focus:ring-2 focus:ring-primary/40 ${
                         isActive
@@ -591,7 +609,7 @@ export function Sidebar({
                               ? 'text-primary dark:text-orange-400'
                               : item.highlight
                               ? 'text-amber-500 dark:text-amber-400'
-                              : 'text-slate-400 dark:text-slate-500 group-hover:text-slate-600 dark:group-hover:text-slate-300'
+                              : 'text-slate-600 dark:text-slate-400 group-hover:text-slate-600 dark:group-hover:text-slate-300'
                           }`}
                         />
                         <span className="truncate">{item.label}</span>
@@ -790,7 +808,7 @@ export function Sidebar({
                     <span className="text-sm font-semibold text-slate-900 dark:text-slate-100 truncate">
                       {user?.displayName || 'Operations Admin'}
                     </span>
-                    <span className="text-xs text-slate-400 dark:text-slate-500 truncate">
+                    <span className="text-xs text-slate-600 dark:text-slate-400 truncate">
                       {user?.displayName === 'Sajid Islam' || user?.displayName?.includes('Director') ? '👑 Executive Director' : (user?.role === 'admin' ) ? '👑 Operations Admin' : user?.outletName ? `🏬 ${user.outletName}` : 'Operations Staff'}
                     </span>
                   </div>

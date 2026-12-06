@@ -58,10 +58,9 @@ export async function POST(req: Request) {
     return jsonWithEdgeCache(payload, 'CUSTOMER_RATING', { req });
   } catch (error: unknown) {
     console.error('Customer rating API error:', error);
-    const msg = error instanceof Error ? error.message : 'Failed to retrieve customer ratings';
     return NextResponse.json({
       success: false,
-      message: msg,
+      message: 'Failed to retrieve customer ratings',
       ratings: {},
     }, { status: 500 });
   }
@@ -93,10 +92,10 @@ export async function GET(req: Request) {
       rating,
     }, 'CUSTOMER_RATING', { req });
   } catch (error: unknown) {
-    const msg = error instanceof Error ? error.message : 'Failed to retrieve customer rating';
+    console.error('Customer rating GET API error:', error);
     return NextResponse.json({
       success: false,
-      message: msg,
+      message: 'Failed to retrieve customer rating',
     }, { status: 500 });
   }
 }

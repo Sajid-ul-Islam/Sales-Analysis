@@ -76,7 +76,7 @@ export function WebhookHubSection() {
           <div>
             <h3 className="text-base font-bold text-white flex items-center gap-2">
               <span>Real-Time Webhook Hub & Ingest Engine</span>
-              <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-950/60 text-emerald-400 border border-emerald-800/60">
+              <span className="px-2 py-0.5 rounded text-[11px] font-bold bg-emerald-950/60 text-emerald-400 border border-emerald-800/60">
                 Push Ingest Active
               </span>
             </h3>
@@ -99,7 +99,7 @@ export function WebhookHubSection() {
       {pingStatus && (
         <div className="mb-5 p-3 rounded-xl bg-neutral-900 border border-neutral-800 text-xs font-mono animate-fadeIn flex items-center justify-between">
           <span>{pingStatus}</span>
-          <span className="text-[10px] text-neutral-500">Live test</span>
+          <span className="text-[11px] text-neutral-500">Live test</span>
         </div>
       )}
 
@@ -111,7 +111,7 @@ export function WebhookHubSection() {
             <span className="text-xs font-bold text-white flex items-center gap-1.5">
               <span>WooCommerce Webhook Delivery URL</span>
             </span>
-            <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-neutral-900 text-neutral-400 border border-neutral-800">
+            <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-neutral-900 text-neutral-400 border border-neutral-800">
               order.created & order.updated
             </span>
           </div>
@@ -138,7 +138,7 @@ export function WebhookHubSection() {
             <span className="text-xs font-bold text-white flex items-center gap-1.5">
               <span>Pathao Courier Webhook URL</span>
             </span>
-            <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-neutral-900 text-neutral-400 border border-neutral-800">
+            <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-neutral-900 text-neutral-400 border border-neutral-800">
               delivery status updates
             </span>
           </div>

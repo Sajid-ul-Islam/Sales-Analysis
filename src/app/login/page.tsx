@@ -21,7 +21,8 @@ import {
 function LoginForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const redirectUrl = searchParams.get('redirect') || '/';
+  const rawRedirect = searchParams.get('redirect') || '/';
+  const redirectUrl = /^\/(?!\/)/.test(rawRedirect) ? rawRedirect : '/';
 
   const { loginWithPasscode, loginWithWooCommerce } = useAuth();
 
@@ -178,7 +179,7 @@ function LoginForm() {
                 WordPress Username or Email
               </label>
               <div className="relative">
-                <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
+                <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-600 dark:text-slate-400">
                   <User className="w-4 h-4" />
                 </div>
                 <input
@@ -199,7 +200,7 @@ function LoginForm() {
                 Password
               </label>
               <div className="relative">
-                <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
+                <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-600 dark:text-slate-400">
                   <Lock className="w-4 h-4" />
                 </div>
                 <input
@@ -215,7 +216,7 @@ function LoginForm() {
                 <button
                   type="button"
                   onClick={() => setShowWcPassword(!showWcPassword)}
-                  className="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
+                  className="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-600 dark:text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
                 >
                   {showWcPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                 </button>
@@ -262,7 +263,7 @@ function LoginForm() {
                 Admin Passcode or PIN
               </label>
               <div className="relative">
-                <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
+                <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-600 dark:text-slate-400">
                   <KeyRound className="w-4 h-4" />
                 </div>
                 <input
@@ -279,7 +280,7 @@ function LoginForm() {
                 <button
                   type="button"
                   onClick={() => setShowPasscode(!showPasscode)}
-                  className="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
+                  className="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-600 dark:text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
                 >
                   {showPasscode ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                 </button>
@@ -308,7 +309,7 @@ function LoginForm() {
       </div>
 
       {/* Footer Info */}
-      <div className="text-center mt-6 text-[11px] text-slate-400 dark:text-slate-500">
+      <div className="text-center mt-6 text-[11px] text-slate-600 dark:text-slate-400">
         <p>DEEN Commerce • Sales & Growth • Encrypted HMAC-SHA256 Sessions</p>
       </div>
     </div>

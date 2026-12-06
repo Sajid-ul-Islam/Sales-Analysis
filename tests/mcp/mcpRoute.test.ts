@@ -1,5 +1,6 @@
 import { describe, it, expect, beforeEach, afterEach } from 'vitest';
-import { GET, POST, OPTIONS, createMcpServer } from '@/app/api/mcp/route';
+import { GET, POST, OPTIONS } from '@/app/api/mcp/route';
+import { createMcpServer } from '@/lib/mcpServer';
 
 describe('WebMCP App Router API Route (/api/mcp)', () => {
   const originalEnv = process.env.MCP_SECRET;

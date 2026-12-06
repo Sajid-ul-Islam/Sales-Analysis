@@ -66,7 +66,7 @@ export function ChannelContributionDonutChart({
             <h4 className="text-sm font-bold text-slate-900 dark:text-white font-headline">
               {title}
             </h4>
-            <p className="text-[11px] text-slate-400 dark:text-slate-500">
+            <p className="text-[11px] text-slate-600 dark:text-slate-400">
               {metricMode === 'revenue' ? 'Sales Revenue Contribution (BDT)' : 'Volume Contribution (Units Sold)'}
             </p>
           </div>
@@ -103,7 +103,7 @@ export function ChannelContributionDonutChart({
       <div className="flex flex-col sm:flex-row items-center justify-between gap-6">
         {/* SVG Donut */}
         <div className="relative w-44 h-44 shrink-0 flex items-center justify-center">
-          <svg className="w-full h-full -rotate-90 transform" viewBox="0 0 160 160">
+          <svg width="160" height="160" className="w-full h-full shrink-0 -rotate-90 transform" viewBox="0 0 160 160">
             <circle
               cx="80"
               cy="80"
@@ -137,13 +137,13 @@ export function ChannelContributionDonutChart({
 
           {/* Center Callout */}
           <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none text-center p-2">
-            <span className="text-[10px] uppercase font-bold tracking-wider text-slate-400">
+            <span className="text-[11px] uppercase font-bold tracking-wider text-slate-600 dark:text-slate-400">
               {activeSlice ? activeSlice.shortLabel : 'Total'}
             </span>
             <span className="text-base font-extrabold font-mono text-slate-900 dark:text-white">
               {activeSlice ? `${(activeSlice.share * 100).toFixed(1)}%` : '100%'}
             </span>
-            <span className="text-[10px] font-mono text-slate-500 dark:text-slate-400">
+            <span className="text-[11px] font-mono text-slate-500 dark:text-slate-400">
               {activeSlice
                 ? metricMode === 'revenue'
                   ? `৳${Math.round(activeSlice.val).toLocaleString()}`
@@ -184,7 +184,7 @@ export function ChannelContributionDonutChart({
                       ? `৳${Math.round(slice.val).toLocaleString()}`
                       : `${slice.val.toLocaleString()} pcs`}
                   </span>
-                  <span className="text-[11px] font-mono font-bold text-slate-400 w-12 text-right">
+                  <span className="text-[11px] font-mono font-bold text-slate-600 dark:text-slate-400 w-12 text-right">
                     {(slice.share * 100).toFixed(1)}%
                   </span>
                 </div>

@@ -324,7 +324,7 @@ export function StockAnalyticsCharts({
             {/* Donut Chart & Center Stats */}
             <div className="flex flex-col sm:flex-row items-center justify-center gap-6 py-4">
               <div className="relative w-36 h-36 shrink-0 flex items-center justify-center">
-                <svg viewBox="0 0 42 42" className="w-full h-full transform -rotate-90">
+                <svg width="42" height="42" viewBox="0 0 42 42" className="w-full h-full shrink-0 transform -rotate-90">
                   <circle
                     cx="21"
                     cy="21"
@@ -360,7 +360,7 @@ export function StockAnalyticsCharts({
 
                 {/* Donut Center Info */}
                 <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none text-center px-2">
-                  <span className="text-[10px] uppercase font-semibold text-slate-400 dark:text-slate-500">
+                  <span className="text-[11px] uppercase font-semibold text-slate-600 dark:text-slate-400">
                     {hoveredNodeId
                       ? locationBreakdown.segments.find((s) => s.id === hoveredNodeId)?.label
                       : 'All Nodes'}
@@ -370,7 +370,7 @@ export function StockAnalyticsCharts({
                       ? `${locationBreakdown.segments.find((s) => s.id === hoveredNodeId)?.percentage.toFixed(1)}%`
                       : '100%'}
                   </span>
-                  <span className="text-[10px] text-slate-500 dark:text-slate-400">
+                  <span className="text-[11px] text-slate-500 dark:text-slate-400">
                     {hoveredNodeId
                       ? metricMode === 'UNITS'
                         ? `${locationBreakdown.segments.find((s) => s.id === hoveredNodeId)?.units.toLocaleString()} pcs`
@@ -389,7 +389,16 @@ export function StockAnalyticsCharts({
                   return (
                     <div
                       key={node.id}
+                      role="button"
+                      tabIndex={0}
+                      aria-pressed={isSelected}
                       onClick={() => onSelectLocation(isSelected ? 'ALL' : node.id)}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                          e.preventDefault();
+                          onSelectLocation(isSelected ? 'ALL' : node.id);
+                        }
+                      }}
                       onMouseEnter={() => setHoveredNodeId(node.id)}
                       onMouseLeave={() => setHoveredNodeId(null)}
                       className={`flex items-center justify-between p-1.5 px-2.5 rounded-lg text-xs transition-all cursor-pointer border ${
@@ -416,7 +425,7 @@ export function StockAnalyticsCharts({
                             ? `${node.units.toLocaleString()} pcs`
                             : `৳${Math.round(node.value / 1000).toLocaleString()}k`}
                         </span>
-                        <span className="text-[10px] font-bold text-slate-400 dark:text-slate-500 w-10 text-right">
+                        <span className="text-[11px] font-bold text-slate-600 dark:text-slate-400 w-10 text-right">
                           {node.percentage.toFixed(1)}%
                         </span>
                       </div>
@@ -458,7 +467,7 @@ export function StockAnalyticsCharts({
                     : 'Category Stock Volume & Valuation'}
                 </h3>
                 {selectedCategory !== 'ALL' && distributionTab === 'SIZE' && (
-                  <span className="text-[10px] px-2 py-0.5 rounded-full bg-blue-50 dark:bg-blue-950 text-blue-600 dark:text-blue-400 border border-blue-200 dark:border-blue-800">
+                  <span className="text-[11px] px-2 py-0.5 rounded-full bg-blue-50 dark:bg-blue-950 text-blue-600 dark:text-blue-400 border border-blue-200 dark:border-blue-800">
                     {selectedCategory}
                   </span>
                 )}
@@ -509,7 +518,16 @@ export function StockAnalyticsCharts({
                     return (
                       <div
                         key={s.size}
+                        role="button"
+                        tabIndex={0}
+                        aria-pressed={isSelected}
                         onClick={() => onSelectSize(isSelected ? 'ALL' : s.size)}
+                        onKeyDown={(e) => {
+                          if (e.key === 'Enter' || e.key === ' ') {
+                            e.preventDefault();
+                            onSelectSize(isSelected ? 'ALL' : s.size);
+                          }
+                        }}
                         className={`group p-2.5 rounded-xl border flex flex-col justify-between transition-all cursor-pointer ${
                           isSelected
                             ? 'bg-blue-50/90 dark:bg-blue-950/40 border-blue-400 dark:border-blue-700 ring-2 ring-blue-500 shadow-2xs'
@@ -527,7 +545,7 @@ export function StockAnalyticsCharts({
                           >
                             {s.size}
                           </span>
-                          <span className="text-[10px] text-slate-400 dark:text-slate-500 font-mono">
+                          <span className="text-[11px] text-slate-600 dark:text-slate-400 font-mono">
                             {s.skuCount} skus
                           </span>
                         </div>
@@ -552,7 +570,7 @@ export function StockAnalyticsCharts({
                               : `৳${Math.round(s.value / 1000)}k`}
                           </div>
                           <div
-                            className={`text-[9px] font-semibold mt-0.5 ${
+                            className={`text-[11px] font-semibold mt-0.5 ${
                               s.stockoutRate > 25
                                 ? 'text-rose-600 dark:text-rose-400'
                                 : s.stockoutRate > 10
@@ -595,7 +613,16 @@ export function StockAnalyticsCharts({
                   return (
                     <div
                       key={c.category}
+                      role="button"
+                      tabIndex={0}
+                      aria-pressed={isSelected}
                       onClick={() => onSelectCategory(isSelected ? 'ALL' : c.category)}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                          e.preventDefault();
+                          onSelectCategory(isSelected ? 'ALL' : c.category);
+                        }
+                      }}
                       className={`group p-2 rounded-xl border transition-all cursor-pointer ${
                         isSelected
                           ? 'bg-blue-50/70 dark:bg-blue-950/30 border-blue-300 dark:border-blue-800 shadow-2xs'
@@ -611,7 +638,7 @@ export function StockAnalyticsCharts({
                           <span className="font-semibold text-slate-900 dark:text-white">
                             {c.category}
                           </span>
-                          <span className="text-[10px] text-slate-500 dark:text-slate-400">
+                          <span className="text-[11px] text-slate-500 dark:text-slate-400">
                             ({c.skuCount} SKUs)
                           </span>
                         </div>
@@ -622,7 +649,7 @@ export function StockAnalyticsCharts({
                               ? `${c.units.toLocaleString()} pcs`
                               : `৳${c.value.toLocaleString()}`}
                           </span>
-                          <span className="text-[10px] text-slate-500 dark:text-slate-400 font-mono">
+                          <span className="text-[11px] text-slate-500 dark:text-slate-400 font-mono">
                             {metricMode === 'UNITS'
                               ? `৳${Math.round(c.value / 1000)}k`
                               : `${c.units.toLocaleString()} pcs`}
@@ -719,7 +746,16 @@ export function StockAnalyticsCharts({
                   return (
                     <div
                       key={item.status}
+                      role="button"
+                      tabIndex={0}
+                      aria-pressed={isSelected}
                       onClick={() => onSelectStatus(isSelected ? 'ALL' : item.status)}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                          e.preventDefault();
+                          onSelectStatus(isSelected ? 'ALL' : item.status);
+                        }
+                      }}
                       className={`p-3 rounded-xl border text-center transition-all cursor-pointer ${
                         isSelected
                           ? 'ring-2 ring-blue-500 bg-blue-50/50 dark:bg-blue-950/30'
@@ -728,7 +764,7 @@ export function StockAnalyticsCharts({
                     >
                       <div className="text-lg font-bold font-mono">{item.count}</div>
                       <div className="text-[11px] font-semibold mt-0.5">{item.label}</div>
-                      <div className="text-[10px] opacity-80 mt-0.5">{item.pct.toFixed(1)}% of SKUs</div>
+                      <div className="text-[11px] opacity-80 mt-0.5">{item.pct.toFixed(1)}% of SKUs</div>
                     </div>
                   );
                 })}
@@ -774,7 +810,7 @@ export function StockAnalyticsCharts({
                     <XCircle className="w-3.5 h-3.5 text-rose-600" />
                     <span>Urgent Replenish</span>
                   </div>
-                  <span className="text-[10px] font-normal">Fast Velocity</span>
+                  <span className="text-[11px] font-normal">Fast Velocity</span>
                 </div>
 
                 <div className="space-y-1.5">
@@ -790,12 +826,12 @@ export function StockAnalyticsCharts({
                       >
                         <div className="truncate max-w-[120px] font-medium text-slate-800 dark:text-slate-200">
                           {item.productTitle}
-                          <span className="ml-1 text-[10px] font-bold text-slate-500">
+                          <span className="ml-1 text-[11px] font-bold text-slate-500">
                             ({item.size})
                           </span>
                         </div>
                         <div className="flex items-center gap-1.5 shrink-0">
-                          <span className="text-[10px] text-slate-400 font-mono">
+                          <span className="text-[11px] text-slate-600 dark:text-slate-400 font-mono">
                             {item.recentSalesVelocity} sold
                           </span>
                           <span className="font-bold text-rose-600 dark:text-rose-400 font-mono">
@@ -815,7 +851,7 @@ export function StockAnalyticsCharts({
                     <CheckCircle2 className="w-3.5 h-3.5 text-blue-600" />
                     <span>Highest Stock</span>
                   </div>
-                  <span className="text-[10px] font-normal">Surplus Units</span>
+                  <span className="text-[11px] font-normal">Surplus Units</span>
                 </div>
 
                 <div className="space-y-1.5">
@@ -826,12 +862,12 @@ export function StockAnalyticsCharts({
                     >
                       <div className="truncate max-w-[120px] font-medium text-slate-800 dark:text-slate-200">
                         {item.productTitle}
-                        <span className="ml-1 text-[10px] font-bold text-slate-500">
+                        <span className="ml-1 text-[11px] font-bold text-slate-500">
                           ({item.size})
                         </span>
                       </div>
                       <div className="flex items-center gap-1.5 shrink-0">
-                        <span className="text-[10px] text-slate-400 font-mono">
+                        <span className="text-[11px] text-slate-600 dark:text-slate-400 font-mono">
                           ৳{Math.round(item.retailValuation / 1000)}k
                         </span>
                         <span className="font-bold text-blue-600 dark:text-blue-400 font-mono">

@@ -138,12 +138,12 @@ export async function POST(req: Request) {
       timestamp: new Date().toISOString(),
     });
   } catch (err: unknown) {
-    const message = err instanceof Error ? err.message : 'Unknown internal error';
+    console.error('[PathaoWebhook] Processing error:', err);
     return NextResponse.json(
       {
         success: false,
         statusCode: 500,
-        message: `Internal webhook processing error: ${message}`,
+        message: 'Internal webhook processing error',
       },
       { status: 500 }
     );

@@ -1,9 +1,9 @@
 import { NextResponse } from 'next/server';
 import fs from 'fs';
-import path from 'path';
 import { fetchWooCommerceCogsMap, WcCogsData } from '@/lib/woocommerceClient';
 import { validateApiRequest } from '@/lib/auth/apiAuth';
 import { checkRateLimit } from '@/lib/auth/rateLimiter';
+import { resolveDataFilePath, resolveWritableDataFilePath } from '@/lib/server/dataDir';
 
 export const dynamic = 'force-dynamic';
 export const maxDuration = 300; // Allow sufficient time for variation sweeps
@@ -19,7 +19,7 @@ function getCachedCogsData(): WcCogsData | null {
   }
 
   try {
-    const filePath = path.join(process.cwd(), 'src', 'data', 'wc-sku-cogs.json');
+    const filePath = resolveDataFilePath('wc-sku-cogs.json');
     if (fs.existsSync(filePath)) {
       const raw = fs.readFileSync(filePath, 'utf-8');
       memoryCache = JSON.parse(raw) as WcCogsData;
@@ -36,8 +36,9 @@ function getCachedCogsData(): WcCogsData | null {
 function persistCogsData(data: WcCogsData): void {
   memoryCache = data;
   lastCacheRead = Date.now();
+  if (process.env.VITEST === 'true' || process.env.NODE_ENV === 'test') return;
   try {
-    const filePath = path.join(process.cwd(), 'src', 'data', 'wc-sku-cogs.json');
+    const filePath = resolveWritableDataFilePath('wc-sku-cogs.json');
     fs.writeFileSync(filePath, JSON.stringify(data, null, 2), 'utf-8');
   } catch (err: unknown) {
     const msg = err instanceof Error ? err.message : String(err);
@@ -78,12 +79,12 @@ export async function GET(req: Request) {
       data: cached,
     });
   } catch (err: unknown) {
-    const msg = err instanceof Error ? err.message : 'Internal server error while fetching COGS map.';
+    console.error('[API /api/sync/woocommerce/cogs GET] Error:', err);
     return NextResponse.json(
       {
         success: false,
         statusCode: 500,
-        message: msg,
+        message: 'Internal server error while fetching COGS map.',
       },
       { status: 500 }
     );
@@ -134,12 +135,12 @@ export async function POST(req: Request) {
       data: freshData,
     });
   } catch (err: unknown) {
-    const msg = err instanceof Error ? err.message : 'Failed to sync COGS from WooCommerce REST API.';
+    console.error('[API /api/sync/woocommerce/cogs POST] Error:', err);
     return NextResponse.json(
       {
         success: false,
         statusCode: 500,
-        message: msg,
+        message: 'Failed to sync COGS from WooCommerce REST API.',
       },
       { status: 500 }
     );

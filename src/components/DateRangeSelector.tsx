@@ -471,7 +471,7 @@ export function DateRangeSelector({
           </span>
           {activeCount !== undefined && (
             <span
-              className={`px-1.5 py-0.2 rounded-md text-[10px] font-mono font-bold shrink-0 ${
+              className={`px-1.5 py-0.5 rounded-md text-[11px] font-mono font-bold shrink-0 ${
                 isNonDefault
                   ? 'bg-primary text-white'
                   : 'bg-slate-100 dark:bg-[#1A1A1A] text-slate-600 dark:text-slate-300 border border-slate-200/80 dark:border-[#222222]'
@@ -503,7 +503,7 @@ export function DateRangeSelector({
             </span>
           ) : (
             <ChevronDown
-              className={`w-3.5 h-3.5 text-slate-400 transition-transform duration-200 ${
+              className={`w-3.5 h-3.5 text-slate-600 dark:text-slate-400 transition-transform duration-200 ${
                 isOpen ? 'rotate-180 text-primary' : ''
               }`}
             />
@@ -530,7 +530,7 @@ export function DateRangeSelector({
                 <h4 className="text-xs font-bold text-slate-900 dark:text-white font-headline flex items-center gap-1.5">
                   <span>Date Range & Period Scope</span>
                 </h4>
-                <p className="text-[10px] text-slate-400 dark:text-slate-500">
+                <p className="text-[11px] text-slate-600 dark:text-slate-400">
                   {subLabel || 'Select standard preset or interactively click dates on the calendar'}
                 </p>
               </div>
@@ -551,7 +551,7 @@ export function DateRangeSelector({
               <button
                 type="button"
                 onClick={() => setIsOpen(false)}
-                className="w-7 h-7 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-200/60 dark:hover:bg-white/10 flex items-center justify-center transition-colors cursor-pointer"
+                className="w-7 h-7 rounded-lg text-slate-600 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-200/60 dark:hover:bg-white/10 flex items-center justify-center transition-colors cursor-pointer"
                 aria-label="Close"
               >
                 <X className="w-4 h-4" />
@@ -593,7 +593,7 @@ export function DateRangeSelector({
                 mobileTab === 'calendar' ? 'hidden sm:block' : 'block'
               }`}
             >
-              <div className="text-[9px] font-black uppercase tracking-wider text-slate-400 dark:text-slate-500 px-2 select-none">
+              <div className="text-[11px] font-black uppercase tracking-wider text-slate-600 dark:text-slate-400 px-2 select-none">
                 Quick Presets
               </div>
               <div className="space-y-0.5">
@@ -621,7 +621,7 @@ export function DateRangeSelector({
                         <span className="truncate">{opt.label}</span>
                         {opt.isDefault && (
                           <span
-                            className={`text-[8px] font-bold px-1 rounded uppercase ${
+                            className={`text-[11px] font-bold px-1 rounded uppercase ${
                               isSelected ? 'bg-white/20 text-white' : 'bg-orange-100 dark:bg-orange-950 text-primary'
                             }`}
                           >
@@ -632,8 +632,8 @@ export function DateRangeSelector({
 
                       {count !== undefined && (
                         <span
-                          className={`text-[10px] font-mono px-1 rounded shrink-0 ${
-                            isSelected ? 'text-white/80' : 'text-slate-400'
+                          className={`text-[11px] font-mono px-1 rounded shrink-0 ${
+                            isSelected ? 'text-white/80' : 'text-slate-600 dark:text-slate-400'
                           }`}
                         >
                           {count.toLocaleString()}
@@ -647,9 +647,9 @@ export function DateRangeSelector({
               {/* 1-Click Selectable Calendar Months from Dataset */}
               {availableMonths && availableMonths.length > 0 && (
                 <div className="pt-2 mt-2 border-t border-slate-200/60 dark:border-[#1F1F1F]">
-                  <div className="text-[9px] font-black uppercase tracking-wider text-slate-400 dark:text-slate-500 px-2 py-1 select-none flex items-center justify-between">
+                  <div className="text-[11px] font-black uppercase tracking-wider text-slate-600 dark:text-slate-400 px-2 py-1 select-none flex items-center justify-between">
                     <span>Dataset Months</span>
-                    <span className="text-[8px] font-mono font-bold text-slate-400">{availableMonths.length}</span>
+                    <span className="text-[11px] font-mono font-bold text-slate-600 dark:text-slate-400">{availableMonths.length}</span>
                   </div>
                   <div className="space-y-0.5">
                     {availableMonths.slice(0, 5).map((m) => {
@@ -676,7 +676,7 @@ export function DateRangeSelector({
                             )}
                             <span className="truncate">{m.label}</span>
                           </div>
-                          <span className={`text-[10px] font-mono px-1 rounded shrink-0 ${isMonthActive ? 'text-white/80' : 'text-slate-400'}`}>
+                          <span className={`text-[11px] font-mono px-1 rounded shrink-0 ${isMonthActive ? 'text-white/80' : 'text-slate-600 dark:text-slate-400'}`}>
                             {m.orderCount.toLocaleString()}
                           </span>
                         </button>
@@ -765,7 +765,7 @@ export function DateRangeSelector({
                       <button
                         type="button"
                         onClick={handleSetOctober2026}
-                        className="px-2 py-1 text-[10px] font-bold text-primary bg-orange-50 dark:bg-orange-950/40 hover:bg-orange-100 dark:hover:bg-orange-900/60 border border-orange-200/60 dark:border-orange-800/60 rounded-lg transition-colors cursor-pointer shrink-0"
+                        className="px-2 py-1 text-[11px] font-bold text-primary bg-orange-50 dark:bg-orange-950/40 hover:bg-orange-100 dark:hover:bg-orange-900/60 border border-orange-200/60 dark:border-orange-800/60 rounded-lg transition-colors cursor-pointer shrink-0"
                         title="Jump to October 2026"
                       >
                         Oct 2026
@@ -779,8 +779,8 @@ export function DateRangeSelector({
                   {DAY_NAMES.map((d, i) => (
                     <div
                       key={d}
-                      className={`text-[10px] font-bold uppercase tracking-wider py-1 ${
-                        i === 0 || i === 6 ? 'text-orange-500/80' : 'text-slate-400 dark:text-slate-500'
+                      className={`text-[11px] font-bold uppercase tracking-wider py-1 ${
+                        i === 0 || i === 6 ? 'text-orange-500/80' : 'text-slate-600 dark:text-slate-400'
                       }`}
                     >
                       {d}
@@ -851,7 +851,7 @@ export function DateRangeSelector({
                     </span>
                   </div>
                   {daysCount > 0 && (
-                    <span className="px-2 py-0.5 rounded-md text-[10px] font-mono font-bold bg-primary/10 text-primary border border-primary/20 shrink-0">
+                    <span className="px-2 py-0.5 rounded-md text-[11px] font-mono font-bold bg-primary/10 text-primary border border-primary/20 shrink-0">
                       {daysCount} {daysCount === 1 ? 'day' : 'days'}
                     </span>
                   )}
@@ -859,48 +859,48 @@ export function DateRangeSelector({
 
                 {/* Quick Preset Chips */}
                 <div className="flex items-center gap-1.5 flex-wrap pt-0.5">
-                  <span className="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider mr-0.5">
+                  <span className="text-[11px] font-bold text-slate-600 dark:text-slate-400 uppercase tracking-wider mr-0.5">
                     Quick:
                   </span>
                   <button
                     type="button"
                     onClick={() => handleQuickChip(7)}
-                    className="px-2 py-0.5 rounded-md text-[10px] font-bold bg-slate-100 dark:bg-[#1A1A1A] hover:bg-slate-200 dark:hover:bg-[#252525] text-slate-700 dark:text-slate-300 transition-colors cursor-pointer border border-slate-200/60 dark:border-[#2A2A2A]"
+                    className="px-2 py-0.5 rounded-md text-[11px] font-bold bg-slate-100 dark:bg-[#1A1A1A] hover:bg-slate-200 dark:hover:bg-[#252525] text-slate-700 dark:text-slate-300 transition-colors cursor-pointer border border-slate-200/60 dark:border-[#2A2A2A]"
                   >
                     Last 7D
                   </button>
                   <button
                     type="button"
                     onClick={() => handleQuickChip(14)}
-                    className="px-2 py-0.5 rounded-md text-[10px] font-bold bg-slate-100 dark:bg-[#1A1A1A] hover:bg-slate-200 dark:hover:bg-[#252525] text-slate-700 dark:text-slate-300 transition-colors cursor-pointer border border-slate-200/60 dark:border-[#2A2A2A]"
+                    className="px-2 py-0.5 rounded-md text-[11px] font-bold bg-slate-100 dark:bg-[#1A1A1A] hover:bg-slate-200 dark:hover:bg-[#252525] text-slate-700 dark:text-slate-300 transition-colors cursor-pointer border border-slate-200/60 dark:border-[#2A2A2A]"
                   >
                     Last 14D
                   </button>
                   <button
                     type="button"
                     onClick={() => handleQuickChip(30)}
-                    className="px-2 py-0.5 rounded-md text-[10px] font-bold bg-slate-100 dark:bg-[#1A1A1A] hover:bg-slate-200 dark:hover:bg-[#252525] text-slate-700 dark:text-slate-300 transition-colors cursor-pointer border border-slate-200/60 dark:border-[#2A2A2A]"
+                    className="px-2 py-0.5 rounded-md text-[11px] font-bold bg-slate-100 dark:bg-[#1A1A1A] hover:bg-slate-200 dark:hover:bg-[#252525] text-slate-700 dark:text-slate-300 transition-colors cursor-pointer border border-slate-200/60 dark:border-[#2A2A2A]"
                   >
                     Last 30D
                   </button>
                   <button
                     type="button"
                     onClick={handleSetCurrentMonth}
-                    className="px-2 py-0.5 rounded-md text-[10px] font-bold bg-slate-100 dark:bg-[#1A1A1A] hover:bg-slate-200 dark:hover:bg-[#252525] text-slate-700 dark:text-slate-300 transition-colors cursor-pointer border border-slate-200/60 dark:border-[#2A2A2A]"
+                    className="px-2 py-0.5 rounded-md text-[11px] font-bold bg-slate-100 dark:bg-[#1A1A1A] hover:bg-slate-200 dark:hover:bg-[#252525] text-slate-700 dark:text-slate-300 transition-colors cursor-pointer border border-slate-200/60 dark:border-[#2A2A2A]"
                   >
                     This Month
                   </button>
                   <button
                     type="button"
                     onClick={handleSetPreviousMonth}
-                    className="px-2 py-0.5 rounded-md text-[10px] font-bold bg-slate-100 dark:bg-[#1A1A1A] hover:bg-slate-200 dark:hover:bg-[#252525] text-slate-700 dark:text-slate-300 transition-colors cursor-pointer border border-slate-200/60 dark:border-[#2A2A2A]"
+                    className="px-2 py-0.5 rounded-md text-[11px] font-bold bg-slate-100 dark:bg-[#1A1A1A] hover:bg-slate-200 dark:hover:bg-[#252525] text-slate-700 dark:text-slate-300 transition-colors cursor-pointer border border-slate-200/60 dark:border-[#2A2A2A]"
                   >
                     Last Month
                   </button>
                   <button
                     type="button"
                     onClick={handleSetOctober2026}
-                    className="px-2 py-0.5 rounded-md text-[10px] font-bold bg-orange-50 dark:bg-orange-950/40 hover:bg-orange-100 dark:hover:bg-orange-900/60 text-primary transition-colors cursor-pointer border border-orange-200/60 dark:border-orange-800/60"
+                    className="px-2 py-0.5 rounded-md text-[11px] font-bold bg-orange-50 dark:bg-orange-950/40 hover:bg-orange-100 dark:hover:bg-orange-900/60 text-primary transition-colors cursor-pointer border border-orange-200/60 dark:border-orange-800/60"
                   >
                     October 2026
                   </button>
@@ -910,7 +910,7 @@ export function DateRangeSelector({
                 <form onSubmit={handleApplyCustom} className="space-y-2">
                   <div className="grid grid-cols-2 gap-2">
                     <div>
-                      <label className="block text-[10px] font-bold text-slate-500 dark:text-slate-400 mb-1">
+                      <label className="block text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-1">
                         Start Date
                       </label>
                       <input
@@ -923,7 +923,7 @@ export function DateRangeSelector({
                       />
                     </div>
                     <div>
-                      <label className="block text-[10px] font-bold text-slate-500 dark:text-slate-400 mb-1">
+                      <label className="block text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-1">
                         End Date
                       </label>
                       <input
@@ -937,7 +937,7 @@ export function DateRangeSelector({
                   </div>
 
                   {customError && (
-                    <div className="px-2.5 py-1 rounded-lg bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900 text-rose-600 dark:text-rose-400 text-[10px] font-semibold">
+                    <div className="px-2.5 py-1 rounded-lg bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900 text-rose-600 dark:text-rose-400 text-[11px] font-semibold">
                       {customError}
                     </div>
                   )}

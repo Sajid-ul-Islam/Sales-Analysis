@@ -563,7 +563,16 @@ export function CloudSyncBar({ onDataSynced, activeOrders, provenance, activeDat
     <div id="cloudSyncSection" className="bg-white dark:bg-deepBlack-card rounded-2xl border border-slate-200 dark:border-deepBlack-border shadow-sm overflow-hidden transition-all">
       {/* Header Bar */}
       <div
+        role="button"
+        tabIndex={0}
+        aria-expanded={isOpen}
         onClick={() => setIsOpen(!isOpen)}
+        onKeyDown={(e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            setIsOpen(!isOpen);
+          }
+        }}
         className="p-4 px-6 flex items-center justify-between cursor-pointer hover:bg-slate-50 dark:hover:bg-deepBlack-hover transition-colors select-none border-b border-slate-100 dark:border-deepBlack-border"
       >
         <div className="flex items-center gap-3">
@@ -573,12 +582,12 @@ export function CloudSyncBar({ onDataSynced, activeOrders, provenance, activeDat
           <div>
             <div className="flex items-center gap-2 flex-wrap">
               <h3 className="font-headline text-sm font-bold text-slate-900 dark:text-white">Cloud Sync & Outlets Hub</h3>
-              <span className="text-[10px] px-2 py-0.5 rounded-full bg-slate-100 dark:bg-deepBlack-sidebar text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-deepBlack-border font-mono font-semibold">
+              <span className="text-[11px] px-2 py-0.5 rounded-full bg-slate-100 dark:bg-deepBlack-sidebar text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-deepBlack-border font-mono font-semibold">
                 Live REST APIs
               </span>
               {currentProvenance && (
                 <span
-                  className={`text-[10px] px-2 py-0.5 rounded-full font-semibold border flex items-center gap-1 ${
+                  className={`text-[11px] px-2 py-0.5 rounded-full font-semibold border flex items-center gap-1 ${
                     currentProvenance.source === 'live_api'
                       ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800'
                       : currentProvenance.source === 'demo_anonymized'
@@ -599,11 +608,11 @@ export function CloudSyncBar({ onDataSynced, activeOrders, provenance, activeDat
                     : 'Disk Files'}
                 </span>
               )}
-              <span className="text-[10px] px-1.5 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800 font-semibold flex items-center gap-1">
+              <span className="text-[11px] px-1.5 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800 font-semibold flex items-center gap-1">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
                 GA4 Live Stream
               </span>
-              <span className={`text-[10px] px-1.5 py-0.5 rounded-full border font-semibold flex items-center gap-1 ${
+              <span className={`text-[11px] px-1.5 py-0.5 rounded-full border font-semibold flex items-center gap-1 ${
                 metaStatus?.connected
                   ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-400 border-emerald-200 dark:border-emerald-800'
                   : 'bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-400 border-amber-200 dark:border-amber-800'
@@ -620,17 +629,19 @@ export function CloudSyncBar({ onDataSynced, activeOrders, provenance, activeDat
 
         <div className="flex items-center gap-3">
           <button
+            type="button"
             onClick={(e) => {
               e.stopPropagation();
               checkStatus();
             }}
             disabled={loadingStatus}
             className="p-1.5 rounded-lg bg-slate-100 dark:bg-deepBlack-sidebar border border-slate-200 dark:border-deepBlack-border text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200 dark:hover:bg-deepBlack-hover transition-colors"
+            aria-label="Refresh API Connection Status"
             title="Refresh API Connection Status"
           >
             <RefreshCw className={`w-3.5 h-3.5 ${loadingStatus ? 'animate-spin text-primary' : ''}`} />
           </button>
-          {isOpen ? <ChevronUp className="w-4 h-4 text-slate-400" /> : <ChevronDown className="w-4 h-4 text-slate-400" />}
+          {isOpen ? <ChevronUp className="w-4 h-4 text-slate-600 dark:text-slate-400" /> : <ChevronDown className="w-4 h-4 text-slate-600 dark:text-slate-400" />}
         </div>
       </div>
 
@@ -647,7 +658,7 @@ export function CloudSyncBar({ onDataSynced, activeOrders, provenance, activeDat
 
               {/* Quick Presets */}
               <div className="flex items-center gap-1.5 flex-wrap">
-                <span className="text-[11px] text-slate-400 dark:text-slate-500 mr-1">Presets:</span>
+                <span className="text-[11px] text-slate-600 dark:text-slate-400 mr-1">Presets:</span>
                 {[
                   { id: 'september', label: 'September 2026 (Audit)' },
                   { id: 'october', label: 'October 2026 (MTD)' },
@@ -744,7 +755,7 @@ export function CloudSyncBar({ onDataSynced, activeOrders, provenance, activeDat
                 >
                   <Zap className="w-3 h-3 text-emerald-600 dark:text-emerald-400" />
                   <span>Parquet Lakehouse:</span>
-                  <span className="font-mono text-emerald-600 dark:text-emerald-400 font-bold text-[10px]">ACTIVE (Snappy)</span>
+                  <span className="font-mono text-emerald-600 dark:text-emerald-400 font-bold text-[11px]">ACTIVE (Snappy)</span>
                 </span>
 
                 {currentProvenance && (
@@ -774,7 +785,7 @@ export function CloudSyncBar({ onDataSynced, activeOrders, provenance, activeDat
                   </span>
                 )}
 
-                <span className="text-slate-400 dark:text-slate-500 font-mono text-[10px]">
+                <span className="text-slate-600 dark:text-slate-400 font-mono text-[11px]">
                   TTL: {isHistorical ? '🔒 Historical (7d cache)' : '⚡ Active MTD (2h cache)'}
                 </span>
               </div>
@@ -788,7 +799,7 @@ export function CloudSyncBar({ onDataSynced, activeOrders, provenance, activeDat
                     className="w-3.5 h-3.5 accent-primary rounded cursor-pointer"
                   />
                   <span>Force Live Refresh</span>
-                  <span className="text-[10px] text-slate-400 dark:text-slate-500 font-normal">(Bypass Cache)</span>
+                  <span className="text-[11px] text-slate-600 dark:text-slate-400 font-normal">(Bypass Cache)</span>
                 </label>
 
                 {cacheStats.totalCachedEntries > 0 && (
@@ -817,17 +828,17 @@ export function CloudSyncBar({ onDataSynced, activeOrders, provenance, activeDat
                   </div>
                   <div>
                     <h4 className="font-headline text-xs font-bold text-slate-900 dark:text-white">WooCommerce Store</h4>
-                    <span className="text-[10px] text-slate-500 dark:text-slate-400">deencommerce.com</span>
+                    <span className="text-[11px] text-slate-500 dark:text-slate-400">deencommerce.com</span>
                   </div>
                 </div>
 
                 {wcStatus?.connected ? (
-                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-400 text-[10px] font-bold border border-emerald-200 dark:border-emerald-800">
+                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-400 text-[11px] font-bold border border-emerald-200 dark:border-emerald-800">
                     <CheckCircle2 className="w-3 h-3 text-emerald-600 dark:text-emerald-400" />
                     Connected
                   </span>
                 ) : (
-                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-slate-100 dark:bg-deepBlack-card text-slate-600 dark:text-slate-400 text-[10px] font-bold border border-slate-200 dark:border-deepBlack-border">
+                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-slate-100 dark:bg-deepBlack-card text-slate-600 dark:text-slate-400 text-[11px] font-bold border border-slate-200 dark:border-deepBlack-border">
                     Checking...
                   </span>
                 )}
@@ -835,22 +846,22 @@ export function CloudSyncBar({ onDataSynced, activeOrders, provenance, activeDat
 
               <div className="space-y-1.5 text-[11px] text-slate-600 dark:text-slate-300 mb-4 bg-white dark:bg-deepBlack-card p-3 rounded-lg border border-slate-200 dark:border-deepBlack-border">
                 <div className="flex justify-between">
-                  <span className="text-slate-400 dark:text-slate-500">Total Store Orders:</span>
+                  <span className="text-slate-600 dark:text-slate-400">Total Store Orders:</span>
                   <span className="font-bold text-slate-800 dark:text-slate-200">{wcStatus?.totalOrdersCount || '1,500+'}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-slate-400 dark:text-slate-500">Filter Window:</span>
+                  <span className="text-slate-600 dark:text-slate-400">Filter Window:</span>
                   <span className="font-mono text-primary font-semibold">{startDate} → {endDate}</span>
                 </div>
                 <div className="flex justify-between items-center pt-1 border-t border-slate-100 dark:border-deepBlack-border">
-                  <span className="text-slate-400 dark:text-slate-500">Cache Status:</span>
+                  <span className="text-slate-600 dark:text-slate-400">Cache Status:</span>
                   {wcCached.hit && !forceLiveSync ? (
-                    <span className="font-bold text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/40 px-1.5 py-0.5 rounded border border-emerald-200 dark:border-emerald-800 flex items-center gap-1 text-[10px]">
+                    <span className="font-bold text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/40 px-1.5 py-0.5 rounded border border-emerald-200 dark:border-emerald-800 flex items-center gap-1 text-[11px]">
                       <Zap className="w-3 h-3 text-emerald-600 dark:text-emerald-400" />
                       Cached ({wcCached.ordersCount} orders • {wcCached.ageFormatted})
                     </span>
                   ) : (
-                    <span className="text-slate-500 dark:text-slate-400 font-mono text-[10px]">
+                    <span className="text-slate-500 dark:text-slate-400 font-mono text-[11px]">
                       {forceLiveSync ? 'Bypassed (Live Fetch)' : 'Not Cached (Live API)'}
                     </span>
                   )}
@@ -895,17 +906,17 @@ export function CloudSyncBar({ onDataSynced, activeOrders, provenance, activeDat
                   </div>
                   <div>
                     <h4 className="font-headline text-xs font-bold text-slate-900 dark:text-white">Pathao Hermes Courier</h4>
-                    <span className="text-[10px] text-slate-500 dark:text-slate-400">api-hermes.pathao.com</span>
+                    <span className="text-[11px] text-slate-500 dark:text-slate-400">api-hermes.pathao.com</span>
                   </div>
                 </div>
 
                 {pathaoStatus?.connected ? (
-                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-400 text-[10px] font-bold border border-emerald-200 dark:border-emerald-800">
+                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-400 text-[11px] font-bold border border-emerald-200 dark:border-emerald-800">
                     <CheckCircle2 className="w-3 h-3 text-emerald-600 dark:text-emerald-400" />
                     Token Active
                   </span>
                 ) : (
-                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-slate-100 dark:bg-deepBlack-card text-slate-600 dark:text-slate-400 text-[10px] font-bold border border-slate-200 dark:border-deepBlack-border">
+                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-slate-100 dark:bg-deepBlack-card text-slate-600 dark:text-slate-400 text-[11px] font-bold border border-slate-200 dark:border-deepBlack-border">
                     Checking...
                   </span>
                 )}
@@ -913,22 +924,22 @@ export function CloudSyncBar({ onDataSynced, activeOrders, provenance, activeDat
 
               <div className="space-y-1.5 text-[11px] text-slate-600 dark:text-slate-300 mb-4 bg-white dark:bg-deepBlack-card p-3 rounded-lg border border-slate-200 dark:border-deepBlack-border">
                 <div className="flex justify-between">
-                  <span className="text-slate-400 dark:text-slate-500">Verified Hubs:</span>
+                  <span className="text-slate-600 dark:text-slate-400">Verified Hubs:</span>
                   <span className="font-bold text-slate-800 dark:text-slate-200">{pathaoStatus?.storesCount || 5} Logistics Stores</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-slate-400 dark:text-slate-500">Primary Hub:</span>
+                  <span className="text-slate-600 dark:text-slate-400">Primary Hub:</span>
                   <span className="font-semibold text-slate-800 dark:text-slate-200">DEEN Logistics</span>
                 </div>
                 <div className="flex justify-between items-center pt-1 border-t border-slate-100 dark:border-deepBlack-border">
-                  <span className="text-slate-400 dark:text-slate-500">Cache Status:</span>
+                  <span className="text-slate-600 dark:text-slate-400">Cache Status:</span>
                   {pathaoCached.hit && !forceLiveSync ? (
-                    <span className="font-bold text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/40 px-1.5 py-0.5 rounded border border-emerald-200 dark:border-emerald-800 flex items-center gap-1 text-[10px]">
+                    <span className="font-bold text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/40 px-1.5 py-0.5 rounded border border-emerald-200 dark:border-emerald-800 flex items-center gap-1 text-[11px]">
                       <Zap className="w-3 h-3 text-emerald-600 dark:text-emerald-400" />
                       Cached ({pathaoCached.ordersCount} consignments • {pathaoCached.ageFormatted})
                     </span>
                   ) : (
-                    <span className="text-slate-500 dark:text-slate-400 font-mono text-[10px]">
+                    <span className="text-slate-500 dark:text-slate-400 font-mono text-[11px]">
                       {forceLiveSync ? 'Bypassed (Live Fetch)' : 'Not Cached (Live API)'}
                     </span>
                   )}
@@ -1002,7 +1013,7 @@ export function CloudSyncBar({ onDataSynced, activeOrders, provenance, activeDat
                   Dataset Storage & Persistence Hub (Methods 1, 2, 3)
                 </h4>
               </div>
-              <span className="text-[10px] text-slate-500 dark:text-slate-400 font-medium hidden sm:inline">
+              <span className="text-[11px] text-slate-500 dark:text-slate-400 font-medium hidden sm:inline">
                 Option C: Local unified baseline with instant 0ms reload · Option B: Live WooCommerce forced fallback
               </span>
             </div>
@@ -1016,7 +1027,7 @@ export function CloudSyncBar({ onDataSynced, activeOrders, provenance, activeDat
                       <Download className="w-3.5 h-3.5 text-primary" />
                       Method 1: Static Baseline (Option C)
                     </span>
-                    <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-orange-100 dark:bg-orange-950/60 text-primary">
+                    <span className="text-[11px] font-semibold px-1.5 py-0.5 rounded bg-orange-100 dark:bg-orange-950/60 text-primary">
                       Zero Cost
                     </span>
                   </div>
@@ -1075,7 +1086,7 @@ export function CloudSyncBar({ onDataSynced, activeOrders, provenance, activeDat
                       <HardDrive className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
                       Method 2: Browser Cache
                     </span>
-                    <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300">
+                    <span className="text-[11px] font-semibold px-1.5 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300">
                       Auto Active
                     </span>
                   </div>
@@ -1117,7 +1128,7 @@ export function CloudSyncBar({ onDataSynced, activeOrders, provenance, activeDat
                       <Zap className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
                       Method 3: Parquet Lakehouse
                     </span>
-                    <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300">
+                    <span className="text-[11px] font-semibold px-1.5 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300">
                       90% Smaller
                     </span>
                   </div>
@@ -1147,7 +1158,11 @@ export function CloudSyncBar({ onDataSynced, activeOrders, provenance, activeDat
 
           {/* Feedback Message */}
           {message && (
-            <div className="p-3 rounded-lg bg-slate-100 dark:bg-deepBlack-sidebar border border-slate-200 dark:border-deepBlack-border text-xs text-slate-800 dark:text-slate-200 flex items-center gap-2">
+            <div
+              role="status"
+              aria-live="polite"
+              className="p-3 rounded-lg bg-slate-100 dark:bg-deepBlack-sidebar border border-slate-200 dark:border-deepBlack-border text-xs text-slate-800 dark:text-slate-200 flex items-center gap-2"
+            >
               <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
               <span>{message}</span>
             </div>

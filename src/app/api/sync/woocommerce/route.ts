@@ -106,12 +106,11 @@ export async function POST(req: Request) {
     });
   } catch (error: unknown) {
     console.error('WooCommerce sync error:', error);
-    const msg = error instanceof Error ? error.message : 'Failed to sync with WooCommerce';
     return NextResponse.json(
       {
         success: false,
-        error: msg,
-        message: msg,
+        error: 'Failed to sync with WooCommerce',
+        message: 'Failed to sync with WooCommerce',
         orders: [],
         rawOrders: [],
       },

@@ -153,7 +153,7 @@ export function SyncNotificationCenter({
                   <h4 className="font-semibold text-xs text-slate-900 dark:text-white truncate">
                     {toast.title}
                   </h4>
-                  <span className="text-[10px] text-slate-400 shrink-0 font-mono">
+                  <span className="text-[11px] text-slate-600 dark:text-slate-400 shrink-0 font-mono">
                     {toast.timestamp}
                   </span>
                 </div>
@@ -164,7 +164,7 @@ export function SyncNotificationCenter({
                   <button
                     type="button"
                     onClick={() => handleItemClick(toast)}
-                    className="mt-1.5 text-[10px] font-bold text-[#EB5A19] dark:text-orange-400 hover:underline inline-flex items-center gap-1 cursor-pointer"
+                    className="mt-1.5 text-[11px] font-bold text-[#EB5A19] dark:text-orange-400 hover:underline inline-flex items-center gap-1 cursor-pointer"
                   >
                     <span>Inspect details</span>
                     <ArrowRight className="w-2.5 h-2.5" />
@@ -204,7 +204,7 @@ export function SyncNotificationCenter({
                 <h3 className="font-bold text-sm text-slate-900 dark:text-white">
                   Sync & Logistics Events
                 </h3>
-                <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-orange-100 dark:bg-orange-950/60 text-[#EB5A19]">
+                <span className="px-2 py-0.5 rounded-full text-[11px] font-bold bg-orange-100 dark:bg-orange-950/60 text-[#EB5A19]">
                   {history.length}
                 </span>
               </div>
@@ -235,7 +235,7 @@ export function SyncNotificationCenter({
             {/* Event List */}
             <div className="flex-1 p-3 overflow-y-auto space-y-2">
               {history.length === 0 ? (
-                <div className="py-16 text-center text-slate-400 dark:text-slate-500 text-xs">
+                <div className="py-16 text-center text-slate-600 dark:text-slate-400 text-xs">
                   <Clock className="w-8 h-8 mx-auto mb-2 opacity-30" />
                   <p className="font-semibold">No sync events recorded yet</p>
                   <p className="text-[11px] mt-1">Events from WooCommerce and Pathao will appear here automatically.</p>
@@ -244,14 +244,22 @@ export function SyncNotificationCenter({
                 history.map((item) => (
                   <div
                     key={item.id}
+                    role="button"
+                    tabIndex={0}
                     onClick={() => handleItemClick(item)}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        handleItemClick(item);
+                      }
+                    }}
                     className="p-3 rounded-xl border border-slate-200 dark:border-[#222] bg-slate-50/50 dark:bg-[#121212] hover:bg-slate-100/70 dark:hover:bg-[#181818] transition-colors cursor-pointer"
                   >
                     <div className="flex items-center justify-between gap-1">
                       <span className="font-semibold text-xs text-slate-900 dark:text-white truncate">
                         {item.title}
                       </span>
-                      <span className="text-[10px] text-slate-400 font-mono shrink-0">
+                      <span className="text-[11px] text-slate-600 dark:text-slate-400 font-mono shrink-0">
                         {item.timestamp}
                       </span>
                     </div>

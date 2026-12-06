@@ -136,11 +136,11 @@ export function AIReturnDiagnosisCard({ returnedItems }: AIReturnDiagnosisCardPr
               <h3 className="font-headline font-bold text-sm sm:text-base text-navy-deep">
                 AI Return Root Cause & Defect Diagnosis
               </h3>
-              <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-indigo-100 text-indigo-700">
+              <span className="px-2 py-0.5 rounded-full text-[11px] font-bold bg-indigo-100 text-indigo-700">
                 After-Sales QA Engine
               </span>
               {cachedTime && (
-                <span className="px-2 py-0.5 rounded-full text-[10px] font-mono font-semibold bg-slate-100 text-slate-500 border border-slate-200 hidden sm:inline">
+                <span className="px-2 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-slate-100 text-slate-500 border border-slate-200 hidden sm:inline">
                   Cached: {cachedTime}
                 </span>
               )}
@@ -225,7 +225,7 @@ export function AIReturnDiagnosisCard({ returnedItems }: AIReturnDiagnosisCardPr
               <div className="text-xl font-black text-blue-700 font-headline">
                 {diagnosis.rootCauseBreakdown?.sizingMismatch || 52}%
               </div>
-              <span className="text-[10px] text-slate-400">Pattern cut / fit drift</span>
+              <span className="text-[11px] text-slate-600 dark:text-slate-400">Pattern cut / fit drift</span>
             </div>
 
             <div className="bg-white p-3 rounded-xl border border-amber-200/80 shadow-2xs">
@@ -236,7 +236,7 @@ export function AIReturnDiagnosisCard({ returnedItems }: AIReturnDiagnosisCardPr
               <div className="text-xl font-black text-amber-700 font-headline">
                 {diagnosis.rootCauseBreakdown?.courierDelay || 24}%
               </div>
-              <span className="text-[10px] text-slate-400">&gt;5 day linehaul cancellations</span>
+              <span className="text-[11px] text-slate-600 dark:text-slate-400">&gt;5 day linehaul cancellations</span>
             </div>
 
             <div className="bg-white p-3 rounded-xl border border-rose-200/80 shadow-2xs">
@@ -247,7 +247,7 @@ export function AIReturnDiagnosisCard({ returnedItems }: AIReturnDiagnosisCardPr
               <div className="text-xl font-black text-rose-700 font-headline">
                 {diagnosis.rootCauseBreakdown?.fabricQuality || 14}%
               </div>
-              <span className="text-[10px] text-slate-400">Stitching / fleece / zippers</span>
+              <span className="text-[11px] text-slate-600 dark:text-slate-400">Stitching / fleece / zippers</span>
             </div>
 
             <div className="bg-white p-3 rounded-xl border border-slate-200/80 shadow-2xs">
@@ -258,7 +258,7 @@ export function AIReturnDiagnosisCard({ returnedItems }: AIReturnDiagnosisCardPr
               <div className="text-xl font-black text-slate-700 font-headline">
                 {diagnosis.rootCauseBreakdown?.buyerRegret || 10}%
               </div>
-              <span className="text-[10px] text-slate-400">Changed mind upon delivery</span>
+              <span className="text-[11px] text-slate-600 dark:text-slate-400">Changed mind upon delivery</span>
             </div>
           </div>
 
@@ -275,12 +275,12 @@ export function AIReturnDiagnosisCard({ returnedItems }: AIReturnDiagnosisCardPr
                   <div key={idx} className="p-2.5 rounded-lg bg-slate-50 border border-slate-200/80 text-xs">
                     <div className="flex items-center justify-between mb-1">
                       <span className="font-bold text-slate-900 truncate">{skuItem.name}</span>
-                      <span className="font-mono text-[10px] bg-slate-200 px-1.5 py-0.5 rounded text-slate-700 font-bold">
+                      <span className="font-mono text-[11px] bg-slate-200 px-1.5 py-0.5 rounded text-slate-700 font-bold">
                         {skuItem.sku}
                       </span>
                     </div>
                     <p className="text-[11px] text-slate-600 mb-1">{skuItem.diagnosis}</p>
-                    <div className="text-[10px] font-bold text-indigo-700 flex items-center gap-1 bg-indigo-50/60 p-1 rounded">
+                    <div className="text-[11px] font-bold text-indigo-700 flex items-center gap-1 bg-indigo-50/60 p-1 rounded">
                       <CheckCircle2 className="w-3 h-3 shrink-0" />
                       <span>{skuItem.recommendedAction}</span>
                     </div>
@@ -299,7 +299,7 @@ export function AIReturnDiagnosisCard({ returnedItems }: AIReturnDiagnosisCardPr
                 <div className="space-y-2">
                   {diagnosis.factoryProductionDirectives?.map((dir: string, idx: number) => (
                     <div key={idx} className="flex items-start gap-2 p-2 rounded-lg bg-emerald-50/50 border border-emerald-100 text-xs text-emerald-900">
-                      <span className="w-4 h-4 rounded-full bg-emerald-200 text-emerald-800 text-[10px] font-black flex items-center justify-center shrink-0 mt-0.5">
+                      <span className="w-4 h-4 rounded-full bg-emerald-200 text-emerald-800 text-[11px] font-black flex items-center justify-center shrink-0 mt-0.5">
                         {idx + 1}
                       </span>
                       <span className="text-[11px] font-medium leading-relaxed">{dir}</span>
@@ -308,7 +308,7 @@ export function AIReturnDiagnosisCard({ returnedItems }: AIReturnDiagnosisCardPr
                 </div>
               </div>
 
-              <div className="mt-3 pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-400">
+              <div className="mt-3 pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-600 dark:text-slate-400">
                 <span>Audited against {returnedItems.length} return events</span>
                 <span className="font-semibold text-indigo-600">Continuous Sourcing QA</span>
               </div>

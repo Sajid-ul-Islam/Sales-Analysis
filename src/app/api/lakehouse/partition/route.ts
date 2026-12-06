@@ -76,7 +76,7 @@ export async function POST(req: NextRequest | Request) {
       etag: result.etag,
     });
   } catch (err) {
-    const msg = err instanceof Error ? err.message : String(err);
-    return NextResponse.json({ error: `Failed to write Parquet partition: ${msg}` }, { status: 500 });
+    console.error('[API /api/lakehouse/partition] Error:', err);
+    return NextResponse.json({ error: 'Failed to write Parquet partition' }, { status: 500 });
   }
 }

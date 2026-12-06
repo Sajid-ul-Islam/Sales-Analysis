@@ -1,23 +1,32 @@
 import fs from 'fs';
-import path from 'path';
 import { DatasetSnapshot } from '@/types';
+import { resolveDataFilePath } from '@/lib/server/dataDir';
+import { hydrateOrderRows } from '@/lib/orderRowCompact';
 
 let memoryBaseline: DatasetSnapshot | null = null;
+
+export function clearBaselineMemoryCache(): void {
+  memoryBaseline = null;
+}
 
 /**
  * High-Efficiency Lazy Loader for Baseline Dataset
  *
- * Avoids inlining the 19.3 MB baselineSample.json directly into Webpack serverless bundles.
- * Loads the dataset on-demand from disk only when explicitly requested as a fallback.
+ * Avoids inlining baselineSample.json directly into Webpack serverless bundles.
+ * Supports Render Persistent Disk (`DATA_DIR`) and auto-hydrates compacted rows in memory.
  */
 export function getBaselineDataset(): DatasetSnapshot {
   if (memoryBaseline) return memoryBaseline;
 
   try {
-    const filePath = path.join(process.cwd(), 'src', 'data', 'baselineSample.json');
+    const filePath = resolveDataFilePath('baselineSample.json');
     if (fs.existsSync(filePath)) {
       const raw = fs.readFileSync(filePath, 'utf-8');
-      memoryBaseline = JSON.parse(raw) as DatasetSnapshot;
+      const parsed = JSON.parse(raw) as DatasetSnapshot;
+      if (parsed && Array.isArray(parsed.orders)) {
+        parsed.orders = hydrateOrderRows(parsed.orders);
+      }
+      memoryBaseline = parsed;
       return memoryBaseline;
     }
   } catch (err) {

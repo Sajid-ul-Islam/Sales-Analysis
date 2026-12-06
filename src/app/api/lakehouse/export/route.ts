@@ -32,7 +32,7 @@ export async function POST(req: NextRequest | Request) {
       },
     });
   } catch (err) {
-    const msg = err instanceof Error ? err.message : String(err);
-    return NextResponse.json({ error: `Failed to export Parquet file: ${msg}` }, { status: 500 });
+    console.error('[API /api/lakehouse/export] Error:', err);
+    return NextResponse.json({ error: 'Failed to export Parquet file' }, { status: 500 });
   }
 }

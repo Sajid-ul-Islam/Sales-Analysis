@@ -116,7 +116,7 @@ export function FileDropzone({
             <span className="text-xs text-slate-500 dark:text-slate-400 font-medium">
               ({rawOrdersCount?.toLocaleString()} orders loaded)
             </span>
-            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800/60">
+            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800/60">
               <CheckCircle2 className="w-3 h-3 text-emerald-600 dark:text-emerald-400" />
               Ready
             </span>
@@ -150,10 +150,10 @@ export function FileDropzone({
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-3 border-b border-slate-100 dark:border-deepBlack-border">
         <div>
           <div className="flex items-center gap-2 mb-1">
-            <span className="text-[10px] uppercase tracking-wider text-primary font-bold">
+            <span className="text-[11px] uppercase tracking-wider text-primary font-bold">
               Multi-Tier Ingestion & Automated Reconciliation
             </span>
-            <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-indigo-50 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-400 border border-indigo-200/60 dark:border-indigo-800/60">
+            <span className="px-2 py-0.5 rounded-full text-[11px] font-bold bg-indigo-50 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-400 border border-indigo-200/60 dark:border-indigo-800/60">
               Two-Tier Status Priority
             </span>
           </div>
@@ -292,7 +292,7 @@ export function FileDropzone({
               ))}
             </div>
           )}
-          <span className="mt-2 text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wide pointer-events-none">
+          <span className="mt-2 text-[11px] font-bold text-slate-600 dark:text-slate-400 uppercase tracking-wide pointer-events-none">
             {orderFiles.length > 0 ? `${orderFiles.length} file(s) active` : '0 files attached'}
           </span>
         </div>
@@ -331,7 +331,7 @@ export function FileDropzone({
                 : 'border-indigo-300/80 dark:border-indigo-900/60 hover:border-indigo-600 hover:bg-indigo-50/30 dark:hover:bg-indigo-950/30 bg-slate-50/50 dark:bg-deepBlack-sidebar'
           }`}
         >
-          <div className="absolute -top-2.5 right-2 px-2 py-0.5 rounded-full bg-indigo-600 text-white text-[9px] font-extrabold tracking-wider uppercase shadow-2xs">
+          <div className="absolute -top-2.5 right-2 px-2 py-0.5 rounded-full bg-indigo-600 text-white text-[11px] font-extrabold tracking-wider uppercase shadow-2xs">
             Primary Truth
           </div>
           <input
@@ -387,7 +387,7 @@ export function FileDropzone({
               </button>
             </div>
           )}
-          <span className="mt-2 text-[10px] font-bold text-indigo-600 dark:text-indigo-400 uppercase tracking-wide pointer-events-none">
+          <span className="mt-2 text-[11px] font-bold text-indigo-600 dark:text-indigo-400 uppercase tracking-wide pointer-events-none">
             {pathaoDeliveryFile ? 'Active (All Statuses Covered)' : '0 files attached'}
           </span>
         </div>
@@ -424,7 +424,7 @@ export function FileDropzone({
               : 'border-slate-300 dark:border-deepBlack-border hover:border-rose-500 hover:bg-rose-50/40 dark:hover:bg-rose-950/20 bg-slate-50/50 dark:bg-deepBlack-sidebar'
           }`}
         >
-          <div className="absolute -top-2.5 right-2 px-1.5 py-0.5 rounded-full bg-slate-200 dark:bg-deepBlack-elevated text-slate-600 dark:text-slate-400 text-[8px] font-bold tracking-wider uppercase border border-slate-300/60 dark:border-deepBlack-border">
+          <div className="absolute -top-2.5 right-2 px-1.5 py-0.5 rounded-full bg-slate-200 dark:bg-deepBlack-elevated text-slate-600 dark:text-slate-400 text-[11px] font-bold tracking-wider uppercase border border-slate-300/60 dark:border-deepBlack-border">
             Optional Fallback
           </div>
           <input
@@ -480,7 +480,7 @@ export function FileDropzone({
               </button>
             </div>
           )}
-          <span className="mt-2 text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wide pointer-events-none">
+          <span className="mt-2 text-[11px] font-bold text-slate-600 dark:text-slate-400 uppercase tracking-wide pointer-events-none">
             {returnFile ? '1 file loaded & active' : '0 files attached'}
           </span>
         </div>
@@ -517,7 +517,7 @@ export function FileDropzone({
               : 'border-slate-300 dark:border-deepBlack-border hover:border-amber-600 hover:bg-amber-50/40 dark:hover:bg-amber-950/20 bg-slate-50/50 dark:bg-deepBlack-sidebar'
           }`}
         >
-          <div className="absolute -top-2.5 right-2 px-1.5 py-0.5 rounded-full bg-slate-200 dark:bg-deepBlack-elevated text-slate-600 dark:text-slate-400 text-[8px] font-bold tracking-wider uppercase border border-slate-300/60 dark:border-deepBlack-border">
+          <div className="absolute -top-2.5 right-2 px-1.5 py-0.5 rounded-full bg-slate-200 dark:bg-deepBlack-elevated text-slate-600 dark:text-slate-400 text-[11px] font-bold tracking-wider uppercase border border-slate-300/60 dark:border-deepBlack-border">
             Fallback
           </div>
           <input
@@ -573,7 +573,7 @@ export function FileDropzone({
               </button>
             </div>
           )}
-          <span className="mt-2 text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wide pointer-events-none">
+          <span className="mt-2 text-[11px] font-bold text-slate-600 dark:text-slate-400 uppercase tracking-wide pointer-events-none">
             {partialFile ? '1 file loaded & active' : '0 files attached'}
           </span>
         </div>
@@ -610,7 +610,7 @@ export function FileDropzone({
               : 'border-slate-300 dark:border-deepBlack-border hover:border-purple-500 hover:bg-purple-50/40 dark:hover:bg-purple-950/20 bg-slate-50/50 dark:bg-deepBlack-sidebar'
           }`}
         >
-          <div className="absolute -top-2.5 right-2 px-1.5 py-0.5 rounded-full bg-slate-200 dark:bg-deepBlack-elevated text-slate-600 dark:text-slate-400 text-[8px] font-bold tracking-wider uppercase border border-slate-300/60 dark:border-deepBlack-border">
+          <div className="absolute -top-2.5 right-2 px-1.5 py-0.5 rounded-full bg-slate-200 dark:bg-deepBlack-elevated text-slate-600 dark:text-slate-400 text-[11px] font-bold tracking-wider uppercase border border-slate-300/60 dark:border-deepBlack-border">
             Fallback
           </div>
           <input
@@ -666,7 +666,7 @@ export function FileDropzone({
               </button>
             </div>
           )}
-          <span className="mt-2 text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wide pointer-events-none">
+          <span className="mt-2 text-[11px] font-bold text-slate-600 dark:text-slate-400 uppercase tracking-wide pointer-events-none">
             {exchangeFile ? '1 file loaded & active' : '0 files attached'}
           </span>
         </div>

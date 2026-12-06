@@ -33,7 +33,11 @@ export function RealtimeSyncToast({
   }
 
   return (
-    <div className="fixed bottom-20 md:bottom-6 right-4 md:right-6 z-50 max-w-sm w-[calc(100vw-2rem)] animate-in slide-in-from-bottom-4 duration-300">
+    <div
+      role="status"
+      aria-live="polite"
+      className="fixed bottom-20 md:bottom-6 right-4 md:right-6 z-50 max-w-sm w-[calc(100vw-2rem)] animate-in slide-in-from-bottom-4 duration-300"
+    >
       <div className="bg-slate-900/95 dark:bg-[#121212]/95 backdrop-blur-md text-white border border-slate-800 dark:border-white/10 rounded-2xl p-4 shadow-2xl shadow-black/40 flex flex-col gap-3">
         {/* Header */}
         <div className="flex items-center justify-between gap-2">

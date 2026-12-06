@@ -242,7 +242,7 @@ export function FilterChipBar({
               {/* Chip Count Badge */}
               {item.count !== undefined && item.count !== null && (
                 <span
-                  className={`text-[10px] font-bold px-1.5 py-0.2 rounded-full tabular-nums shrink-0 ${
+                  className={`text-[11px] font-bold px-1.5 py-0.5 rounded-full tabular-nums shrink-0 ${
                     isSelected
                       ? 'bg-white/20 text-white'
                       : 'bg-slate-200 text-slate-700 dark:bg-deepBlack-card dark:text-slate-400'
@@ -255,7 +255,7 @@ export function FilterChipBar({
               {/* Optional Custom Badge Text */}
               {item.badge && (
                 <span
-                  className={`text-[9px] font-bold px-1 py-0.2 rounded uppercase tracking-wider shrink-0 ${
+                  className={`text-[11px] font-bold px-1 py-0.5 rounded uppercase tracking-wider shrink-0 ${
                     isSelected ? 'bg-black/20 text-white' : 'bg-primary/10 text-primary'
                   }`}
                 >

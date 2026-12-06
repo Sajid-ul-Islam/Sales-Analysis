@@ -44,6 +44,16 @@ describe('Option C Unified Baseline & Option B Forced Live Sync Fallback (/api/s
   });
 
   describe('Option B: Forced Live Sync Fallback (?force=true)', () => {
+    beforeEach(() => {
+      process.env.API_BEARER_TOKEN = 'test_operator_force_sync_token';
+    });
+
+    it('rejects unprivileged callers on force=true with HTTP 403', async () => {
+      const req = new NextRequest('http://localhost:3000/api/sample-data?force=true');
+      const res = await getSampleData(req);
+      expect(res.status).toBe(403);
+    });
+
     it('triggers live WooCommerce fetch when force=true is passed', async () => {
       const mockRawOrders = [
         {
@@ -74,7 +84,9 @@ describe('Option C Unified Baseline & Option B Forced Live Sync Fallback (/api/s
 
       const spyFetch = vi.spyOn(wcClient, 'fetchWooCommerceOrders').mockResolvedValue(mockRawOrders as any);
 
-      const req = new NextRequest('http://localhost:3000/api/sample-data?force=true');
+      const req = new NextRequest('http://localhost:3000/api/sample-data?force=true', {
+        headers: { Authorization: 'Bearer test_operator_force_sync_token' },
+      });
       const res = await getSampleData(req);
       expect(res.status).toBe(200);
 
@@ -99,7 +111,9 @@ describe('Option C Unified Baseline & Option B Forced Live Sync Fallback (/api/s
         message: 'WooCommerce API unreachable',
       });
 
-      const req = new NextRequest('http://localhost:3000/api/sample-data?force=true');
+      const req = new NextRequest('http://localhost:3000/api/sample-data?force=true', {
+        headers: { Authorization: 'Bearer test_operator_force_sync_token' },
+      });
       const res = await getSampleData(req);
       expect(res.status).toBe(200);
 

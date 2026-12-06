@@ -1,7 +1,7 @@
 import { ReconciledOrderRow } from '@/types';
 import { cleanProductMainName, extractMasterSku } from './exportUtils';
 import { getCategoryForSales, getSubCategoryForSales } from './liveCategoryEngine';
-import wcSkuCogsData from '@/data/wc-sku-cogs.json';
+import { getCogsDataSync } from './cogsStore';
 
 export type InventoryLocationId = 'ALL' | 'warehouse' | 'mirpur' | 'cumilla' | 'wari' | 'sylhet';
 
@@ -358,8 +358,9 @@ export function buildInventoryDataset(
     const qty = typeof o.quantity === 'number' && o.quantity > 0 ? o.quantity : 1;
 
     // COGS lookup or estimation
+    const wcSkuCogsData = getCogsDataSync();
     let cogs = 0;
-    const cogsEntry = (wcSkuCogsData as { bySku?: Record<string, { cogs: number }> })?.bySku?.[rawSku];
+    const cogsEntry = wcSkuCogsData?.bySku?.[rawSku];
     if (cogsEntry && typeof cogsEntry.cogs === 'number' && cogsEntry.cogs > 0) {
       cogs = cogsEntry.cogs;
     } else if (typeof o.cogsEstimate === 'number' && o.cogsEstimate > 0) {
@@ -405,7 +406,7 @@ export function buildInventoryDataset(
   });
 
   // 2. Incorporate any catalog SKUs from wcSkuCogsData that might not have had sales in the window
-  const cogsMap = (wcSkuCogsData as { bySku?: Record<string, { sku: string; productName?: string; regularPrice?: number; cogs?: number; productId?: number }> })?.bySku || {};
+  const cogsMap = getCogsDataSync()?.bySku || {};
   Object.values(cogsMap).forEach((entry) => {
     const rawSku = entry.sku;
     if (!rawSku || productMap.has(rawSku)) return;

@@ -79,7 +79,7 @@ export function ReturnReasonParetoChart({
             <h4 className="text-sm font-bold text-slate-900 dark:text-white font-headline">
               {title}
             </h4>
-            <p className="text-[11px] text-slate-400 dark:text-slate-500">
+            <p className="text-[11px] text-slate-600 dark:text-slate-400">
               Pareto distribution: Top 2 return causes account for 66.8% of total inventory returns
             </p>
           </div>
@@ -113,7 +113,7 @@ export function ReturnReasonParetoChart({
               {/* Text row */}
               <div className="flex items-center justify-between text-xs mb-1.5">
                 <div className="flex items-center gap-2 truncate min-w-0">
-                  <span className="w-5 h-5 rounded-md bg-slate-200/80 dark:bg-[#202020] text-slate-700 dark:text-slate-300 flex items-center justify-center text-[10px] font-mono font-bold shrink-0">
+                  <span className="w-5 h-5 rounded-md bg-slate-200/80 dark:bg-[#202020] text-slate-700 dark:text-slate-300 flex items-center justify-center text-[11px] font-mono font-bold shrink-0">
                     #{idx + 1}
                   </span>
                   <span className="font-bold text-slate-900 dark:text-white truncate font-headline">
@@ -125,10 +125,10 @@ export function ReturnReasonParetoChart({
                   <span className="font-bold text-slate-900 dark:text-white">
                     {item.count} returns (৳{Math.round(item.value).toLocaleString()})
                   </span>
-                  <span className="px-1.5 py-0.2 rounded text-[10px] font-bold bg-primary/10 text-primary border border-primary/20">
+                  <span className="px-1.5 py-0.5 rounded text-[11px] font-bold bg-primary/10 text-primary border border-primary/20">
                     {item.share.toFixed(1)}% Share
                   </span>
-                  <span className="text-slate-400 text-[10px] w-14 text-right">
+                  <span className="text-slate-600 dark:text-slate-400 text-[11px] w-14 text-right">
                     Cumul: {item.cumulativeShare.toFixed(0)}%
                   </span>
                 </div>

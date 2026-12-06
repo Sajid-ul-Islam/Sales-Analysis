@@ -198,12 +198,12 @@ export function InteractiveAreaTrendChart({
 
           {/* Peak Badge */}
           {points[peakIdx] && (
-            <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-orange-50 dark:bg-orange-950/40 text-primary border border-orange-200/60 dark:border-orange-800/40">
+            <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-orange-50 dark:bg-orange-950/40 text-primary border border-orange-200/60 dark:border-orange-800/40">
               Peak: {points[peakIdx].date} ({formatValue(points[peakIdx].value)})
             </span>
           )}
 
-          <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-deepBlack-elevated text-slate-600 dark:text-slate-300 border border-transparent dark:border-deepBlack-border">
+          <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-deepBlack-elevated text-slate-600 dark:text-slate-300 border border-transparent dark:border-deepBlack-border">
             Avg: {formatValue(avgVal)}/day
           </span>
         </div>
@@ -212,8 +212,10 @@ export function InteractiveAreaTrendChart({
       {/* Responsive SVG Chart Canvas */}
       <div className="relative w-full overflow-hidden select-none">
         <svg
+          width={800}
+          height={height}
           viewBox={`0 0 800 ${height}`}
-          className="w-full h-auto overflow-visible"
+          className="w-full h-auto shrink-0 overflow-visible"
           onMouseMove={handleMouseMove}
           onMouseLeave={handleMouseLeave}
           style={{ maxHeight: `${height + 20}px` }}
@@ -249,7 +251,7 @@ export function InteractiveAreaTrendChart({
                 x="42"
                 y={tick.y + 3}
                 textAnchor="end"
-                className="text-[10px] fill-slate-400 dark:fill-white font-mono font-medium transition-colors"
+                className="text-[11px] fill-slate-400 dark:fill-white font-mono font-medium transition-colors"
               >
                 {tick.label}
               </text>
@@ -300,7 +302,7 @@ export function InteractiveAreaTrendChart({
               x={p.x}
               y={height - 18}
               textAnchor="middle"
-              className="text-[10px] fill-slate-400 dark:fill-white font-mono font-medium transition-colors"
+              className="text-[11px] fill-slate-400 dark:fill-white font-mono font-medium transition-colors"
             >
               {p.date}
             </text>
@@ -366,7 +368,7 @@ export function InteractiveAreaTrendChart({
           >
             <div className="font-bold text-slate-200 text-[11px] border-b border-slate-800 pb-1 mb-1.5 flex items-center justify-between gap-3">
               <span>{activePoint.date}</span>
-              <span className="text-[10px] text-slate-400 font-normal">{activePoint.rawDate || ''}</span>
+              <span className="text-[11px] text-slate-400 font-normal">{activePoint.rawDate || ''}</span>
             </div>
             <div className="space-y-1">
               <div className="flex items-center justify-between gap-4">

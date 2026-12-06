@@ -2,6 +2,7 @@ import fs from 'fs';
 import path from 'path';
 import os from 'os';
 import { EventEmitter } from 'events';
+import { getConfiguredDataDir } from '@/lib/server/dataDir';
 
 export type SyncEventSource = 'woocommerce' | 'pathao' | 'pos' | 'system';
 
@@ -23,13 +24,77 @@ globalEventEmitter.setMaxListeners(200);
 
 const MAX_EVENTS_BEFORE_ROTATION = 1000;
 const MAX_ROTATED_FILES_TO_KEEP = 2;
+const KV_EVENTS_LIST_KEY = 'deen:sync_events';
+const KV_EVENTS_MAX_ITEMS = 500;
+
+function getKvConfig(): { url: string; token: string } | null {
+  const url = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
+  const token = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;
+  if (!url || !token) return null;
+  return { url: url.replace(/\/+$/, ''), token };
+}
+
+async function kvPushSyncEvent(event: SyncEvent): Promise<void> {
+  const kv = getKvConfig();
+  if (!kv) return;
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 1500);
+  try {
+    await fetch(`${kv.url}/pipeline`, {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${kv.token}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify([
+        ['RPUSH', KV_EVENTS_LIST_KEY, JSON.stringify(event)],
+        ['LTRIM', KV_EVENTS_LIST_KEY, -KV_EVENTS_MAX_ITEMS, -1],
+        ['EXPIRE', KV_EVENTS_LIST_KEY, 604800],
+      ]),
+      signal: controller.signal,
+    });
+  } catch {
+    // Non-fatal: local JSONL log + SSE remain operational
+  } finally {
+    clearTimeout(timeout);
+  }
+}
+
+async function kvReadSyncEvents(limit: number): Promise<SyncEvent[] | null> {
+  const kv = getKvConfig();
+  if (!kv) return null;
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 1500);
+  try {
+    const res = await fetch(`${kv.url}/lrange/${KV_EVENTS_LIST_KEY}/-${limit}/-1`, {
+      headers: { Authorization: `Bearer ${kv.token}` },
+      signal: controller.signal,
+    });
+    if (!res.ok) return null;
+    const data = (await res.json()) as { result?: string[] };
+    if (!Array.isArray(data?.result)) return null;
+    const parsed: SyncEvent[] = [];
+    for (const rawItem of data.result) {
+      try {
+        parsed.push(JSON.parse(rawItem) as SyncEvent);
+      } catch {
+        // Skip malformed KV entry
+      }
+    }
+    return parsed;
+  } catch {
+    return null;
+  } finally {
+    clearTimeout(timeout);
+  }
+}
 
 /**
  * Resolves the writable directory for sync events.
  * Prefers src/data/ inside project root, with graceful fallback to os.tmpdir().
  */
 function resolveLogDir(): string {
-  const primaryDir = path.join(process.cwd(), 'src', 'data');
+  const primaryDir = getConfiguredDataDir();
   try {
     if (!fs.existsSync(primaryDir)) {
       fs.mkdirSync(primaryDir, { recursive: true });
@@ -118,6 +183,9 @@ export async function appendSyncEvent(
     console.error('[eventLog] Failed to append event to file:', err);
   }
 
+  // Replicate to distributed Upstash Redis / Vercel KV when configured
+  await kvPushSyncEvent(event);
+
   // Broadcast instantly to active in-process SSE listeners
   globalEventEmitter.emit('sync_event', event);
 
@@ -137,7 +205,11 @@ export async function readSyncEvents(options?: {
   const events: SyncEvent[] = [];
 
   if (!fs.existsSync(activePath)) {
-    return [];
+    const kvEvents = await kvReadSyncEvents(limit);
+    if (!kvEvents || kvEvents.length === 0) return [];
+    if (!options?.lastEventId) return kvEvents.slice(-limit);
+    const idx = kvEvents.findIndex((e) => e.id === options.lastEventId);
+    return (idx >= 0 ? kvEvents.slice(idx + 1) : kvEvents).slice(-limit);
   }
 
   try {

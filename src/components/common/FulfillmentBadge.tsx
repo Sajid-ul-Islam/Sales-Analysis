@@ -77,7 +77,7 @@ export function FulfillmentBadge({
     Icon = Store;
   }
 
-  const paddingClass = size === 'sm' ? 'px-1.5 py-0.5 text-[10px]' : 'px-2.5 py-1 text-xs';
+  const paddingClass = size === 'sm' ? 'px-1.5 py-0.5 text-[11px]' : 'px-2.5 py-1 text-xs';
 
   return (
     <span

@@ -245,7 +245,7 @@ export function ProductAnalysisTab({
               <h2 className="text-base sm:text-lg font-bold font-headline text-slate-900 dark:text-white">
                 Product & Merchandising Analytics
               </h2>
-              <span className="px-2 py-0.5 rounded-full text-2xs font-extrabold bg-primary/10 text-primary-dark dark:text-orange-400 border border-primary/20">
+              <span className="px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-primary/10 text-primary-dark dark:text-orange-400 border border-primary/20">
                 {summary.totalProducts} Active Products
               </span>
             </div>
@@ -349,7 +349,7 @@ export function ProductAnalysisTab({
         {/* Metric 1: Total Units & Revenue */}
         <div className="bg-white dark:bg-[#0A0A0A] p-4 rounded-2xl border border-slate-200/90 dark:border-[#1F1F1F] shadow-2xs flex flex-col justify-between">
           <div className="flex items-center justify-between">
-            <span className="text-2xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+            <span className="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">
               Net Delivered Sales
             </span>
             <span className="p-1 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
@@ -360,13 +360,13 @@ export function ProductAnalysisTab({
             <div className="text-xl sm:text-2xl font-black font-headline text-slate-900 dark:text-white">
               ৳{summary.totalDeliveredRevenue.toLocaleString()}
             </div>
-            <div className="flex items-center gap-1.5 text-2xs text-slate-500 dark:text-slate-400 mt-0.5 flex-wrap">
+            <div className="flex items-center gap-1.5 text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 flex-wrap">
               <span className="font-bold text-slate-700 dark:text-slate-300 font-mono">
                 {summary.totalDeliveredUnits.toLocaleString()} units
               </span>
               <span>delivered of {summary.totalUnitsSold.toLocaleString()} ordered</span>
             </div>
-            <div className="mt-1.5 flex items-center gap-1.5 text-[10px] font-mono flex-wrap">
+            <div className="mt-1.5 flex items-center gap-1.5 text-[11px] font-mono flex-wrap">
               <span className="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-[#141414] text-slate-700 dark:text-slate-300 font-semibold">
                 {summary.cogsCoveragePercent > 0
                   ? `COGS: ৳${Math.round(summary.totalExactCogs).toLocaleString()}`
@@ -390,7 +390,7 @@ export function ProductAnalysisTab({
         {/* Metric 2: Average Sold Price & MRP Spread */}
         <div className="bg-white dark:bg-[#0A0A0A] p-4 rounded-2xl border border-slate-200/90 dark:border-[#1F1F1F] shadow-2xs flex flex-col justify-between">
           <div className="flex items-center justify-between">
-            <span className="text-2xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+            <span className="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">
               Average Sold Price
             </span>
             <span className="p-1 rounded-lg bg-blue-500/10 text-blue-600 dark:text-blue-400">
@@ -401,7 +401,7 @@ export function ProductAnalysisTab({
             <div className="text-xl sm:text-2xl font-black font-headline text-slate-900 dark:text-white">
               ৳{summary.avgProductSellingPrice.toLocaleString()}
             </div>
-            <div className="flex items-center gap-1.5 text-2xs text-slate-500 dark:text-slate-400 mt-0.5">
+            <div className="flex items-center gap-1.5 text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
               <span className="font-bold text-emerald-600 dark:text-emerald-400 font-mono">
                 {summary.avgDiscountDepth}% avg discount
               </span>
@@ -413,7 +413,7 @@ export function ProductAnalysisTab({
         {/* Metric 3: Multi-Item Basket Rate */}
         <div className="bg-white dark:bg-[#0A0A0A] p-4 rounded-2xl border border-slate-200/90 dark:border-[#1F1F1F] shadow-2xs flex flex-col justify-between">
           <div className="flex items-center justify-between">
-            <span className="text-2xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+            <span className="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">
               Multi-Item Basket Rate
             </span>
             <span className="p-1 rounded-lg bg-indigo-500/10 text-indigo-600 dark:text-indigo-400">
@@ -424,7 +424,7 @@ export function ProductAnalysisTab({
             <div className="text-xl sm:text-2xl font-black font-headline text-slate-900 dark:text-white font-mono">
               {summary.multiItemOrderRate}%
             </div>
-            <div className="text-2xs text-slate-500 dark:text-slate-400 mt-0.5">
+            <div className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
               <span className="font-bold text-slate-700 dark:text-slate-300 font-mono">
                 {summary.multiItemOrdersCount} orders
               </span>
@@ -436,7 +436,7 @@ export function ProductAnalysisTab({
         {/* Metric 4: Top Performer Star */}
         <div className="bg-white dark:bg-[#0A0A0A] p-4 rounded-2xl border border-slate-200/90 dark:border-[#1F1F1F] shadow-2xs flex flex-col justify-between">
           <div className="flex items-center justify-between">
-            <span className="text-2xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+            <span className="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">
               Top Revenue Driver
             </span>
             <span className="p-1 rounded-lg bg-amber-500/10 text-amber-600 dark:text-amber-400">
@@ -447,7 +447,7 @@ export function ProductAnalysisTab({
             <div className="text-sm sm:text-base font-bold font-headline text-slate-900 dark:text-white truncate" title={summary.topRevenueProduct?.title || 'N/A'}>
               {summary.topRevenueProduct?.title || 'N/A'}
             </div>
-            <div className="flex items-center gap-1.5 text-2xs text-slate-500 dark:text-slate-400 mt-0.5">
+            <div className="flex items-center gap-1.5 text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
               <span className="font-bold text-emerald-600 dark:text-emerald-400 font-mono">
                 ৳{summary.topRevenueProduct ? summary.topRevenueProduct.deliveredRevenue.toLocaleString() : '0'}
               </span>
@@ -459,7 +459,7 @@ export function ProductAnalysisTab({
         {/* Metric 5: Pareto Class A Share */}
         <div className="bg-white dark:bg-[#0A0A0A] p-4 rounded-2xl border border-slate-200/90 dark:border-[#1F1F1F] shadow-2xs flex flex-col justify-between col-span-2 lg:col-span-1">
           <div className="flex items-center justify-between">
-            <span className="text-2xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+            <span className="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">
               Pareto Class A (80% GMV)
             </span>
             <span className="p-1 rounded-lg bg-purple-500/10 text-purple-600 dark:text-purple-400">
@@ -470,7 +470,7 @@ export function ProductAnalysisTab({
             <div className="text-xl sm:text-2xl font-black font-headline text-slate-900 dark:text-white">
               {summary.abcSummary.classACount} Products
             </div>
-            <div className="text-2xs text-slate-500 dark:text-slate-400 mt-0.5">
+            <div className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
               Generate <span className="font-bold text-slate-700 dark:text-slate-300 font-mono">৳{summary.abcSummary.classARevenue.toLocaleString()}</span> (80% of sales)
             </div>
           </div>
@@ -602,10 +602,10 @@ export function ProductAnalysisTab({
           </div>
 
           {/* Master Product Table */}
-          <div className="w-full overflow-x-auto rounded-2xl border border-slate-200/90 dark:border-[#1F1F1F] bg-white dark:bg-[#0A0A0A] shadow-2xs">
+          <div className="w-full min-w-0 overflow-x-auto rounded-2xl border border-slate-200/90 dark:border-[#1F1F1F] bg-white dark:bg-[#0A0A0A] shadow-2xs">
             <table className="w-full text-left border-collapse text-xs">
               <thead>
-                <tr className="border-b border-slate-200/90 dark:border-[#1F1F1F] bg-slate-50/75 dark:bg-[#0E0E0E] text-slate-500 dark:text-slate-400 font-bold uppercase tracking-wider text-2xs">
+                <tr className="border-b border-slate-200/90 dark:border-[#1F1F1F] bg-slate-50/75 dark:bg-[#0E0E0E] text-slate-500 dark:text-slate-400 font-bold uppercase tracking-wider text-[11px]">
                   <th className="py-3 px-3.5">ABC</th>
                   <th className="py-3 px-3.5">Product Title & Category</th>
                   <th
@@ -660,7 +660,7 @@ export function ProductAnalysisTab({
               <tbody className="divide-y divide-slate-100 dark:divide-[#171717]">
                 {paginatedProducts.length === 0 ? (
                   <tr>
-                    <td colSpan={9} className="py-12 text-center text-slate-400">
+                    <td colSpan={9} className="py-12 text-center text-slate-600 dark:text-slate-400">
                       No products match the selected filters.
                     </td>
                   </tr>
@@ -672,6 +672,7 @@ export function ProductAnalysisTab({
                     return (
                       <tr
                         key={p.id}
+                        role="button"
                         tabIndex={0}
                         className="hover:bg-slate-50/80 dark:hover:bg-[#121212]/80 transition-colors group cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/50"
                         onClick={() => setInspectingProduct(p)}
@@ -685,7 +686,7 @@ export function ProductAnalysisTab({
                         {/* ABC Badge */}
                         <td className="py-3 px-3.5 whitespace-nowrap">
                           <span
-                            className={`inline-flex items-center justify-center w-6 h-6 rounded-lg font-black text-2xs ${
+                            className={`inline-flex items-center justify-center w-6 h-6 rounded-lg font-black text-[11px] ${
                               p.abcCategory === 'A'
                                 ? 'bg-purple-100 text-purple-700 dark:bg-purple-950/40 dark:text-purple-300 border border-purple-200 dark:border-purple-800'
                                 : p.abcCategory === 'B'
@@ -705,17 +706,17 @@ export function ProductAnalysisTab({
                               {p.title}
                             </span>
                             {isTop && (
-                              <span className="shrink-0 px-1 py-0.2 rounded-xs bg-amber-500/10 text-amber-600 dark:text-amber-400 font-extrabold text-3xs border border-amber-500/20">
+                              <span className="shrink-0 px-1 py-0.5 rounded-xs bg-amber-500/10 text-amber-600 dark:text-amber-400 font-extrabold text-[11px] border border-amber-500/20">
                                 Star
                               </span>
                             )}
                             {isHighRisk && (
-                              <span className="shrink-0 px-1 py-0.2 rounded-xs bg-rose-500/10 text-rose-600 dark:text-rose-400 font-extrabold text-3xs border border-rose-500/20">
+                              <span className="shrink-0 px-1 py-0.5 rounded-xs bg-rose-500/10 text-rose-600 dark:text-rose-400 font-extrabold text-[11px] border border-rose-500/20">
                                 High Return
                               </span>
                             )}
                           </div>
-                          <div className="flex items-center gap-2 mt-0.5 text-2xs text-slate-500 dark:text-slate-400">
+                          <div className="flex items-center gap-2 mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">
                             <span className="truncate">{p.category}</span>
                             <span>•</span>
                             <span className="font-mono">{p.variationsCount} sizes</span>
@@ -729,21 +730,21 @@ export function ProductAnalysisTab({
                               ৳{p.avgSellingPrice.toLocaleString()}
                             </span>
                             {p.hasDiscount && (
-                              <span className="text-2xs line-through text-slate-400">
+                              <span className="text-[11px] line-through text-slate-600 dark:text-slate-400">
                                 ৳{p.mrp.toLocaleString()}
                               </span>
                             )}
                           </div>
                           <div className="flex items-center gap-2 mt-0.5">
                             {p.hasDiscount ? (
-                              <span className="text-2xs font-bold text-emerald-600 dark:text-emerald-400">
+                              <span className="text-[11px] font-bold text-emerald-600 dark:text-emerald-400">
                                 {p.avgDiscountPercent}% off
                               </span>
                             ) : (
-                              <span className="text-2xs text-slate-400">Full Price (MRP)</span>
+                              <span className="text-[11px] text-slate-600 dark:text-slate-400">Full Price (MRP)</span>
                             )}
                             <span className="text-slate-300 dark:text-slate-600">•</span>
-                            <span className="text-2xs text-slate-500 dark:text-slate-400 font-mono flex items-center gap-1">
+                            <span className="text-[11px] text-slate-500 dark:text-slate-400 font-mono flex items-center gap-1">
                               {p.hasExactCogs ? (
                                 <>
                                   <span>COGS: {p.cogsDisplay}</span>
@@ -769,7 +770,7 @@ export function ProductAnalysisTab({
                           <span className="font-bold text-slate-900 dark:text-white text-xs">
                             {p.totalGrossUnits}
                           </span>
-                          <div className="text-2xs text-slate-400">
+                          <div className="text-[11px] text-slate-600 dark:text-slate-400">
                             {p.totalDeliveredUnits} del • {p.totalReturnedUnits} ret
                           </div>
                         </td>
@@ -779,7 +780,7 @@ export function ProductAnalysisTab({
                           <div className="font-bold text-slate-900 dark:text-white">
                             ৳{p.deliveredRevenue.toLocaleString()}
                           </div>
-                          <div className="text-2xs text-slate-400 flex items-center gap-1">
+                          <div className="text-[11px] text-slate-600 dark:text-slate-400 flex items-center gap-1">
                             {p.hasExactCogs ? (
                               <>
                                 <span
@@ -792,7 +793,7 @@ export function ProductAnalysisTab({
                                   Margin: {p.grossMarginPercent}%
                                 </span>
                                 <span
-                                  className="inline-flex items-center px-1 py-0.2 rounded text-[9px] font-semibold bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800"
+                                  className="inline-flex items-center px-1 py-0.5 rounded text-[11px] font-semibold bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800"
                                   title={
                                     p.cogsSource === 'MANAGEMENT_SPECIFIED'
                                       ? 'Management-specified product COGS'
@@ -803,7 +804,7 @@ export function ProductAnalysisTab({
                                 </span>
                               </>
                             ) : (
-                              <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[9px] font-semibold bg-amber-50 text-amber-700 dark:bg-amber-950/60 dark:text-amber-300 border border-amber-200 dark:border-amber-800">
+                              <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[11px] font-semibold bg-amber-50 text-amber-700 dark:bg-amber-950/60 dark:text-amber-300 border border-amber-200 dark:border-amber-800">
                                 didn&apos;tget
                               </span>
                             )}
@@ -813,7 +814,7 @@ export function ProductAnalysisTab({
                         {/* Return Rate */}
                         <td className="py-3 px-3 whitespace-nowrap text-center font-mono">
                           <span
-                            className={`inline-flex items-center px-2 py-0.5 rounded-full text-2xs font-extrabold ${
+                            className={`inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-extrabold ${
                               p.returnRate >= 25
                                 ? 'bg-rose-100 text-rose-700 dark:bg-rose-950/40 dark:text-rose-300 border border-rose-200 dark:border-rose-900'
                                 : p.returnRate >= 15
@@ -827,24 +828,24 @@ export function ProductAnalysisTab({
 
                         {/* Velocity (units/day) */}
                         <td className="py-3 px-3 whitespace-nowrap text-center font-mono text-xs font-semibold text-slate-700 dark:text-slate-300">
-                          {p.dailyVelocity} <span className="text-2xs text-slate-400">/day</span>
+                          {p.dailyVelocity} <span className="text-[11px] text-slate-600 dark:text-slate-400">/day</span>
                         </td>
 
                         {/* Sweet Spot Price */}
                         <td className="py-3 px-3 whitespace-nowrap font-mono">
                           {p.optimalPricePoint ? (
                             <div className="flex items-center gap-1.5">
-                              <span className="px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 font-bold text-2xs border border-emerald-500/20">
+                              <span className="px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 font-bold text-[11px] border border-emerald-500/20">
                                 ৳{p.optimalPricePoint.price.toLocaleString()}
                               </span>
                               {p.optimalPricePoint.discountPercent > 0 && (
-                                <span className="text-2xs text-slate-400">
+                                <span className="text-[11px] text-slate-600 dark:text-slate-400">
                                   ({p.optimalPricePoint.discountPercent}% off)
                                 </span>
                               )}
                             </div>
                           ) : (
-                            <span className="text-2xs text-slate-400">৳{p.mrp}</span>
+                            <span className="text-[11px] text-slate-600 dark:text-slate-400">৳{p.mrp}</span>
                           )}
                         </td>
 
@@ -856,7 +857,7 @@ export function ProductAnalysisTab({
                               e.stopPropagation();
                               setInspectingProduct(p);
                             }}
-                            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-primary hover:text-white dark:bg-[#1A1A1A] dark:hover:bg-primary text-slate-700 dark:text-slate-200 text-2xs font-bold transition-all cursor-pointer"
+                            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-primary hover:text-white dark:bg-[#1A1A1A] dark:hover:bg-primary text-slate-700 dark:text-slate-200 text-[11px] font-bold transition-all cursor-pointer"
                           >
                             <span>Inspect</span>
                             <ChevronRight className="w-3 h-3" />
@@ -945,13 +946,13 @@ export function ProductAnalysisTab({
                         <h4 className="text-sm font-bold font-headline text-slate-900 dark:text-white truncate">
                           {p.title}
                         </h4>
-                        <div className="flex items-center gap-2 text-2xs text-slate-500 dark:text-slate-400 mt-0.5">
+                        <div className="flex items-center gap-2 text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
                           <span>{p.category}</span>
                           <span>•</span>
                           <span>Base MRP: ৳{p.mrp.toLocaleString()}</span>
                         </div>
                       </div>
-                      <span className="px-2 py-0.5 rounded-full text-2xs font-extrabold bg-primary/10 text-primary-dark dark:text-orange-400 border border-primary/20">
+                      <span className="px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-primary/10 text-primary-dark dark:text-orange-400 border border-primary/20">
                         {p.pricePoints.length} Price Tiers
                       </span>
                     </div>
@@ -959,7 +960,7 @@ export function ProductAnalysisTab({
                     {/* Price Points Table */}
                     <div className="mt-3.5 overflow-x-auto min-w-0 w-full rounded-xl border border-slate-100 dark:border-[#171717]">
                       <table className="w-full text-left text-xs">
-                        <thead className="bg-slate-50/75 dark:bg-[#0E0E0E] text-2xs font-bold text-slate-500 dark:text-slate-400 border-b border-slate-100 dark:border-[#171717]">
+                        <thead className="bg-slate-50/75 dark:bg-[#0E0E0E] text-[11px] font-bold text-slate-500 dark:text-slate-400 border-b border-slate-100 dark:border-[#171717]">
                           <tr>
                             <th className="py-2 px-2.5">Sold Price</th>
                             <th className="py-2 px-2 text-right">COGS</th>
@@ -971,7 +972,7 @@ export function ProductAnalysisTab({
                             <th className="py-2 px-2.5 text-right">Status</th>
                           </tr>
                         </thead>
-                        <tbody className="divide-y divide-slate-100 dark:divide-[#171717] font-mono text-2xs">
+                        <tbody className="divide-y divide-slate-100 dark:divide-[#171717] font-mono text-[11px]">
                           {p.pricePoints.map((pp) => {
                             const unitCogsVal =
                               p.unitCogs ??
@@ -1018,11 +1019,11 @@ export function ProductAnalysisTab({
                               </td>
                               <td className="py-2 px-2.5 text-right">
                                 {pp.isSweetSpot ? (
-                                  <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-sm bg-emerald-500 text-white font-extrabold text-3xs">
+                                  <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-sm bg-emerald-500 text-white font-extrabold text-[11px]">
                                     👑 Sweet Spot
                                   </span>
                                 ) : (
-                                  <span className="text-3xs text-slate-400">Secondary</span>
+                                  <span className="text-[11px] text-slate-600 dark:text-slate-400">Secondary</span>
                                 )}
                               </td>
                             </tr>
@@ -1033,7 +1034,7 @@ export function ProductAnalysisTab({
                     </div>
                   </div>
 
-                  <div className="mt-3.5 pt-3 border-t border-slate-100 dark:border-[#171717] flex items-center justify-between text-2xs">
+                  <div className="mt-3.5 pt-3 border-t border-slate-100 dark:border-[#171717] flex items-center justify-between text-[11px]">
                     <span className="text-slate-500 dark:text-slate-400">
                       Recommendation: Optimal price point is{' '}
                       <span className="font-bold text-emerald-600 dark:text-emerald-400 font-mono">
@@ -1061,11 +1062,11 @@ export function ProductAnalysisTab({
           {/* Basket Overview Strip */}
           <div className="grid grid-cols-1 md:grid-cols-4 gap-3.5">
             <div className="bg-white dark:bg-[#0A0A0A] p-4 rounded-2xl border border-slate-200/90 dark:border-[#1F1F1F] shadow-2xs">
-              <span className="text-2xs font-bold uppercase text-slate-500">1 Item Only (Solo)</span>
+              <span className="text-[11px] font-bold uppercase text-slate-500">1 Item Only (Solo)</span>
               <div className="text-xl font-black font-headline text-slate-900 dark:text-white mt-1">
                 {summary.basketSizeDistribution.singleItemOrders.toLocaleString()} Orders
               </div>
-              <p className="text-2xs text-slate-400 mt-0.5">
+              <p className="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">
                 {summary.totalOrdersCount > 0
                   ? (
                       (summary.basketSizeDistribution.singleItemOrders / summary.totalOrdersCount) *
@@ -1077,27 +1078,27 @@ export function ProductAnalysisTab({
             </div>
 
             <div className="bg-white dark:bg-[#0A0A0A] p-4 rounded-2xl border border-slate-200/90 dark:border-[#1F1F1F] shadow-2xs">
-              <span className="text-2xs font-bold uppercase text-slate-500">2 Items (Duo Basket)</span>
+              <span className="text-[11px] font-bold uppercase text-slate-500">2 Items (Duo Basket)</span>
               <div className="text-xl font-black font-headline text-indigo-600 dark:text-indigo-400 mt-1">
                 {summary.basketSizeDistribution.twoItemOrders.toLocaleString()} Orders
               </div>
-              <p className="text-2xs text-slate-400 mt-0.5">Primary multi-item cross-sell target</p>
+              <p className="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">Primary multi-item cross-sell target</p>
             </div>
 
             <div className="bg-white dark:bg-[#0A0A0A] p-4 rounded-2xl border border-slate-200/90 dark:border-[#1F1F1F] shadow-2xs">
-              <span className="text-2xs font-bold uppercase text-slate-500">3 Items (Trio Bundle)</span>
+              <span className="text-[11px] font-bold uppercase text-slate-500">3 Items (Trio Bundle)</span>
               <div className="text-xl font-black font-headline text-purple-600 dark:text-purple-400 mt-1">
                 {summary.basketSizeDistribution.threeItemOrders.toLocaleString()} Orders
               </div>
-              <p className="text-2xs text-slate-400 mt-0.5">High basket value transactions</p>
+              <p className="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">High basket value transactions</p>
             </div>
 
             <div className="bg-white dark:bg-[#0A0A0A] p-4 rounded-2xl border border-slate-200/90 dark:border-[#1F1F1F] shadow-2xs">
-              <span className="text-2xs font-bold uppercase text-slate-500">4+ Items (Bulk Basket)</span>
+              <span className="text-[11px] font-bold uppercase text-slate-500">4+ Items (Bulk Basket)</span>
               <div className="text-xl font-black font-headline text-emerald-600 dark:text-emerald-400 mt-1">
                 {summary.basketSizeDistribution.fourPlusItemOrders.toLocaleString()} Orders
               </div>
-              <p className="text-2xs text-slate-400 mt-0.5">VIP wardrobe shopper orders</p>
+              <p className="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">VIP wardrobe shopper orders</p>
             </div>
           </div>
 
@@ -1135,7 +1136,7 @@ export function ProductAnalysisTab({
                 </div>
 
                 {activeSimulatorProduct.topCompanionProducts.length === 0 ? (
-                  <div className="py-6 text-center text-xs text-slate-400">
+                  <div className="py-6 text-center text-xs text-slate-600 dark:text-slate-400">
                     No multi-item companion orders recorded yet for this product.
                   </div>
                 ) : (
@@ -1146,7 +1147,7 @@ export function ProductAnalysisTab({
                         className="p-3.5 rounded-xl bg-slate-50 dark:bg-[#121212] border border-slate-200/80 dark:border-[#1F1F1F] flex flex-col justify-between"
                       >
                         <div>
-                          <div className="flex items-center justify-between text-2xs font-extrabold text-slate-400 uppercase tracking-wider mb-1">
+                          <div className="flex items-center justify-between text-[11px] font-extrabold text-slate-600 dark:text-slate-400 uppercase tracking-wider mb-1">
                             <span>Rank #{idx + 1} Cross-Sell</span>
                             <span className="font-mono text-emerald-600 dark:text-emerald-400">
                               Lift {comp.lift}x
@@ -1155,12 +1156,12 @@ export function ProductAnalysisTab({
                           <div className="text-xs font-bold text-slate-900 dark:text-white line-clamp-2">
                             {comp.targetProduct}
                           </div>
-                          <div className="text-2xs text-slate-500 mt-0.5">
+                          <div className="text-[11px] text-slate-500 mt-0.5">
                             Category: {comp.targetCategory}
                           </div>
                         </div>
 
-                        <div className="mt-3 pt-2.5 border-t border-slate-200/60 dark:border-[#1E1E1E] flex items-center justify-between text-2xs font-mono">
+                        <div className="mt-3 pt-2.5 border-t border-slate-200/60 dark:border-[#1E1E1E] flex items-center justify-between text-[11px] font-mono">
                           <span className="text-slate-600 dark:text-slate-400">
                             {comp.pairCount} shared orders
                           </span>
@@ -1182,9 +1183,9 @@ export function ProductAnalysisTab({
               Top Empirical Product Co-Occurrence Pairs (Apriori Rules)
             </h3>
 
-            <div className="w-full overflow-x-auto rounded-xl border border-slate-100 dark:border-[#1F1F1F]">
+            <div className="w-full min-w-0 overflow-x-auto rounded-xl border border-slate-100 dark:border-[#1F1F1F]">
               <table className="w-full text-left text-xs">
-                <thead className="bg-slate-50/75 dark:bg-[#0E0E0E] text-2xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 border-b border-slate-100 dark:border-[#1F1F1F]">
+                <thead className="bg-slate-50/75 dark:bg-[#0E0E0E] text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 border-b border-slate-100 dark:border-[#1F1F1F]">
                   <tr>
                     <th className="py-2.5 px-3">Product A</th>
                     <th className="py-2.5 px-3">Product B</th>
@@ -1195,7 +1196,7 @@ export function ProductAnalysisTab({
                     <th className="py-2.5 px-3 text-right font-mono">Avg Basket Total</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100 dark:divide-[#171717] font-mono text-2xs">
+                <tbody className="divide-y divide-slate-100 dark:divide-[#171717] font-mono text-[11px]">
                   {marketBasketPairs.slice(0, 15).map((pair, idx) => (
                     <tr key={idx} className="hover:bg-slate-50 dark:hover:bg-[#121212] transition-colors">
                       <td className="py-2.5 px-3 font-bold text-slate-900 dark:text-white font-sans max-w-[200px] truncate">
@@ -1259,7 +1260,7 @@ export function ProductAnalysisTab({
                     >
                       <span>Size {anom.size}:</span>
                       <span className="text-rose-600 dark:text-rose-400 font-black">{anom.returnRate}% Returns</span>
-                      <span className="text-2xs opacity-80">({anom.returnedUnits}/{anom.grossUnits} un)</span>
+                      <span className="text-[11px] opacity-80">({anom.returnedUnits}/{anom.grossUnits} un)</span>
                     </span>
                   ))}
                 </div>
@@ -1268,9 +1269,9 @@ export function ProductAnalysisTab({
           )}
 
           {/* Per-Product Size Breakdown Table */}
-          <div className="w-full overflow-x-auto rounded-2xl border border-slate-200/90 dark:border-[#1F1F1F] bg-white dark:bg-[#0A0A0A] shadow-2xs">
+          <div className="w-full min-w-0 overflow-x-auto rounded-2xl border border-slate-200/90 dark:border-[#1F1F1F] bg-white dark:bg-[#0A0A0A] shadow-2xs">
             <table className="w-full text-left text-xs">
-              <thead className="bg-slate-50/75 dark:bg-[#0E0E0E] text-2xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 border-b border-slate-100 dark:border-[#1F1F1F]">
+              <thead className="bg-slate-50/75 dark:bg-[#0E0E0E] text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 border-b border-slate-100 dark:border-[#1F1F1F]">
                 <tr>
                   <th className="py-3 px-3.5">Product Title</th>
                   <th className="py-3 px-3">Available Sizes & Quantities</th>
@@ -1287,7 +1288,7 @@ export function ProductAnalysisTab({
                     <tr key={p.id} className="hover:bg-slate-50/80 dark:hover:bg-[#121212]/80 transition-colors">
                       <td className="py-3 px-3.5 font-bold text-slate-900 dark:text-white max-w-[240px] truncate">
                         {p.title}
-                        <div className="text-2xs text-slate-400 font-normal">{p.category}</div>
+                        <div className="text-[11px] text-slate-600 dark:text-slate-400 font-normal">{p.category}</div>
                       </td>
 
                       <td className="py-3 px-3">
@@ -1295,7 +1296,7 @@ export function ProductAnalysisTab({
                           {p.sizes.map((sz) => (
                             <span
                               key={sz.size}
-                              className="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-[#161616] text-slate-700 dark:text-slate-300 font-mono text-2xs"
+                              className="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-[#161616] text-slate-700 dark:text-slate-300 font-mono text-[11px]"
                               title={`${sz.size}: ${sz.grossUnits} sold, ${sz.returnedUnits} returned (${sz.returnRate}%)`}
                             >
                               <strong className="text-slate-900 dark:text-white">{sz.size}</strong>: {sz.grossUnits}un
@@ -1306,7 +1307,7 @@ export function ProductAnalysisTab({
 
                       <td className="py-3 px-3 text-center font-mono">
                         {topSize ? (
-                          <span className="px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-bold text-2xs">
+                          <span className="px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-bold text-[11px]">
                             Size {topSize.size} ({topSize.sharePercent}%)
                           </span>
                         ) : (
@@ -1317,7 +1318,7 @@ export function ProductAnalysisTab({
                       <td className="py-3 px-3 text-center font-mono">
                         {worstSize && worstSize.returnedUnits > 0 ? (
                           <span
-                            className={`px-2 py-0.5 rounded-md text-2xs font-bold ${
+                            className={`px-2 py-0.5 rounded-md text-[11px] font-bold ${
                               worstSize.returnRate >= 25
                                 ? 'bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20'
                                 : 'bg-slate-100 dark:bg-[#161616] text-slate-600 dark:text-slate-400'
@@ -1326,7 +1327,7 @@ export function ProductAnalysisTab({
                             Size {worstSize.size}: {worstSize.returnRate}% ret
                           </span>
                         ) : (
-                          <span className="text-2xs text-emerald-600 dark:text-emerald-400">0% Returns</span>
+                          <span className="text-[11px] text-emerald-600 dark:text-emerald-400">0% Returns</span>
                         )}
                       </td>
                     </tr>
@@ -1356,7 +1357,7 @@ export function ProductAnalysisTab({
               <div className="text-xs text-slate-500 dark:text-slate-400 mt-1">
                 Generates <strong className="text-purple-700 dark:text-purple-300 font-mono">৳{summary.abcSummary.classARevenue.toLocaleString()}</strong> net delivered sales.
               </div>
-              <p className="text-2xs text-slate-500 dark:text-slate-400 mt-2 border-t border-purple-500/10 pt-2">
+              <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-2 border-t border-purple-500/10 pt-2">
                 Operational Rule: High inventory velocity. Must maintain zero out-of-stock buffer.
               </p>
             </div>
@@ -1375,7 +1376,7 @@ export function ProductAnalysisTab({
               <div className="text-xs text-slate-500 dark:text-slate-400 mt-1">
                 Generates <strong className="text-sky-700 dark:text-sky-300 font-mono">৳{summary.abcSummary.classBRevenue.toLocaleString()}</strong> net delivered sales.
               </div>
-              <p className="text-2xs text-slate-500 dark:text-slate-400 mt-2 border-t border-sky-500/10 pt-2">
+              <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-2 border-t border-sky-500/10 pt-2">
                 Operational Rule: Moderate steady demand. Restock based on rolling 30-day velocity.
               </p>
             </div>
@@ -1394,16 +1395,16 @@ export function ProductAnalysisTab({
               <div className="text-xs text-slate-500 dark:text-slate-400 mt-1">
                 Generates <strong className="text-slate-700 dark:text-slate-300 font-mono">৳{summary.abcSummary.classCRevenue.toLocaleString()}</strong> net delivered sales.
               </div>
-              <p className="text-2xs text-slate-500 dark:text-slate-400 mt-2 border-t border-slate-500/10 pt-2">
+              <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-2 border-t border-slate-500/10 pt-2">
                 Operational Rule: Clearance / dead stock review candidate. Bundle with Class A.
               </p>
             </div>
           </div>
 
           {/* Pareto Distribution Table */}
-          <div className="w-full overflow-x-auto rounded-2xl border border-slate-200/90 dark:border-[#1F1F1F] bg-white dark:bg-[#0A0A0A] shadow-2xs">
+          <div className="w-full min-w-0 overflow-x-auto rounded-2xl border border-slate-200/90 dark:border-[#1F1F1F] bg-white dark:bg-[#0A0A0A] shadow-2xs">
             <table className="w-full text-left text-xs">
-              <thead className="bg-slate-50/75 dark:bg-[#0E0E0E] text-2xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 border-b border-slate-100 dark:border-[#1F1F1F]">
+              <thead className="bg-slate-50/75 dark:bg-[#0E0E0E] text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 border-b border-slate-100 dark:border-[#1F1F1F]">
                 <tr>
                   <th className="py-2.5 px-3">Class</th>
                   <th className="py-2.5 px-3">Product Title</th>
@@ -1418,7 +1419,7 @@ export function ProductAnalysisTab({
                   <tr key={p.id} className="hover:bg-slate-50 dark:hover:bg-[#121212] transition-colors">
                     <td className="py-2.5 px-3 font-bold font-mono">
                       <span
-                        className={`inline-block px-2 py-0.5 rounded text-2xs font-black ${
+                        className={`inline-block px-2 py-0.5 rounded text-[11px] font-black ${
                           p.abcCategory === 'A'
                             ? 'bg-purple-100 text-purple-700 dark:bg-purple-950/40 dark:text-purple-300'
                             : p.abcCategory === 'B'
@@ -1445,7 +1446,7 @@ export function ProductAnalysisTab({
                       <button
                         type="button"
                         onClick={() => setInspectingProduct(p)}
-                        className="text-2xs font-bold text-primary hover:underline"
+                        className="text-[11px] font-bold text-primary hover:underline"
                       >
                         Details
                       </button>
@@ -1512,17 +1513,17 @@ export function ProductAnalysisTab({
             {/* Quick Metrics Grid */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
               <div className="p-3 rounded-xl bg-slate-50 dark:bg-[#141414] border border-slate-200/60 dark:border-[#1E1E1E]">
-                <div className="text-3xs font-extrabold uppercase text-slate-400">Base MRP</div>
+                <div className="text-[11px] font-extrabold uppercase text-slate-600 dark:text-slate-400">Base MRP</div>
                 <div className="text-sm font-bold font-mono text-slate-900 dark:text-white mt-0.5">
                   ৳{inspectingProduct.mrp.toLocaleString()}
                 </div>
               </div>
               <div className="p-3 rounded-xl bg-slate-50 dark:bg-[#141414] border border-slate-200/60 dark:border-[#1E1E1E]">
-                <div className="text-3xs font-extrabold uppercase text-slate-400">Net Sales</div>
+                <div className="text-[11px] font-extrabold uppercase text-slate-600 dark:text-slate-400">Net Sales</div>
                 <div className="text-sm font-bold font-mono text-emerald-600 dark:text-emerald-400 mt-0.5">
                   ৳{inspectingProduct.deliveredRevenue.toLocaleString()}
                 </div>
-                <div className="text-[10px] text-slate-400 mt-0.5 flex items-center gap-1 flex-wrap">
+                <div className="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5 flex items-center gap-1 flex-wrap">
                   {inspectingProduct.hasExactCogs ? (
                     <>
                       <span
@@ -1534,25 +1535,25 @@ export function ProductAnalysisTab({
                       >
                         Margin: {inspectingProduct.grossMarginPercent}%
                       </span>
-                      <span className="text-[9px] font-semibold text-slate-500 dark:text-slate-400">
+                      <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
                         ({inspectingProduct.cogsSource === 'MANAGEMENT_SPECIFIED' ? 'MGMT' : 'WC'} COGS: ৳{Math.round(inspectingProduct.estimatedCogs).toLocaleString()})
                       </span>
                     </>
                   ) : (
-                    <span className="inline-flex items-center px-1 py-0.2 rounded text-[9px] font-semibold bg-amber-50 text-amber-700 dark:bg-amber-950/60 dark:text-amber-300 border border-amber-200 dark:border-amber-800">
+                    <span className="inline-flex items-center px-1 py-0.5 rounded text-[11px] font-semibold bg-amber-50 text-amber-700 dark:bg-amber-950/60 dark:text-amber-300 border border-amber-200 dark:border-amber-800">
                       didn&apos;tget
                     </span>
                   )}
                 </div>
               </div>
               <div className="p-3 rounded-xl bg-slate-50 dark:bg-[#141414] border border-slate-200/60 dark:border-[#1E1E1E]">
-                <div className="text-3xs font-extrabold uppercase text-slate-400">Units Sold</div>
+                <div className="text-[11px] font-extrabold uppercase text-slate-600 dark:text-slate-400">Units Sold</div>
                 <div className="text-sm font-bold font-mono text-slate-900 dark:text-white mt-0.5">
                   {inspectingProduct.totalGrossUnits} un
                 </div>
               </div>
               <div className="p-3 rounded-xl bg-slate-50 dark:bg-[#141414] border border-slate-200/60 dark:border-[#1E1E1E]">
-                <div className="text-3xs font-extrabold uppercase text-slate-400">Return Rate</div>
+                <div className="text-[11px] font-extrabold uppercase text-slate-600 dark:text-slate-400">Return Rate</div>
                 <div className="text-sm font-bold font-mono text-slate-900 dark:text-white mt-0.5">
                   {inspectingProduct.returnRate}%
                 </div>
@@ -1566,7 +1567,7 @@ export function ProductAnalysisTab({
               </h4>
               <div className="overflow-x-auto min-w-0 w-full rounded-xl border border-slate-100 dark:border-[#1F1F1F]">
                 <table className="w-full text-left text-xs">
-                  <thead className="bg-slate-50 dark:bg-[#141414] text-2xs font-bold text-slate-500 dark:text-slate-400">
+                  <thead className="bg-slate-50 dark:bg-[#141414] text-[11px] font-bold text-slate-500 dark:text-slate-400">
                     <tr>
                       <th className="py-2 px-2.5">Sold Price</th>
                       <th className="py-2 px-2 text-right">COGS</th>
@@ -1577,7 +1578,7 @@ export function ProductAnalysisTab({
                       <th className="py-2 px-2 text-center">Return %</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-100 dark:divide-[#171717] font-mono text-2xs">
+                  <tbody className="divide-y divide-slate-100 dark:divide-[#171717] font-mono text-[11px]">
                     {inspectingProduct.pricePoints.map((pp) => {
                       const hasExact = inspectingProduct.hasExactCogs;
                       const unitCogs =
@@ -1641,11 +1642,11 @@ export function ProductAnalysisTab({
                 {inspectingProduct.sizes.map((sz) => (
                   <div
                     key={sz.size}
-                    className="p-2.5 rounded-xl bg-slate-50 dark:bg-[#141414] border border-slate-100 dark:border-[#1E1E1E] text-2xs font-mono"
+                    className="p-2.5 rounded-xl bg-slate-50 dark:bg-[#141414] border border-slate-100 dark:border-[#1E1E1E] text-[11px] font-mono"
                   >
                     <div className="font-bold text-slate-900 dark:text-white flex items-center justify-between">
                       <span>Size {sz.size}</span>
-                      <span className="text-slate-400 font-normal">{sz.sharePercent}%</span>
+                      <span className="text-slate-600 dark:text-slate-400 font-normal">{sz.sharePercent}%</span>
                     </div>
                     <div className="text-slate-500 mt-1">
                       {sz.grossUnits} ordered • {sz.returnedUnits} ret ({sz.returnRate}%)
@@ -1670,8 +1671,8 @@ export function ProductAnalysisTab({
                       <div className="font-bold text-slate-900 dark:text-white truncate max-w-[320px]">
                         {comp.targetProduct}
                       </div>
-                      <div className="flex items-center gap-2 font-mono text-2xs shrink-0">
-                        <span className="text-slate-400">{comp.pairCount} orders</span>
+                      <div className="flex items-center gap-2 font-mono text-[11px] shrink-0">
+                        <span className="text-slate-600 dark:text-slate-400">{comp.pairCount} orders</span>
                         <span className="font-bold text-emerald-600 dark:text-emerald-400">
                           Lift {comp.lift}x
                         </span>

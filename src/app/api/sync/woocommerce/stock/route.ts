@@ -1,10 +1,10 @@
 import { NextResponse } from 'next/server';
 import fs from 'fs';
-import path from 'path';
 import { validateApiRequest } from '@/lib/auth/apiAuth';
 import { checkRateLimit } from '@/lib/auth/rateLimiter';
 import { getSecretsWithOverrides } from '@/lib/secrets';
 import { LocationStockBreakdown } from '@/lib/inventoryEngine';
+import { resolveDataFilePath, resolveWritableDataFilePath } from '@/lib/server/dataDir';
 
 export const dynamic = 'force-dynamic';
 export const maxDuration = 300;
@@ -26,7 +26,7 @@ function getCachedStockData(): WcStockData | null {
   }
 
   try {
-    const filePath = path.join(process.cwd(), 'src', 'data', 'wc-sku-stock.json');
+    const filePath = resolveDataFilePath('wc-sku-stock.json');
     if (fs.existsSync(filePath)) {
       const raw = fs.readFileSync(filePath, 'utf-8');
       memoryStockCache = JSON.parse(raw) as WcStockData;
@@ -43,8 +43,9 @@ function getCachedStockData(): WcStockData | null {
 function persistStockData(data: WcStockData): void {
   memoryStockCache = data;
   lastCacheRead = Date.now();
+  if (process.env.VITEST === 'true' || process.env.NODE_ENV === 'test') return;
   try {
-    const filePath = path.join(process.cwd(), 'src', 'data', 'wc-sku-stock.json');
+    const filePath = resolveWritableDataFilePath('wc-sku-stock.json');
     fs.writeFileSync(filePath, JSON.stringify(data, null, 2), 'utf-8');
   } catch (err: unknown) {
     const msg = err instanceof Error ? err.message : String(err);
@@ -91,9 +92,9 @@ export async function GET(req: Request) {
       data: cached,
     });
   } catch (err: unknown) {
-    const msg = err instanceof Error ? err.message : 'Internal server error while fetching stock data.';
+    console.error('[API /api/sync/woocommerce/stock GET] Error:', err);
     return NextResponse.json(
-      { success: false, statusCode: 500, message: msg },
+      { success: false, statusCode: 500, message: 'Internal server error while fetching stock data.' },
       { status: 500 }
     );
   }
@@ -214,9 +215,9 @@ export async function POST(req: Request) {
       data: syncResult,
     });
   } catch (err: unknown) {
-    const msg = err instanceof Error ? err.message : 'Failed to synchronize live inventory stock.';
+    console.error('[API /api/sync/woocommerce/stock POST] Error:', err);
     return NextResponse.json(
-      { success: false, statusCode: 500, message: msg },
+      { success: false, statusCode: 500, message: 'Failed to synchronize live inventory stock.' },
       { status: 500 }
     );
   }

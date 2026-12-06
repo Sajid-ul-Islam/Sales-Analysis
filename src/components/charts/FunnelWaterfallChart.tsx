@@ -68,12 +68,12 @@ export function FunnelWaterfallChart({
             <React.Fragment key={step.eventName || idx}>
               {/* Drop-off connector bridge */}
               {idx > 0 && (
-                <div className="flex items-center justify-between px-4 py-0.5 text-[10px] text-slate-400 dark:text-slate-500 font-medium">
+                <div className="flex items-center justify-between px-4 py-0.5 text-[11px] text-slate-600 dark:text-slate-400 font-medium">
                   <div className="flex items-center gap-1">
                     <ArrowDown className="w-3 h-3 text-slate-300 dark:text-slate-600" />
                     <span>Drop-off between stages:</span>
                   </div>
-                  <span className="font-mono font-bold text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-950/40 px-1.5 py-0.2 rounded border border-rose-100 dark:border-rose-900/40">
+                  <span className="font-mono font-bold text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-950/40 px-1.5 py-0.5 rounded border border-rose-100 dark:border-rose-900/40">
                     -{step.dropoffRatePercent || 0}%
                   </span>
                 </div>

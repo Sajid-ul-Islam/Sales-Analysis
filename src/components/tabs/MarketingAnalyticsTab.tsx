@@ -270,7 +270,7 @@ export function MarketingAnalyticsTab({
               <h2 className="font-headline text-lg font-bold text-slate-900 dark:text-slate-100 tracking-tight">
                 GA4 & Meta Marketing Analytics
               </h2>
-              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-indigo-50 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-400 border border-indigo-200 dark:border-indigo-800/50">
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-indigo-50 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-400 border border-indigo-200 dark:border-indigo-800/50">
                 Analytics v2.6
               </span>
             </div>
@@ -335,7 +335,7 @@ export function MarketingAnalyticsTab({
             </div>
             <button
               onClick={() => setShowTokenModal(false)}
-              className="text-xs font-bold text-slate-400 hover:text-slate-700 dark:hover:text-slate-200"
+              className="text-xs font-bold text-slate-600 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200"
             >
               ✕
             </button>
@@ -414,7 +414,7 @@ export function MarketingAnalyticsTab({
               <div className="flex items-center gap-1.5">
                 <span className="text-xs font-bold text-slate-900 dark:text-slate-100">Google Analytics 4</span>
                 <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                <span className="text-[10px] font-bold text-emerald-700 dark:text-emerald-400 uppercase">Live Stream</span>
+                <span className="text-[11px] font-bold text-emerald-700 dark:text-emerald-400 uppercase">Live Stream</span>
               </div>
               <div className="text-[11px] text-slate-500 dark:text-slate-400 truncate">
                 Property #{ov?.propertyId || '123456789'} • {ov?.timeZone || 'Asia/Dhaka'} ({ov?.currency || 'BDT'})
@@ -422,7 +422,7 @@ export function MarketingAnalyticsTab({
             </div>
           </div>
           <div className="text-right shrink-0">
-            <span className="text-[10px] text-slate-400 dark:text-slate-500 block font-medium">Realtime Active</span>
+            <span className="text-[11px] text-slate-600 dark:text-slate-400 block font-medium">Realtime Active</span>
             <span className="font-headline text-base font-extrabold text-emerald-600 dark:text-emerald-400 flex items-center justify-end gap-1">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-ping" />
               {ov?.realtimeActiveUsers ?? 125}
@@ -444,7 +444,7 @@ export function MarketingAnalyticsTab({
               <div className="flex items-center gap-1.5">
                 <span className="text-xs font-bold text-slate-900 dark:text-slate-100">Meta Pixel & Ads</span>
                 <span className={`w-2 h-2 rounded-full ${metaReport?.status?.connected ? 'bg-emerald-500' : 'bg-amber-500'}`} />
-                <span className={`text-[10px] font-bold uppercase ${
+                <span className={`text-[11px] font-bold uppercase ${
                   metaReport?.status?.connected ? 'text-emerald-700 dark:text-emerald-400' : 'text-amber-700 dark:text-amber-400'
                 }`}>
                   {metaReport?.status?.connected ? 'Live Connected' : 'Benchmark Mode'}
@@ -456,7 +456,7 @@ export function MarketingAnalyticsTab({
             </div>
           </div>
           <div className="text-right shrink-0">
-            <span className="text-[10px] text-slate-400 dark:text-slate-500 block font-medium">Campaign ROAS</span>
+            <span className="text-[11px] text-slate-600 dark:text-slate-400 block font-medium">Campaign ROAS</span>
             <span className="font-headline text-base font-extrabold text-slate-900 dark:text-slate-100">
               {meta?.purchaseRoas ? `${meta.purchaseRoas}x` : '4.26x'}
             </span>
@@ -505,7 +505,7 @@ export function MarketingAnalyticsTab({
             <span className="font-headline text-xl sm:text-2xl xl:text-3xl font-extrabold text-slate-900 dark:text-slate-100 tracking-tight truncate block" title={formatBDT(metaAdSpend)}>
               {formatBDT(metaAdSpend)}
             </span>
-            <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-slate-100 dark:bg-deepBlack-elevated text-slate-600 dark:text-slate-300 border border-slate-200/60 dark:border-deepBlack-border shrink-0">
+            <span className="text-[11px] font-bold px-2 py-0.5 rounded-md bg-slate-100 dark:bg-deepBlack-elevated text-slate-600 dark:text-slate-300 border border-slate-200/60 dark:border-deepBlack-border shrink-0">
               {dateRange.toUpperCase()}
             </span>
           </div>
@@ -550,7 +550,7 @@ export function MarketingAnalyticsTab({
             <span className="font-headline text-xl sm:text-2xl xl:text-3xl font-extrabold text-purple-700 dark:text-purple-400 tracking-tight truncate block" title={`${blendedRoas}x`}>
               {blendedRoas}x
             </span>
-            <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-purple-100 dark:bg-purple-950/40 text-purple-800 dark:text-purple-300 border border-purple-200/60 dark:border-purple-800/50 shrink-0">
+            <span className="text-[11px] font-bold px-2 py-0.5 rounded-md bg-purple-100 dark:bg-purple-950/40 text-purple-800 dark:text-purple-300 border border-purple-200/60 dark:border-purple-800/50 shrink-0">
               Blended
             </span>
           </div>
@@ -657,7 +657,7 @@ export function MarketingAnalyticsTab({
               Reconciliation: Ad Spend vs Retained Courier Cash
             </h3>
           </div>
-          <span className="text-[11px] text-slate-400 dark:text-slate-500">
+          <span className="text-[11px] text-slate-600 dark:text-slate-400">
             Cross-checks Google Analytics & Meta reported conversions against actual Pathao delivery settlements
           </span>
         </div>
@@ -665,7 +665,7 @@ export function MarketingAnalyticsTab({
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           {/* Box 1: Reported Online Sales */}
           <div className="p-4 rounded-xl bg-slate-50 dark:bg-deepBlack-sidebar border border-slate-200/80 dark:border-deepBlack-border">
-            <span className="text-[10px] font-bold text-indigo-700 dark:text-indigo-400 uppercase block tracking-wider">
+            <span className="text-[11px] font-bold text-indigo-700 dark:text-indigo-400 uppercase block tracking-wider">
               1. GA4 / Meta Reported Sales
             </span>
             <span className="font-headline text-lg font-bold text-slate-900 dark:text-slate-100 block mt-1">
@@ -678,7 +678,7 @@ export function MarketingAnalyticsTab({
 
           {/* Box 2: Reconciled Dispatched Revenue */}
           <div className="p-4 rounded-xl bg-slate-50 dark:bg-deepBlack-sidebar border border-slate-200/80 dark:border-deepBlack-border">
-            <span className="text-[10px] font-bold text-emerald-700 dark:text-emerald-400 uppercase block tracking-wider">
+            <span className="text-[11px] font-bold text-emerald-700 dark:text-emerald-400 uppercase block tracking-wider">
               2. Reconciled Dispatched Revenue
             </span>
             <span className="font-headline text-lg font-bold text-slate-900 dark:text-slate-100 block mt-1">
@@ -691,7 +691,7 @@ export function MarketingAnalyticsTab({
 
           {/* Box 3: Return Loss Impact on Ad Spend */}
           <div className="p-4 rounded-xl bg-slate-50 dark:bg-deepBlack-sidebar border border-slate-200/80 dark:border-deepBlack-border">
-            <span className="text-[10px] font-bold text-rose-700 dark:text-rose-400 uppercase block tracking-wider">
+            <span className="text-[11px] font-bold text-rose-700 dark:text-rose-400 uppercase block tracking-wider">
               3. Courier Return Loss Drag
             </span>
             <span className="font-headline text-lg font-bold text-rose-600 dark:text-rose-400 block mt-1">
@@ -796,7 +796,7 @@ export function MarketingAnalyticsTab({
                 Meta Ad Campaigns Ledger
               </h3>
             </div>
-            <span className="text-[11px] text-slate-400 dark:text-slate-500">
+            <span className="text-[11px] text-slate-600 dark:text-slate-400">
               Ad Account #{metaReport?.status?.adAccountId || 'act_1234567890123456'}
             </span>
           </div>
@@ -826,7 +826,7 @@ export function MarketingAnalyticsTab({
                       </div>
                     </td>
                     <td className="py-2.5 px-3">
-                      <span className={`inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold ${
+                      <span className={`inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold ${
                         camp.status === 'ACTIVE'
                           ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/40'
                           : 'bg-slate-100 dark:bg-deepBlack-elevated text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-deepBlack-border'
@@ -871,7 +871,7 @@ export function MarketingAnalyticsTab({
                 Top Visited Pages
               </h3>
             </div>
-            <span className="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase">GA4 PageViews</span>
+            <span className="text-[11px] font-bold text-slate-600 dark:text-slate-400 uppercase">GA4 PageViews</span>
           </div>
 
           <div className="w-full overflow-x-auto rounded-xl border border-slate-200 dark:border-deepBlack-border bg-white dark:bg-deepBlack-card shadow-2xs min-w-0">
@@ -913,7 +913,7 @@ export function MarketingAnalyticsTab({
                 Geographic Audience
               </h3>
             </div>
-            <span className="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase">Top Cities</span>
+            <span className="text-[11px] font-bold text-slate-600 dark:text-slate-400 uppercase">Top Cities</span>
           </div>
 
           <div className="w-full overflow-x-auto rounded-xl border border-slate-200 dark:border-deepBlack-border bg-white dark:bg-deepBlack-card shadow-2xs min-w-0">

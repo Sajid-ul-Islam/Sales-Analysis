@@ -32,7 +32,7 @@ export function OfflineBanner() {
             <span>Internet connection unavailable. Operating seamlessly from browser IndexedDB cache. Automated live sync is paused.</span>
           </div>
           <div className="shrink-0 flex items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[10px] font-semibold bg-amber-950/60 border border-amber-800/60 text-amber-300">
+            <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[11px] font-semibold bg-amber-950/60 border border-amber-800/60 text-amber-300">
               <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse" />
               Local Cache Protected
             </span>

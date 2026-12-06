@@ -56,7 +56,7 @@ export function SipInventoryBadge({
   if (/mirpur/i.test(inv)) {
     return (
       <span
-        className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-purple-100 text-purple-800 border border-purple-200 dark:bg-purple-950/60 dark:text-purple-300 dark:border-purple-800 font-sans shadow-2xs ${className}`}
+        className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-purple-100 text-purple-800 border border-purple-200 dark:bg-purple-950/60 dark:text-purple-300 dark:border-purple-800 font-sans shadow-2xs ${className}`}
         title="SIP Inventory: Mirpur Outlet"
       >
         <span>🏬</span>
@@ -67,7 +67,7 @@ export function SipInventoryBadge({
   if (/cumilla|comilla/i.test(inv)) {
     return (
       <span
-        className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800 border border-amber-200 dark:bg-amber-950/60 dark:text-amber-300 dark:border-amber-800 font-sans shadow-2xs ${className}`}
+        className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800 border border-amber-200 dark:bg-amber-950/60 dark:text-amber-300 dark:border-amber-800 font-sans shadow-2xs ${className}`}
         title="SIP Inventory: Cumilla Branch"
       >
         <span>🏬</span>
@@ -78,7 +78,7 @@ export function SipInventoryBadge({
   if (/wari/i.test(inv)) {
     return (
       <span
-        className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-teal-100 text-teal-800 border border-teal-200 dark:bg-teal-950/60 dark:text-teal-300 dark:border-teal-800 font-sans shadow-2xs ${className}`}
+        className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-teal-100 text-teal-800 border border-teal-200 dark:bg-teal-950/60 dark:text-teal-300 dark:border-teal-800 font-sans shadow-2xs ${className}`}
         title="SIP Inventory: Wari Branch"
       >
         <span>🏬</span>
@@ -89,7 +89,7 @@ export function SipInventoryBadge({
   if (/sylhet/i.test(inv)) {
     return (
       <span
-        className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-indigo-100 text-indigo-800 border border-indigo-200 dark:bg-indigo-950/60 dark:text-indigo-300 dark:border-indigo-800 font-sans shadow-2xs ${className}`}
+        className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-indigo-100 text-indigo-800 border border-indigo-200 dark:bg-indigo-950/60 dark:text-indigo-300 dark:border-indigo-800 font-sans shadow-2xs ${className}`}
         title="SIP Inventory: Sylhet Branch"
       >
         <span>🏬</span>
@@ -100,7 +100,7 @@ export function SipInventoryBadge({
   if (/exchange/i.test(inv)) {
     return (
       <span
-        className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-violet-100 text-violet-800 border border-violet-200 dark:bg-violet-950/60 dark:text-violet-300 dark:border-violet-800 font-sans shadow-2xs ${className}`}
+        className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-violet-100 text-violet-800 border border-violet-200 dark:bg-violet-950/60 dark:text-violet-300 dark:border-violet-800 font-sans shadow-2xs ${className}`}
         title="Exchange Replacement"
       >
         <span>🔄</span>
@@ -111,7 +111,7 @@ export function SipInventoryBadge({
   // Default: Central Warehouse
   return (
     <span
-      className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-sky-50 text-sky-700 border border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800 font-sans shadow-2xs ${className}`}
+      className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-sky-50 text-sky-700 border border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800 font-sans shadow-2xs ${className}`}
       title="SIP Inventory: Central Warehouse"
     >
       <span>🌐</span>
@@ -341,7 +341,16 @@ export function ItemReturnsTab({ returnedItems, onSelectOrder }: ItemReturnsTabP
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-4.5 xl:gap-5">
         {/* Card 1: Total Returned Quantity (Combined) */}
         <div
+          role="button"
+          tabIndex={0}
+          aria-pressed={typeFilter === 'ALL'}
           onClick={() => setTypeFilter('ALL')}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              setTypeFilter('ALL');
+            }
+          }}
           className={`kpi-card bg-white dark:bg-deepBlack-card rounded-2xl p-3.5 sm:p-4.5 xl:p-5 border transition-all flex flex-col justify-between cursor-pointer hover:shadow-md hover:-translate-y-0.5 active:scale-[0.99] relative overflow-hidden group min-w-0 ${
             typeFilter === 'ALL'
               ? 'border-rose-500 ring-2 ring-rose-500/20 shadow-sm bg-rose-50/20 dark:bg-rose-950/20'
@@ -350,7 +359,7 @@ export function ItemReturnsTab({ returnedItems, onSelectOrder }: ItemReturnsTabP
           title="Click to view all returned units"
         >
           <div className="flex items-center justify-between mb-3 min-w-0">
-            <span className="text-[10px] font-black text-rose-800 dark:text-rose-400 uppercase tracking-wider truncate">Total Returned Quantity</span>
+            <span className="text-[11px] font-black text-rose-800 dark:text-rose-400 uppercase tracking-wider truncate">Total Returned Quantity</span>
             <div className="flex items-center gap-1.5 shrink-0">
               <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-rose-100 dark:bg-rose-950/50 flex items-center justify-center text-rose-600 dark:text-rose-400 shadow-2xs group-hover:scale-105 transition-transform">
                 <RotateCcw className="w-4 h-4" />
@@ -368,7 +377,7 @@ export function ItemReturnsTab({ returnedItems, onSelectOrder }: ItemReturnsTabP
           </div>
           <div className="text-[11px] text-rose-700 dark:text-rose-400 font-semibold pt-3 border-t border-rose-100 dark:border-rose-900/40 flex items-center justify-between gap-1 flex-wrap min-w-0">
             <span className="truncate">{totalUniqueOrders.toLocaleString()} Unique Orders</span>
-            <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold shrink-0 ${typeFilter === 'ALL' ? 'bg-rose-200 dark:bg-rose-900/60 text-rose-800 dark:text-rose-200' : 'bg-rose-100 dark:bg-rose-950/50 text-rose-700 dark:text-rose-300'}`}>
+            <span className={`px-2 py-0.5 rounded-full text-[11px] font-bold shrink-0 ${typeFilter === 'ALL' ? 'bg-rose-200 dark:bg-rose-900/60 text-rose-800 dark:text-rose-200' : 'bg-rose-100 dark:bg-rose-950/50 text-rose-700 dark:text-rose-300'}`}>
               {typeFilter === 'ALL' ? 'Active' : 'All Qty'}
             </span>
           </div>
@@ -377,7 +386,16 @@ export function ItemReturnsTab({ returnedItems, onSelectOrder }: ItemReturnsTabP
 
         {/* Card 2: Total Returned Orders */}
         <div
+          role="button"
+          tabIndex={0}
+          aria-pressed={typeFilter === 'FULL'}
           onClick={() => setTypeFilter('FULL')}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              setTypeFilter('FULL');
+            }
+          }}
           className={`kpi-card bg-white dark:bg-deepBlack-card rounded-2xl p-3.5 sm:p-4.5 xl:p-5 border transition-all flex flex-col justify-between cursor-pointer hover:shadow-md hover:-translate-y-0.5 active:scale-[0.99] relative overflow-hidden group min-w-0 ${
             typeFilter === 'FULL'
               ? 'border-indigo-600 ring-2 ring-indigo-600/20 shadow-sm dark:bg-indigo-950/20'
@@ -386,7 +404,7 @@ export function ItemReturnsTab({ returnedItems, onSelectOrder }: ItemReturnsTabP
           title="Click to filter by 100% Returned-to-Origin (RTO) orders"
         >
           <div className="flex items-center justify-between mb-3 min-w-0">
-            <span className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider truncate">Total Returned Orders</span>
+            <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider truncate">Total Returned Orders</span>
             <div className="flex items-center gap-1.5 shrink-0">
               <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-indigo-50 dark:bg-indigo-950/50 flex items-center justify-center text-indigo-600 dark:text-indigo-400 shadow-2xs group-hover:scale-105 transition-transform">
                 <Layers className="w-4 h-4" />
@@ -402,9 +420,9 @@ export function ItemReturnsTab({ returnedItems, onSelectOrder }: ItemReturnsTabP
               {fullCount.toLocaleString()} Line Items ({Math.round(fullUnits).toLocaleString()} Qty)
             </span>
           </div>
-          <div className="text-[11px] text-slate-400 dark:text-slate-500 pt-3 border-t border-slate-100 dark:border-deepBlack-border flex items-center justify-between gap-1 flex-wrap min-w-0">
+          <div className="text-[11px] text-slate-600 dark:text-slate-400 pt-3 border-t border-slate-100 dark:border-deepBlack-border flex items-center justify-between gap-1 flex-wrap min-w-0">
             <span className="truncate">100% RTO Parcels</span>
-            <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold shrink-0 ${typeFilter === 'FULL' ? 'bg-indigo-100 dark:bg-indigo-900/60 text-indigo-800 dark:text-indigo-200' : 'text-slate-400 dark:text-slate-500'}`}>
+            <span className={`px-2 py-0.5 rounded-full text-[11px] font-bold shrink-0 ${typeFilter === 'FULL' ? 'bg-indigo-100 dark:bg-indigo-900/60 text-indigo-800 dark:text-indigo-200' : 'text-slate-600 dark:text-slate-400'}`}>
               {typeFilter === 'FULL' ? 'Active Filter' : 'Full RTO'}
             </span>
           </div>
@@ -413,7 +431,16 @@ export function ItemReturnsTab({ returnedItems, onSelectOrder }: ItemReturnsTabP
 
         {/* Card 3: Total Partial Products */}
         <div
+          role="button"
+          tabIndex={0}
+          aria-pressed={typeFilter === 'PARTIAL'}
           onClick={() => setTypeFilter('PARTIAL')}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              setTypeFilter('PARTIAL');
+            }
+          }}
           className={`kpi-card bg-white dark:bg-deepBlack-card rounded-2xl p-3.5 sm:p-4.5 xl:p-5 border transition-all flex flex-col justify-between cursor-pointer hover:shadow-md hover:-translate-y-0.5 active:scale-[0.99] relative overflow-hidden group min-w-0 ${
             typeFilter === 'PARTIAL'
               ? 'border-amber-500 ring-2 ring-amber-500/20 shadow-sm bg-amber-50/20 dark:bg-amber-950/20'
@@ -422,7 +449,7 @@ export function ItemReturnsTab({ returnedItems, onSelectOrder }: ItemReturnsTabP
           title="Click to filter by Rejected Items from Partial Deliveries"
         >
           <div className="flex items-center justify-between mb-3 min-w-0">
-            <span className="text-[10px] font-bold text-amber-700 dark:text-amber-400 uppercase tracking-wider truncate">Total Partial Products</span>
+            <span className="text-[11px] font-bold text-amber-700 dark:text-amber-400 uppercase tracking-wider truncate">Total Partial Products</span>
             <div className="flex items-center gap-1.5 shrink-0">
               <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-amber-50 dark:bg-amber-950/50 flex items-center justify-center text-amber-600 dark:text-amber-400 shadow-2xs group-hover:scale-105 transition-transform">
                 <Split className="w-4 h-4" />
@@ -440,7 +467,7 @@ export function ItemReturnsTab({ returnedItems, onSelectOrder }: ItemReturnsTabP
           </div>
           <div className="text-[11px] text-amber-700 dark:text-amber-400 pt-3 border-t border-amber-100 dark:border-amber-900/40 flex items-center justify-between font-semibold gap-1 flex-wrap min-w-0">
             <span className="truncate">Rejected Item Splits</span>
-            <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold shrink-0 ${typeFilter === 'PARTIAL' ? 'bg-amber-200 dark:bg-amber-900/60 text-amber-800 dark:text-amber-200' : 'bg-amber-100 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300'}`}>
+            <span className={`px-2 py-0.5 rounded-full text-[11px] font-bold shrink-0 ${typeFilter === 'PARTIAL' ? 'bg-amber-200 dark:bg-amber-900/60 text-amber-800 dark:text-amber-200' : 'bg-amber-100 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300'}`}>
               {typeFilter === 'PARTIAL' ? 'Active Filter' : 'Partials'}
             </span>
           </div>
@@ -449,12 +476,20 @@ export function ItemReturnsTab({ returnedItems, onSelectOrder }: ItemReturnsTabP
 
         {/* Card 4: Returned Merchandise Value */}
         <div
+          role="button"
+          tabIndex={0}
           onClick={() => setTypeFilter('ALL')}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              setTypeFilter('ALL');
+            }
+          }}
           className="kpi-card bg-white dark:bg-deepBlack-card rounded-2xl p-3.5 sm:p-4.5 xl:p-5 border border-slate-200/90 dark:border-deepBlack-border shadow-xs hover:border-emerald-300 hover:shadow-md hover:-translate-y-0.5 active:scale-[0.99] transition-all flex flex-col justify-between cursor-pointer relative overflow-hidden group min-w-0"
           title="Total displaced merchandise value"
         >
           <div className="flex items-center justify-between mb-3 min-w-0">
-            <span className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider truncate">Returned Inventory Value</span>
+            <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider truncate">Returned Inventory Value</span>
             <div className="flex items-center gap-1.5 shrink-0">
               <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 flex items-center justify-center text-emerald-600 dark:text-emerald-400 shadow-2xs group-hover:scale-105 transition-transform">
                 <Tag className="w-4 h-4" />
@@ -468,9 +503,9 @@ export function ItemReturnsTab({ returnedItems, onSelectOrder }: ItemReturnsTabP
             </div>
             <span className="text-xs text-slate-500 dark:text-slate-400 block mt-1 truncate">Displaced Retail Inventory Value</span>
           </div>
-          <div className="text-[11px] text-slate-400 dark:text-slate-500 pt-3 border-t border-slate-100 dark:border-deepBlack-border flex items-center justify-between gap-1 flex-wrap min-w-0">
+          <div className="text-[11px] text-slate-600 dark:text-slate-400 pt-3 border-t border-slate-100 dark:border-deepBlack-border flex items-center justify-between gap-1 flex-wrap min-w-0">
             <span className="truncate">Unrealized Gross Revenue</span>
-            <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-deepBlack-sidebar text-slate-600 dark:text-slate-300 shrink-0">
+            <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-deepBlack-sidebar text-slate-600 dark:text-slate-300 shrink-0">
               Merchandise
             </span>
           </div>
@@ -554,7 +589,7 @@ export function ItemReturnsTab({ returnedItems, onSelectOrder }: ItemReturnsTabP
               <Layers className="w-3.5 h-3.5" />
               <span>Order-Wise</span>
               <span
-                className={`text-[10px] px-1.5 py-0.2 rounded-md ${
+                className={`text-[11px] px-1.5 py-0.5 rounded-md ${
                   viewMode === 'ORDER_WISE'
                     ? 'bg-orange-800 text-white'
                     : 'bg-slate-200 dark:bg-deepBlack-card text-slate-700 dark:text-slate-300'
@@ -577,7 +612,7 @@ export function ItemReturnsTab({ returnedItems, onSelectOrder }: ItemReturnsTabP
               <ShoppingBag className="w-3.5 h-3.5" />
               <span>Item-Wise</span>
               <span
-                className={`text-[10px] px-1.5 py-0.2 rounded-md ${
+                className={`text-[11px] px-1.5 py-0.5 rounded-md ${
                   viewMode === 'ITEM_WISE'
                     ? 'bg-orange-800 text-white'
                     : 'bg-slate-200 dark:bg-deepBlack-card text-slate-700 dark:text-slate-300'
@@ -629,27 +664,27 @@ export function ItemReturnsTab({ returnedItems, onSelectOrder }: ItemReturnsTabP
               </>
             )}
           </span>
-          <span className="text-[11px] text-slate-400 dark:text-slate-500 font-mono">
+          <span className="text-[11px] text-slate-600 dark:text-slate-400 font-mono">
             {viewMode === 'ORDER_WISE' ? 'Click row or chevron to expand nested line items' : 'Item-Wise Granular Manifest'}
           </span>
         </div>
 
         {/* Mobile Swipe Hint */}
-        <div className="md:hidden flex items-center justify-between px-3 py-1.5 text-[11px] text-slate-400 dark:text-slate-500 bg-slate-50/60 dark:bg-deepBlack-sidebar/60 border-b border-slate-100 dark:border-deepBlack-border">
+        <div className="md:hidden flex items-center justify-between px-3 py-1.5 text-[11px] text-slate-600 dark:text-slate-400 bg-slate-50/60 dark:bg-deepBlack-sidebar/60 border-b border-slate-100 dark:border-deepBlack-border">
           <span className="flex items-center gap-1.5">
             <span className="w-1.5 h-1.5 rounded-full bg-primary/70 animate-pulse" />
             <span>Swipe horizontally to inspect financial losses & line items</span>
           </span>
-          <span className="font-mono text-[10px] text-slate-400 dark:text-slate-500">Order ID pinned</span>
+          <span className="font-mono text-[11px] text-slate-600 dark:text-slate-400">Order ID pinned</span>
         </div>
 
-        <div className="overflow-x-auto min-w-0">
+        <div className="overflow-x-auto min-w-0 w-full">
           {viewMode === 'ORDER_WISE' ? (
             /* ========================================================================= */
             /* ORDER-WISE CONSOLIDATED TABLE                                             */
             /* ========================================================================= */
             <table className="w-full text-left text-xs border-collapse">
-              <thead className="bg-slate-50 dark:bg-deepBlack-sidebar text-slate-600 dark:text-slate-300 font-bold uppercase tracking-wider border-b border-slate-200 dark:border-deepBlack-border text-[10px]">
+              <thead className="bg-slate-50 dark:bg-deepBlack-sidebar text-slate-600 dark:text-slate-300 font-bold uppercase tracking-wider border-b border-slate-200 dark:border-deepBlack-border text-[11px]">
                 <tr>
                   <th className="py-3 px-3.5 bg-slate-50 dark:bg-deepBlack-sidebar sticky left-0 z-20 min-w-[130px] border-r border-slate-200 dark:border-deepBlack-border shadow-[2px_0_4px_-1px_rgba(0,0,0,0.06)]">Order ID</th>
                   <th className="py-3 px-3.5 whitespace-nowrap">Date</th>
@@ -667,7 +702,7 @@ export function ItemReturnsTab({ returnedItems, onSelectOrder }: ItemReturnsTabP
               <tbody className="divide-y divide-slate-100 dark:divide-deepBlack-border font-medium text-slate-700 dark:text-slate-200">
                 {orderWiseGroups.length === 0 ? (
                   <tr>
-                    <td colSpan={11} className="py-12 text-center text-slate-400 dark:text-slate-500">
+                    <td colSpan={11} className="py-12 text-center text-slate-600 dark:text-slate-400">
                       <Package className="w-8 h-8 mx-auto mb-2 opacity-40" />
                       <p className="font-semibold">No returned orders found matching the filter criteria.</p>
                     </td>
@@ -683,7 +718,16 @@ export function ItemReturnsTab({ returnedItems, onSelectOrder }: ItemReturnsTabP
                     return (
                       <React.Fragment key={group.orderId}>
                         <tr
+                          role="button"
+                          tabIndex={0}
+                          aria-expanded={isExpanded}
                           onClick={() => toggleOrderExpand(group.orderId)}
+                          onKeyDown={(e) => {
+                            if (e.key === 'Enter' || e.key === ' ') {
+                              e.preventDefault();
+                              toggleOrderExpand(group.orderId);
+                            }
+                          }}
                           className={`hover:bg-slate-50 dark:hover:bg-deepBlack-hover transition-colors group cursor-pointer ${
                             isExpanded ? 'bg-orange-50/30 dark:bg-deepBlack-elevated' : ''
                           }`}
@@ -691,22 +735,23 @@ export function ItemReturnsTab({ returnedItems, onSelectOrder }: ItemReturnsTabP
                           {/* Pinned Order ID */}
                           <td className="py-3.5 px-3.5 font-bold text-slate-900 dark:text-white whitespace-nowrap sticky left-0 bg-white dark:bg-deepBlack-card group-hover:bg-[#FFF7ED] dark:group-hover:bg-deepBlack-hover z-10 min-w-[130px] border-r border-slate-200 dark:border-deepBlack-border shadow-[2px_0_4px_-1px_rgba(0,0,0,0.06)]">
                             <div className="flex items-center gap-1.5">
-                              <span className="text-slate-400 group-hover:text-primary transition-colors">
+                              <span className="text-slate-600 dark:text-slate-400 group-hover:text-primary transition-colors">
                                 {isExpanded ? <ChevronDown className="w-4 h-4" /> : <ChevronRight className="w-4 h-4" />}
                               </span>
-                              <span
-                                onClick={(e) => {
-                                  if (onSelectOrder) {
+                              {onSelectOrder ? (
+                                <button
+                                  type="button"
+                                  onClick={(e) => {
                                     e.stopPropagation();
                                     onSelectOrder(group.orderId);
-                                  }
-                                }}
-                                className={`font-mono text-xs ${
-                                  onSelectOrder ? 'hover:text-primary hover:underline' : ''
-                                }`}
-                              >
-                                #{group.orderId}
-                              </span>
+                                  }}
+                                  className="font-mono text-xs hover:text-primary hover:underline cursor-pointer"
+                                >
+                                  #{group.orderId}
+                                </button>
+                              ) : (
+                                <span className="font-mono text-xs">#{group.orderId}</span>
+                              )}
                             </div>
                           </td>
 
@@ -718,17 +763,17 @@ export function ItemReturnsTab({ returnedItems, onSelectOrder }: ItemReturnsTabP
                           {/* Classification Badge */}
                           <td className="py-3.5 px-3.5 whitespace-nowrap">
                             {isPartial ? (
-                              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-900/50">
+                              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-900/50">
                                 <Split className="w-3 h-3" />
                                 Partial Rejected
                               </span>
                             ) : isPaid ? (
-                              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-teal-50 dark:bg-teal-950/40 text-teal-700 dark:text-teal-300 border border-teal-200 dark:border-teal-900/50">
+                              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-teal-50 dark:bg-teal-950/40 text-teal-700 dark:text-teal-300 border border-teal-200 dark:border-teal-900/50">
                                 <RotateCcw className="w-3 h-3" />
                                 Paid Return
                               </span>
                             ) : (
-                              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-900/50">
+                              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-900/50">
                                 <RotateCcw className="w-3 h-3" />
                                 Non-Paid Return
                               </span>
@@ -767,7 +812,7 @@ export function ItemReturnsTab({ returnedItems, onSelectOrder }: ItemReturnsTabP
                                     {primaryItem.sku || 'N/A'}
                                   </span>
                                   {hasMultiple && (
-                                    <span className="inline-flex items-center px-1.5 py-0.2 rounded-md bg-slate-100 dark:bg-deepBlack-sidebar text-slate-600 dark:text-slate-300 text-[10px] font-bold border border-slate-200 dark:border-deepBlack-border shrink-0">
+                                    <span className="inline-flex items-center px-1.5 py-0.5 rounded-md bg-slate-100 dark:bg-deepBlack-sidebar text-slate-600 dark:text-slate-300 text-[11px] font-bold border border-slate-200 dark:border-deepBlack-border shrink-0">
                                       +{group.items.length - 1} more
                                     </span>
                                   )}
@@ -777,7 +822,7 @@ export function ItemReturnsTab({ returnedItems, onSelectOrder }: ItemReturnsTabP
                                 </span>
                               </div>
                             ) : (
-                              <span className="text-slate-400">N/A</span>
+                              <span className="text-slate-600 dark:text-slate-400">N/A</span>
                             )}
                           </td>
 
@@ -785,10 +830,10 @@ export function ItemReturnsTab({ returnedItems, onSelectOrder }: ItemReturnsTabP
                           <td className="py-3.5 px-3.5 text-center font-bold text-rose-600 dark:text-rose-400">
                             <span className="inline-flex items-center gap-1 font-mono">
                               {group.totalReturnedUnits}
-                              <span className="text-[10px] text-slate-400 font-sans">un</span>
+                              <span className="text-[11px] text-slate-600 dark:text-slate-400 font-sans">un</span>
                             </span>
                             {hasMultiple && (
-                              <span className="block text-[10px] text-slate-400 font-normal">
+                              <span className="block text-[11px] text-slate-600 dark:text-slate-400 font-normal">
                                 ({group.items.length} items)
                               </span>
                             )}
@@ -851,9 +896,9 @@ export function ItemReturnsTab({ returnedItems, onSelectOrder }: ItemReturnsTabP
                                   </span>
                                 </div>
 
-                                <div className="overflow-x-auto min-w-0">
+                                <div className="overflow-x-auto min-w-0 w-full">
                                   <table className="w-full text-left text-xs border-collapse">
-                                    <thead className="bg-slate-50/60 dark:bg-deepBlack-sidebar/60 text-slate-500 dark:text-slate-400 font-bold uppercase text-[10px] tracking-wider border-b border-slate-100 dark:border-deepBlack-border">
+                                    <thead className="bg-slate-50/60 dark:bg-deepBlack-sidebar/60 text-slate-500 dark:text-slate-400 font-bold uppercase text-[11px] tracking-wider border-b border-slate-100 dark:border-deepBlack-border">
                                       <tr>
                                         <th className="py-2 px-3">#</th>
                                         <th className="py-2 px-3">SKU</th>
@@ -868,7 +913,7 @@ export function ItemReturnsTab({ returnedItems, onSelectOrder }: ItemReturnsTabP
                                     <tbody className="divide-y divide-slate-100 dark:divide-deepBlack-border font-medium">
                                       {group.items.map((subItem, sIdx) => (
                                         <tr key={`${subItem.sku}-${sIdx}`} className="hover:bg-slate-50/50 dark:hover:bg-deepBlack-hover">
-                                          <td className="py-2.5 px-3 text-slate-400 font-mono text-[11px]">{sIdx + 1}</td>
+                                          <td className="py-2.5 px-3 text-slate-600 dark:text-slate-400 font-mono text-[11px]">{sIdx + 1}</td>
                                           <td className="py-2.5 px-3 font-mono font-bold text-primary">{subItem.sku || 'N/A'}</td>
                                           <td className="py-2.5 px-3 text-slate-800 dark:text-slate-200">{subItem.itemName}</td>
                                           <td className="py-2.5 px-3">
@@ -885,14 +930,14 @@ export function ItemReturnsTab({ returnedItems, onSelectOrder }: ItemReturnsTabP
                                               });
                                               if (!cInfo.isExact || typeof cInfo.cogs !== 'number') {
                                                 return (
-                                                  <div className="text-[10px] font-mono font-semibold text-amber-600 dark:text-amber-400 mt-0.5">
+                                                  <div className="text-[11px] font-mono font-semibold text-amber-600 dark:text-amber-400 mt-0.5">
                                                     COGS: didn&apos;tget
                                                   </div>
                                                 );
                                               }
                                               const marginNum = typeof cInfo.marginPercent === 'number' ? cInfo.marginPercent : 0;
                                               return (
-                                                <div className="text-[10px] text-slate-400 font-mono flex items-center justify-end gap-1 mt-0.5">
+                                                <div className="text-[11px] text-slate-600 dark:text-slate-400 font-mono flex items-center justify-end gap-1 mt-0.5">
                                                   <span>COGS: ৳{cInfo.cogs.toLocaleString()}</span>
                                                   <span
                                                     className={`font-semibold ${
@@ -904,7 +949,7 @@ export function ItemReturnsTab({ returnedItems, onSelectOrder }: ItemReturnsTabP
                                                     ({marginNum}%)
                                                   </span>
                                                   <span
-                                                    className="text-[8px] font-bold bg-emerald-50 dark:bg-emerald-950/50 text-emerald-600 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800 rounded px-0.5"
+                                                    className="text-[11px] font-bold bg-emerald-50 dark:bg-emerald-950/50 text-emerald-600 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800 rounded px-0.5"
                                                     title={
                                                       cInfo.cogsSource === 'MANAGEMENT_SPECIFIED'
                                                         ? 'Management-specified product COGS'
@@ -949,7 +994,7 @@ export function ItemReturnsTab({ returnedItems, onSelectOrder }: ItemReturnsTabP
             /* ITEM-WISE GRANULAR TABLE                                                  */
             /* ========================================================================= */
             <table className="w-full text-left text-xs border-collapse">
-              <thead className="bg-slate-50 dark:bg-deepBlack-sidebar text-slate-600 dark:text-slate-300 font-bold uppercase tracking-wider border-b border-slate-200 dark:border-deepBlack-border text-[10px]">
+              <thead className="bg-slate-50 dark:bg-deepBlack-sidebar text-slate-600 dark:text-slate-300 font-bold uppercase tracking-wider border-b border-slate-200 dark:border-deepBlack-border text-[11px]">
                 <tr>
                   <th className="py-3 px-3.5 bg-slate-50 dark:bg-deepBlack-sidebar sticky left-0 z-20 min-w-[120px] border-r border-slate-200 dark:border-deepBlack-border shadow-[2px_0_4px_-1px_rgba(0,0,0,0.06)]">Order ID</th>
                   <th className="py-3 px-3.5 whitespace-nowrap">Date</th>
@@ -966,7 +1011,7 @@ export function ItemReturnsTab({ returnedItems, onSelectOrder }: ItemReturnsTabP
               <tbody className="divide-y divide-slate-100 dark:divide-deepBlack-border font-medium text-slate-700 dark:text-slate-200">
                 {filteredItems.length === 0 ? (
                   <tr>
-                    <td colSpan={10} className="py-12 text-center text-slate-400 dark:text-slate-500">
+                    <td colSpan={10} className="py-12 text-center text-slate-600 dark:text-slate-400">
                       <Package className="w-8 h-8 mx-auto mb-2 opacity-40" />
                       <p className="font-semibold">No returned item records found.</p>
                     </td>
@@ -978,12 +1023,19 @@ export function ItemReturnsTab({ returnedItems, onSelectOrder }: ItemReturnsTabP
                     return (
                       <tr key={`${item.orderId}-${item.sku}-${idx}`} className="hover:bg-slate-50 dark:hover:bg-deepBlack-hover transition-colors group">
                         <td className="py-3.5 px-3.5 font-bold text-slate-900 dark:text-white whitespace-nowrap sticky left-0 bg-white dark:bg-deepBlack-card group-hover:bg-[#FFF7ED] dark:group-hover:bg-deepBlack-hover z-10 min-w-[120px] border-r border-slate-200 dark:border-deepBlack-border shadow-[2px_0_4px_-1px_rgba(0,0,0,0.06)]">
-                          <span
-                            onClick={() => onSelectOrder && onSelectOrder(item.orderId)}
-                            className={`font-mono text-xs ${onSelectOrder ? 'cursor-pointer hover:text-primary hover:underline' : ''}`}
-                          >
-                            #{item.orderId}
-                          </span>
+                          {onSelectOrder ? (
+                            <button
+                              type="button"
+                              onClick={() => onSelectOrder(item.orderId)}
+                              className="font-mono text-xs cursor-pointer hover:text-primary hover:underline"
+                            >
+                              #{item.orderId}
+                            </button>
+                          ) : (
+                            <span className="font-mono text-xs">
+                              #{item.orderId}
+                            </span>
+                          )}
                         </td>
 
                         <td className="py-3.5 px-3.5 whitespace-nowrap text-[11px] text-slate-500 dark:text-slate-400">
@@ -992,17 +1044,17 @@ export function ItemReturnsTab({ returnedItems, onSelectOrder }: ItemReturnsTabP
 
                         <td className="py-3.5 px-3.5 whitespace-nowrap">
                           {isPartial ? (
-                            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-900/50">
+                            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-900/50">
                               <Split className="w-3 h-3" />
                               Partial Rejected
                             </span>
                           ) : item.returnSource.includes('Paid Return') ? (
-                            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-teal-50 dark:bg-teal-950/40 text-teal-700 dark:text-teal-300 border border-teal-200 dark:border-teal-900/50">
+                            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-teal-50 dark:bg-teal-950/40 text-teal-700 dark:text-teal-300 border border-teal-200 dark:border-teal-900/50">
                               <RotateCcw className="w-3 h-3" />
                               Paid Return
                             </span>
                           ) : (
-                            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-900/50">
+                            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-900/50">
                               <RotateCcw className="w-3 h-3" />
                               Non-Paid Return
                             </span>

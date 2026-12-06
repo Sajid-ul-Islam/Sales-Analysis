@@ -270,7 +270,7 @@ function renderBlock(block: BlockType, _key: number) {
         <ol className="space-y-1.5 my-1.5 pl-0.5">
           {block.items.map((item, idx) => (
             <li key={idx} className="flex items-start gap-2 leading-relaxed text-slate-700 dark:text-slate-300">
-              <span className="w-4 h-4 rounded-full bg-slate-100 dark:bg-[#1A1A1A] text-slate-700 dark:text-slate-200 font-bold text-[10px] flex items-center justify-center shrink-0 mt-0.5 border border-slate-200 dark:border-[#262626]">
+              <span className="w-4 h-4 rounded-full bg-slate-100 dark:bg-[#1A1A1A] text-slate-700 dark:text-slate-200 font-bold text-[11px] flex items-center justify-center shrink-0 mt-0.5 border border-slate-200 dark:border-[#262626]">
                 {idx + 1}
               </span>
               <div className="flex-1 min-w-0">{formatInlineText(item)}</div>
@@ -294,7 +294,7 @@ function renderBlock(block: BlockType, _key: number) {
 
     case 'table': {
       return (
-        <div className="overflow-x-auto my-2 rounded-xl border border-slate-200 dark:border-[#1F1F1F] shadow-2xs bg-white dark:bg-[#0D0D0D]">
+        <div className="w-full min-w-0 overflow-x-auto my-2 rounded-xl border border-slate-200 dark:border-[#1F1F1F] shadow-2xs bg-white dark:bg-[#0D0D0D]">
           <table className="min-w-full text-[11px] divide-y divide-slate-200 dark:divide-[#1F1F1F]">
             {block.headers.length > 0 && (
               <thead className="bg-slate-50 dark:bg-[#141414]">
@@ -302,7 +302,7 @@ function renderBlock(block: BlockType, _key: number) {
                   {block.headers.map((h, hIdx) => (
                     <th
                       key={hIdx}
-                      className="px-3 py-2 text-left font-bold text-slate-700 dark:text-slate-200 uppercase tracking-wider text-[10px]"
+                      className="px-3 py-2 text-left font-bold text-slate-700 dark:text-slate-200 uppercase tracking-wider text-[11px]"
                     >
                       {formatInlineText(h)}
                     </th>
@@ -349,7 +349,7 @@ function CodeBlock({ language, code }: { language: string; code: string }) {
 
   return (
     <div className="my-2 rounded-xl bg-slate-900 border border-slate-800 text-slate-100 overflow-hidden shadow-inner text-[11px]">
-      <div className="px-3 py-1.5 bg-slate-800/80 border-b border-slate-800 flex items-center justify-between text-[10px] text-slate-400 font-mono">
+      <div className="px-3 py-1.5 bg-slate-800/80 border-b border-slate-800 flex items-center justify-between text-[11px] text-slate-400 font-mono">
         <span className="flex items-center gap-1.5 uppercase font-semibold">
           <Terminal className="w-3 h-3 text-primary" />
           {language}

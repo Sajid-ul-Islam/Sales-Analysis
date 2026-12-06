@@ -178,7 +178,7 @@ export function WeekComparisonModal({
             <div>
               <h3 className="text-base font-bold text-slate-900 dark:text-white font-headline flex items-center gap-2">
                 Comparative Performance Analyzer
-                <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-primary/10 text-primary font-semibold">
+                <span className="text-[11px] font-mono px-2 py-0.5 rounded-full bg-primary/10 text-primary font-semibold">
                   {mode === 'month' ? 'Month vs Month (MoM)' : 'Week vs Week (WoW)'}
                 </span>
               </h3>
@@ -203,7 +203,7 @@ export function WeekComparisonModal({
                 <Calendar className="w-3.5 h-3.5" />
                 <span>Week vs Week</span>
                 {fileWeeks.length > 0 && (
-                  <span className="text-[10px] opacity-75 font-mono">({fileWeeks.length}W)</span>
+                  <span className="text-[11px] opacity-75 font-mono">({fileWeeks.length}W)</span>
                 )}
               </button>
 
@@ -219,7 +219,7 @@ export function WeekComparisonModal({
                 <TrendingUp className="w-3.5 h-3.5" />
                 <span>Month vs Month</span>
                 {availableMonths.length > 0 && (
-                  <span className="text-[10px] opacity-75 font-mono">({availableMonths.length}M)</span>
+                  <span className="text-[11px] opacity-75 font-mono">({availableMonths.length}M)</span>
                 )}
               </button>
             </div>
@@ -227,7 +227,8 @@ export function WeekComparisonModal({
             <button
               type="button"
               onClick={onClose}
-              className="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/10 transition-colors cursor-pointer"
+              className="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/10 transition-colors cursor-pointer active:scale-95"
+              aria-label="Close comparator"
               title="Close comparator"
             >
               <X className="w-5 h-5" />
@@ -343,7 +344,7 @@ export function WeekComparisonModal({
                     <span className="text-2xl font-bold font-headline text-slate-900 dark:text-white">
                       {comparison.periodA.totalOrders.toLocaleString()}
                     </span>
-                    <span className="text-xs text-slate-400 block mt-0.5">
+                    <span className="text-xs text-slate-600 dark:text-slate-400 block mt-0.5">
                       vs {comparison.periodB.totalOrders.toLocaleString()} in {comparison.periodB.label}
                     </span>
                   </div>
@@ -378,7 +379,7 @@ export function WeekComparisonModal({
                     <span className="text-2xl font-bold font-headline text-emerald-600 dark:text-emerald-400">
                       {comparison.periodA.deliveryRate.toFixed(1)}%
                     </span>
-                    <span className="text-xs text-slate-400 block mt-0.5">
+                    <span className="text-xs text-slate-600 dark:text-slate-400 block mt-0.5">
                       {comparison.periodA.deliveredOrders} vs {comparison.periodB.deliveredOrders} delivered
                     </span>
                   </div>
@@ -408,7 +409,7 @@ export function WeekComparisonModal({
                     <span className="text-2xl font-bold font-headline text-rose-600 dark:text-rose-400">
                       {comparison.periodA.returnRate.toFixed(1)}%
                     </span>
-                    <span className="text-xs text-slate-400 block mt-0.5">
+                    <span className="text-xs text-slate-600 dark:text-slate-400 block mt-0.5">
                       {comparison.periodA.returnedOrders} vs {comparison.periodB.returnedOrders} returns
                     </span>
                   </div>
@@ -438,7 +439,7 @@ export function WeekComparisonModal({
                     <span className="text-2xl font-bold font-headline text-slate-900 dark:text-white">
                       ৳{(comparison.periodA.grossRevenue / 1000).toFixed(0)}k
                     </span>
-                    <span className="text-xs text-slate-400 block mt-0.5">
+                    <span className="text-xs text-slate-600 dark:text-slate-400 block mt-0.5">
                       AOV: ৳{comparison.periodA.aov.toLocaleString()} (vs ৳{comparison.periodB.aov.toLocaleString()})
                     </span>
                   </div>

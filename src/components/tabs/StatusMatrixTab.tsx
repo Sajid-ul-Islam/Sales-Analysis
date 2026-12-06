@@ -180,14 +180,14 @@ export function StatusMatrixTab({ summary: s, orders = [] }: StatusMatrixTabProp
             <Calculator className="w-3.5 h-3.5 text-primary" />
             Unit Economics Financial Waterfall
           </span>
-          <span className="text-[11px] text-slate-400">Net Contribution Margins</span>
+          <span className="text-[11px] text-slate-600 dark:text-slate-400">Net Contribution Margins</span>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-5 gap-4 lg:gap-4.5 xl:gap-5">
           {/* 1. Net Realized Revenue */}
           <div className="bg-white dark:bg-black rounded-2xl p-3.5 sm:p-4.5 xl:p-5 border border-slate-200/90 dark:border-[#1F1F1F] shadow-xs hover:border-emerald-300 hover:shadow-md hover:-translate-y-0.5 transition-all flex flex-col justify-between relative overflow-hidden group">
             <div className="flex items-center justify-between mb-3">
-              <span className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider truncate">Realized Sales</span>
+              <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider truncate">Realized Sales</span>
               <div className="w-9 h-9 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 flex items-center justify-center text-emerald-600 dark:text-emerald-400 shadow-2xs group-hover:scale-105 transition-transform shrink-0">
                 <DollarSign className="w-4.5 h-4.5" />
               </div>
@@ -203,7 +203,7 @@ export function StatusMatrixTab({ summary: s, orders = [] }: StatusMatrixTabProp
             </div>
             <div className="text-[11px] text-slate-500 dark:text-slate-400 pt-2.5 border-t border-slate-100 dark:border-[#1F1F1F] flex flex-wrap items-center justify-between gap-1 font-medium min-w-0">
               <span className="truncate">Gross: ৳ {Math.round(u.grossInvoicedSales).toLocaleString()}</span>
-              <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200/60 text-emerald-700 dark:text-emerald-400 shrink-0">
+              <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200/60 text-emerald-700 dark:text-emerald-400 shrink-0">
                 Net Invoiced
               </span>
             </div>
@@ -213,7 +213,7 @@ export function StatusMatrixTab({ summary: s, orders = [] }: StatusMatrixTabProp
           {/* 2. Actual Product COGS */}
           <div className="bg-white dark:bg-black rounded-2xl p-3.5 sm:p-4.5 xl:p-5 border border-slate-200/90 dark:border-[#1F1F1F] shadow-xs hover:border-amber-300 hover:shadow-md hover:-translate-y-0.5 transition-all flex flex-col justify-between relative overflow-hidden group">
             <div className="flex items-center justify-between mb-3">
-              <span className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider truncate">
+              <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider truncate">
                 Actual COGS ({cogsPctDisplay}%)
               </span>
               <div className="w-9 h-9 rounded-xl bg-amber-50 dark:bg-amber-950/40 flex items-center justify-center text-amber-600 dark:text-amber-400 shadow-2xs group-hover:scale-105 transition-transform shrink-0">
@@ -233,7 +233,7 @@ export function StatusMatrixTab({ summary: s, orders = [] }: StatusMatrixTabProp
             </div>
             <div className="text-[11px] text-slate-500 dark:text-slate-400 pt-2.5 border-t border-slate-100 dark:border-[#1F1F1F] flex flex-wrap items-center justify-between gap-1 font-medium min-w-0">
               <span className="truncate">Gross Profit: ৳ {Math.round(u.grossMargin).toLocaleString()}</span>
-              <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-50 dark:bg-amber-950/50 border border-amber-200/60 text-amber-700 dark:text-amber-400 shrink-0">
+              <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-amber-50 dark:bg-amber-950/50 border border-amber-200/60 text-amber-700 dark:text-amber-400 shrink-0">
                 {grossMarginPctDisplay}% Margin
               </span>
             </div>
@@ -243,7 +243,7 @@ export function StatusMatrixTab({ summary: s, orders = [] }: StatusMatrixTabProp
           {/* 3. Courier Logistics Burden */}
           <div className="bg-white dark:bg-black rounded-2xl p-3.5 sm:p-4.5 xl:p-5 border border-slate-200/90 dark:border-[#1F1F1F] shadow-xs hover:border-blue-300 hover:shadow-md hover:-translate-y-0.5 transition-all flex flex-col justify-between relative overflow-hidden group">
             <div className="flex items-center justify-between mb-3">
-              <span className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider truncate">Courier Cost</span>
+              <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider truncate">Courier Cost</span>
               <div className="w-9 h-9 rounded-xl bg-blue-50 dark:bg-blue-950/40 flex items-center justify-center text-blue-600 dark:text-blue-400 shadow-2xs group-hover:scale-105 transition-transform shrink-0">
                 <Truck className="w-4.5 h-4.5" />
               </div>
@@ -259,7 +259,7 @@ export function StatusMatrixTab({ summary: s, orders = [] }: StatusMatrixTabProp
             </div>
             <div className="text-[11px] text-slate-500 dark:text-slate-400 pt-2.5 border-t border-slate-100 dark:border-[#1F1F1F] flex flex-wrap items-center justify-between gap-1 font-medium min-w-0">
               <span className="truncate">COD Rec: +৳ {Math.round(c.paidReturnCollectedCod).toLocaleString()}</span>
-              <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-50 dark:bg-blue-950/50 text-blue-700 dark:text-blue-400 shrink-0">
+              <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-blue-50 dark:bg-blue-950/50 text-blue-700 dark:text-blue-400 shrink-0">
                 Logistics
               </span>
             </div>
@@ -269,7 +269,7 @@ export function StatusMatrixTab({ summary: s, orders = [] }: StatusMatrixTabProp
           {/* 4. Meta Performance Ads */}
           <div className="bg-white dark:bg-black rounded-2xl p-3.5 sm:p-4.5 xl:p-5 border border-slate-200/90 dark:border-[#1F1F1F] shadow-xs hover:border-purple-300 hover:shadow-md hover:-translate-y-0.5 transition-all flex flex-col justify-between relative overflow-hidden group">
             <div className="flex items-center justify-between mb-3">
-              <span className="text-[10px] font-bold text-purple-700 dark:text-purple-400 uppercase tracking-wider truncate">Meta Ads</span>
+              <span className="text-[11px] font-bold text-purple-700 dark:text-purple-400 uppercase tracking-wider truncate">Meta Ads</span>
               <div className="w-9 h-9 rounded-xl bg-purple-50 dark:bg-purple-950/40 flex items-center justify-center text-purple-600 dark:text-purple-400 shadow-2xs group-hover:scale-105 transition-transform shrink-0">
                 <Megaphone className="w-4.5 h-4.5" />
               </div>
@@ -292,7 +292,7 @@ export function StatusMatrixTab({ summary: s, orders = [] }: StatusMatrixTabProp
             </div>
             <div className="text-[11px] text-purple-700 dark:text-purple-400 pt-2.5 border-t border-slate-100 dark:border-[#1F1F1F] flex flex-wrap items-center justify-between gap-1 font-medium min-w-0">
               <span className="truncate">Performance Marketing</span>
-              <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-purple-50 dark:bg-purple-950/50 border border-purple-200/60 text-purple-700 dark:text-purple-400 shrink-0">
+              <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-purple-50 dark:bg-purple-950/50 border border-purple-200/60 text-purple-700 dark:text-purple-400 shrink-0">
                 Acquisition
               </span>
             </div>
@@ -302,7 +302,7 @@ export function StatusMatrixTab({ summary: s, orders = [] }: StatusMatrixTabProp
           {/* 5. True Net Contribution Margin */}
           <div className="bg-gradient-to-br from-emerald-50/60 via-white to-emerald-50/30 dark:from-emerald-950/20 dark:via-black dark:to-emerald-950/10 rounded-2xl p-3.5 sm:p-4.5 xl:p-5 border border-emerald-200 dark:border-emerald-900/60 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all flex flex-col justify-between relative overflow-hidden group">
             <div className="flex items-center justify-between mb-3">
-              <span className="text-[10px] font-bold text-emerald-800 dark:text-emerald-400 uppercase tracking-wider truncate">Contribution Margin</span>
+              <span className="text-[11px] font-bold text-emerald-800 dark:text-emerald-400 uppercase tracking-wider truncate">Contribution Margin</span>
               <div className="w-9 h-9 rounded-xl bg-emerald-100 dark:bg-emerald-950/60 flex items-center justify-center text-emerald-700 dark:text-emerald-400 shadow-2xs group-hover:scale-105 transition-transform shrink-0">
                 <Coins className="w-4.5 h-4.5" />
               </div>
@@ -321,7 +321,7 @@ export function StatusMatrixTab({ summary: s, orders = [] }: StatusMatrixTabProp
             </div>
             <div className="text-[11px] text-emerald-700 dark:text-emerald-400 pt-3 border-t border-emerald-100 dark:border-[#1F1F1F] flex items-center justify-between font-semibold">
               <span>Post-COGS, Courier & Ads</span>
-              <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">
+              <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">
                 Net CM3
               </span>
             </div>
@@ -336,7 +336,7 @@ export function StatusMatrixTab({ summary: s, orders = [] }: StatusMatrixTabProp
             <PieChart className="w-3.5 h-3.5 text-primary" />
             Fulfillment Status Breakdown
           </span>
-          <span className="text-[11px] text-slate-400">Dispatched</span>
+          <span className="text-[11px] text-slate-600 dark:text-slate-400">Dispatched</span>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -433,7 +433,7 @@ export function StatusMatrixTab({ summary: s, orders = [] }: StatusMatrixTabProp
                 Proportional delivery success and return burden inside vs outside Dhaka
               </p>
             </div>
-            <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-black text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-[#1F1F1F] font-mono">
+            <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-black text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-[#1F1F1F] font-mono">
               {s.grossOrders} Orders
             </span>
           </div>
@@ -454,7 +454,7 @@ export function StatusMatrixTab({ summary: s, orders = [] }: StatusMatrixTabProp
                 <div style={{ width: `${insideNotPaidPct}%` }} className="bg-rose-500 h-full transition-all duration-500" title={`Unpaid: ${insideNotPaidPct}%`} />
               </div>
 
-              <div className="grid grid-cols-4 gap-1 text-[10px] text-center pt-1 font-semibold">
+              <div className="grid grid-cols-4 gap-1 text-[11px] text-center pt-1 font-semibold">
                 <span className="text-emerald-700 dark:text-emerald-400">{insideDeliveredPct}% Delivered</span>
                 <span className="text-amber-700 dark:text-amber-400">{insidePartialPct}% Partial</span>
                 <span className="text-blue-700 dark:text-blue-400">{insidePaidReturnPct}% Paid Ret</span>
@@ -477,7 +477,7 @@ export function StatusMatrixTab({ summary: s, orders = [] }: StatusMatrixTabProp
                 <div style={{ width: `${outsideNotPaidPct}%` }} className="bg-rose-500 h-full transition-all duration-500" title={`Unpaid: ${outsideNotPaidPct}%`} />
               </div>
 
-              <div className="grid grid-cols-4 gap-1 text-[10px] text-center pt-1 font-semibold">
+              <div className="grid grid-cols-4 gap-1 text-[11px] text-center pt-1 font-semibold">
                 <span className="text-emerald-700 dark:text-emerald-400">{outsideDeliveredPct}% Delivered</span>
                 <span className="text-amber-700 dark:text-amber-400">{outsidePartialPct}% Partial</span>
                 <span className="text-blue-700 dark:text-blue-400">{outsidePaidReturnPct}% Paid Ret</span>
@@ -556,15 +556,15 @@ export function StatusMatrixTab({ summary: s, orders = [] }: StatusMatrixTabProp
             {/* Performance Marketing & Unit Yield Summary Banner */}
             <div className="grid grid-cols-3 gap-2 p-2.5 rounded-xl bg-slate-50 dark:bg-black border border-slate-200/80 dark:border-[#1F1F1F] text-[11px] mb-4">
               <div className="text-center">
-                <span className="text-slate-400 dark:text-slate-500 block text-[10px]">Blended ROAS</span>
+                <span className="text-slate-600 dark:text-slate-400 block text-[11px]">Blended ROAS</span>
                 <span className="font-black text-purple-700 dark:text-purple-400 font-headline">{u.roas.toFixed(1)}x</span>
               </div>
               <div className="text-center border-x border-slate-200 dark:border-[#1F1F1F]">
-                <span className="text-slate-400 dark:text-slate-500 block text-[10px]">Blended CAC</span>
+                <span className="text-slate-600 dark:text-slate-400 block text-[11px]">Blended CAC</span>
                 <span className="font-black text-slate-700 dark:text-slate-300 font-headline">৳{Math.round(u.cac)}</span>
               </div>
               <div className="text-center">
-                <span className="text-slate-400 dark:text-slate-500 block text-[10px]">Yield / Kept Ord</span>
+                <span className="text-slate-600 dark:text-slate-400 block text-[11px]">Yield / Kept Ord</span>
                 <span className="font-black text-emerald-700 dark:text-emerald-400 font-headline">
                   ৳{s.fullDeliveredOrders > 0 ? Math.round(u.netContributionMargin / s.fullDeliveredOrders).toLocaleString() : '0'}
                 </span>
@@ -661,7 +661,7 @@ export function StatusMatrixTab({ summary: s, orders = [] }: StatusMatrixTabProp
           </span>
         </div>
 
-        <div className="overflow-x-auto min-w-0">
+        <div className="overflow-x-auto min-w-0 w-full">
           <table className="w-full text-left text-xs">
             <thead className="bg-slate-50 dark:bg-black text-slate-600 dark:text-slate-400 font-bold uppercase tracking-wider border-b border-slate-200 dark:border-[#1F1F1F]">
               <tr>
@@ -744,7 +744,7 @@ export function StatusMatrixTab({ summary: s, orders = [] }: StatusMatrixTabProp
                     <span className="w-2.5 h-2.5 rounded-full bg-purple-500 shrink-0" />
                     <div className="flex flex-col">
                       <span className="font-bold text-slate-900 dark:text-white">Exchanged Orders (Size Swap)</span>
-                      <span className="text-[10px] text-purple-700 dark:text-purple-400 font-semibold">
+                      <span className="text-[11px] text-purple-700 dark:text-purple-400 font-semibold">
                         {(s.totalExchangedItemsQty || s.totalExchangedOrders).toLocaleString()} physical items swapped
                       </span>
                     </div>
@@ -753,7 +753,7 @@ export function StatusMatrixTab({ summary: s, orders = [] }: StatusMatrixTabProp
                   <td className="py-3.5 px-4 text-center font-bold text-purple-700 dark:text-purple-400">—</td>
                   <td className="py-3.5 px-4 text-center">
                     <span className="font-black text-purple-600 dark:text-purple-400 block text-sm">{s.totalExchangedOrders}</span>
-                    <span className="text-[10px] text-purple-700 dark:text-purple-400 font-bold bg-purple-50 dark:bg-black px-1.5 py-0.5 rounded border border-purple-200/60 dark:border-purple-900/50 inline-block mt-0.5">
+                    <span className="text-[11px] text-purple-700 dark:text-purple-400 font-bold bg-purple-50 dark:bg-black px-1.5 py-0.5 rounded border border-purple-200/60 dark:border-purple-900/50 inline-block mt-0.5">
                       {(s.totalExchangedItemsQty || s.totalExchangedOrders)} items
                     </span>
                   </td>

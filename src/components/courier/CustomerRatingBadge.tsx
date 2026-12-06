@@ -21,7 +21,7 @@ export function CustomerRatingBadge({
     if (!phone) return null;
     return (
       <span
-        className={`inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-medium bg-slate-100 text-slate-500 border border-slate-200 dark:bg-slate-800 dark:text-slate-400 dark:border-slate-700 ${className}`}
+        className={`inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[11px] font-medium bg-slate-100 text-slate-500 border border-slate-200 dark:bg-slate-800 dark:text-slate-400 dark:border-slate-700 ${className}`}
         title="Checking Pathao delivery ratings..."
       >
         <span className="w-1.5 h-1.5 rounded-full bg-slate-400 animate-pulse"></span>
@@ -41,7 +41,7 @@ export function CustomerRatingBadge({
     case 'EXCELLENT':
       return (
         <span
-          className={`inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-bold tracking-tight bg-emerald-50 text-emerald-700 border border-emerald-200 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-800 shadow-2xs ${className}`}
+          className={`inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[11px] font-bold tracking-tight bg-emerald-50 text-emerald-700 border border-emerald-200 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-800 shadow-2xs ${className}`}
           title={tooltip}
         >
           <Sparkles className="w-3 h-3 text-emerald-600 dark:text-emerald-400 shrink-0" />
@@ -52,7 +52,7 @@ export function CustomerRatingBadge({
     case 'GOOD':
       return (
         <span
-          className={`inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-bold tracking-tight bg-teal-50 text-teal-700 border border-teal-200 dark:bg-teal-950/50 dark:text-teal-300 dark:border-teal-800 shadow-2xs ${className}`}
+          className={`inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[11px] font-bold tracking-tight bg-teal-50 text-teal-700 border border-teal-200 dark:bg-teal-950/50 dark:text-teal-300 dark:border-teal-800 shadow-2xs ${className}`}
           title={tooltip}
         >
           <ShieldCheck className="w-3 h-3 text-teal-600 dark:text-teal-400 shrink-0" />
@@ -63,7 +63,7 @@ export function CustomerRatingBadge({
     case 'MODERATE':
       return (
         <span
-          className={`inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-bold tracking-tight bg-amber-50 text-amber-700 border border-amber-200 dark:bg-amber-950/50 dark:text-amber-300 dark:border-amber-800 shadow-2xs ${className}`}
+          className={`inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[11px] font-bold tracking-tight bg-amber-50 text-amber-700 border border-amber-200 dark:bg-amber-950/50 dark:text-amber-300 dark:border-amber-800 shadow-2xs ${className}`}
           title={tooltip}
         >
           <AlertTriangle className="w-3 h-3 text-amber-600 dark:text-amber-400 shrink-0" />
@@ -74,7 +74,7 @@ export function CustomerRatingBadge({
     case 'RISKY':
       return (
         <span
-          className={`inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-bold tracking-tight bg-rose-50 text-rose-700 border border-rose-200 dark:bg-rose-950/50 dark:text-rose-300 dark:border-rose-800 shadow-2xs animate-pulse ${className}`}
+          className={`inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[11px] font-bold tracking-tight bg-rose-50 text-rose-700 border border-rose-200 dark:bg-rose-950/50 dark:text-rose-300 dark:border-rose-800 shadow-2xs animate-pulse ${className}`}
           title={tooltip}
         >
           <ShieldAlert className="w-3 h-3 text-rose-600 dark:text-rose-400 shrink-0" />
@@ -86,7 +86,7 @@ export function CustomerRatingBadge({
     default:
       return (
         <span
-          className={`inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-semibold tracking-tight bg-slate-100 text-slate-600 border border-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700 ${className}`}
+          className={`inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[11px] font-semibold tracking-tight bg-slate-100 text-slate-600 border border-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700 ${className}`}
           title={tooltip}
         >
           <UserCheck className="w-3 h-3 text-slate-400 shrink-0" />

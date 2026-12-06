@@ -432,7 +432,7 @@ export function Header({
 
           {moreMenuOpen && (
             <div className="absolute right-0 top-full mt-2 w-56 rounded-2xl bg-white dark:bg-deepBlack-card border border-slate-200 dark:border-deepBlack-border shadow-xl p-1.5 z-50 animate-in fade-in zoom-in-95 duration-100">
-              <div className="px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">
+              <div className="px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400">
                 Actions
               </div>
 

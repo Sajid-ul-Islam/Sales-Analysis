@@ -36,26 +36,8 @@ export interface ExecutiveOverviewTabProps {
   isSyncingLive?: boolean;
 }
 
-/**
- * Strips trailing size indicator from product name (e.g. " - 34", " - XL", " - 2XL", " - 46")
- * returning the clean main product style name.
- */
-export function cleanProductMainName(name: string): string {
-  if (!name) return 'DEEN Apparel';
-  let cleaned = name.trim();
-  cleaned = cleaned.replace(/\s*[-–—]\s*(?:(?:[2-5]?X[SL])|[SML]|(?:[2-5]?XL)|XS|XXL|XXXL|\d{2}(?:\.\d)?)\s*$/i, '');
-  return cleaned.trim() || name;
-}
-
-/**
- * Extracts the base Master SKU code by stripping variation size suffixes if present.
- */
-export function extractMasterSku(sku: string): string {
-  if (!sku) return 'N/A';
-  let s = sku.trim();
-  s = s.replace(/[-_](?:(?:[2-5]?X[SL])|[SML]|(?:[2-5]?XL)|XS|XXL|XXXL|\d{2})\s*$/i, '');
-  return s.trim() || sku;
-}
+import { cleanProductMainName, extractMasterSku } from '@/lib/exportUtils';
+export { cleanProductMainName, extractMasterSku };
 
 export function ExecutiveOverviewTab({
   summary,
@@ -500,7 +482,7 @@ export function ExecutiveOverviewTab({
 
             {/* Table View: CATEGORY WISE */}
             {viewMode === 'CATEGORY' && (
-              <div className="overflow-x-auto">
+              <div className="w-full min-w-0 overflow-x-auto">
                 <table className="w-full text-left text-xs">
                   <thead>
                     <tr className="bg-slate-50 dark:bg-deepBlack-sidebar text-slate-500 dark:text-slate-400 font-semibold border-b border-slate-200/80 dark:border-deepBlack-border">
@@ -520,7 +502,7 @@ export function ExecutiveOverviewTab({
                             <span className="text-base shrink-0">{c.icon}</span>
                             <div>
                               <span className="font-headline font-bold text-slate-900 dark:text-white block">{c.name}</span>
-                              <span className="text-[10px] text-slate-400">{c.sub}</span>
+                              <span className="text-[11px] text-slate-600 dark:text-slate-400">{c.sub}</span>
                             </div>
                           </div>
                         </td>
@@ -528,7 +510,7 @@ export function ExecutiveOverviewTab({
                           {c.dispatched.toLocaleString()}
                         </td>
                         <td className="py-3.5 px-4 text-right">
-                          <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-50 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400 border border-rose-200/50 dark:border-rose-900/40">
+                          <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-rose-50 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400 border border-rose-200/50 dark:border-rose-900/40">
                             {c.returns.toLocaleString()}
                           </span>
                         </td>
@@ -571,7 +553,7 @@ export function ExecutiveOverviewTab({
             {/* Table View: ITEM WISE (EXPANDED TO FULL WIDTH WITH ALL COMPONENTS) */}
             {viewMode === 'ITEM' && (
               <>
-                <div className="overflow-x-auto">
+                <div className="w-full min-w-0 overflow-x-auto">
                   <table className="w-full text-left text-xs">
                     <thead className="bg-slate-50/90 dark:bg-deepBlack-sidebar text-slate-500 dark:text-slate-400 font-semibold border-b border-slate-200/80 dark:border-deepBlack-border sticky top-0 z-10 shadow-2xs">
                       <tr>
@@ -588,7 +570,7 @@ export function ExecutiveOverviewTab({
                     <tbody className="divide-y divide-slate-100 dark:divide-deepBlack-border text-slate-800 dark:text-slate-200">
                       {paginatedItems.length === 0 ? (
                         <tr>
-                          <td colSpan={8} className="py-12 text-center text-slate-400 font-semibold">
+                          <td colSpan={8} className="py-12 text-center text-slate-600 dark:text-slate-400 font-semibold">
                             No master styles match the current search or category filter.
                           </td>
                         </tr>
@@ -611,7 +593,7 @@ export function ExecutiveOverviewTab({
 
                               {/* 2. Category Tag */}
                               <td className="py-3 px-3 whitespace-nowrap">
-                                <span className="text-[10px] font-semibold text-slate-600 dark:text-slate-300 px-2 py-0.5 rounded-full bg-slate-100 dark:bg-deepBlack-sidebar border border-slate-200/60 dark:border-deepBlack-border">
+                                <span className="text-[11px] font-semibold text-slate-600 dark:text-slate-300 px-2 py-0.5 rounded-full bg-slate-100 dark:bg-deepBlack-sidebar border border-slate-200/60 dark:border-deepBlack-border">
                                   {item.category}
                                 </span>
                               </td>
@@ -623,7 +605,7 @@ export function ExecutiveOverviewTab({
 
                               {/* 5. Returned */}
                               <td className="py-3 px-3 text-right">
-                                <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-50 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400 border border-rose-200/50 dark:border-rose-900/40">
+                                <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-rose-50 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400 border border-rose-200/50 dark:border-rose-900/40">
                                   {item.returnedQty}
                                 </span>
                               </td>
@@ -715,7 +697,7 @@ export function ExecutiveOverviewTab({
                   <h3 className="font-headline text-sm sm:text-base font-bold text-navy-deep dark:text-white">
                     Fulfillment Health
                   </h3>
-                  <p className="text-xs text-slate-400">Order completion and return benchmarks</p>
+                  <p className="text-xs text-slate-600 dark:text-slate-400">Order completion and return benchmarks</p>
                 </div>
               </div>
             </div>
@@ -723,7 +705,7 @@ export function ExecutiveOverviewTab({
             <div className="grid grid-cols-2 gap-3 sm:gap-3.5">
               {/* Delivery Rate */}
               <div className="p-3.5 sm:p-4 rounded-xl bg-emerald-50/60 dark:bg-emerald-950/20 border border-emerald-200/70 dark:border-emerald-800/40 flex flex-col gap-1.5 shadow-2xs kpi-card min-w-0">
-                <span className="text-[10px] text-emerald-700 dark:text-emerald-400 font-bold uppercase tracking-wider">
+                <span className="text-[11px] text-emerald-700 dark:text-emerald-400 font-bold uppercase tracking-wider">
                   Net Delivery
                 </span>
                 <span className="font-headline text-xl sm:text-2xl font-black text-emerald-700 dark:text-emerald-400 kpi-metric-number truncate block" title={`${deliveryRate}%`}>
@@ -736,7 +718,7 @@ export function ExecutiveOverviewTab({
 
               {/* Full Return Rate */}
               <div className="p-3.5 sm:p-4 rounded-xl bg-rose-50/60 dark:bg-rose-950/20 border border-rose-200/70 dark:border-rose-800/40 flex flex-col gap-1.5 shadow-2xs kpi-card min-w-0">
-                <span className="text-[10px] text-rose-700 dark:text-rose-400 font-bold uppercase tracking-wider">
+                <span className="text-[11px] text-rose-700 dark:text-rose-400 font-bold uppercase tracking-wider">
                   Full Returns
                 </span>
                 <span className="font-headline text-xl sm:text-2xl font-black text-rose-600 dark:text-rose-400 kpi-metric-number truncate block" title={`${returnRate}%`}>
@@ -749,7 +731,7 @@ export function ExecutiveOverviewTab({
 
               {/* Exchange Rate */}
               <div className="p-3.5 sm:p-4 rounded-xl bg-purple-50/60 dark:bg-purple-950/20 border border-purple-200/70 dark:border-purple-800/40 flex flex-col gap-1.5 shadow-2xs kpi-card min-w-0">
-                <span className="text-[10px] text-purple-700 dark:text-purple-400 font-bold uppercase tracking-wider">
+                <span className="text-[11px] text-purple-700 dark:text-purple-400 font-bold uppercase tracking-wider">
                   Exchanges
                 </span>
                 <span className="font-headline text-xl sm:text-2xl font-black text-purple-700 dark:text-purple-400 kpi-metric-number truncate block" title={`${exchangeRate}%`}>
@@ -762,7 +744,7 @@ export function ExecutiveOverviewTab({
 
               {/* Partial Rate */}
               <div className="p-3.5 sm:p-4 rounded-xl bg-amber-50/60 dark:bg-amber-950/20 border border-amber-200/70 dark:border-amber-800/40 flex flex-col gap-1.5 shadow-2xs kpi-card min-w-0">
-                <span className="text-[10px] text-amber-700 dark:text-amber-400 font-bold uppercase tracking-wider">
+                <span className="text-[11px] text-amber-700 dark:text-amber-400 font-bold uppercase tracking-wider">
                   Partial Orders
                 </span>
                 <span className="font-headline text-xl sm:text-2xl font-black text-amber-600 dark:text-amber-400 kpi-metric-number truncate block" title={`${partialRate}%`}>
@@ -787,10 +769,10 @@ export function ExecutiveOverviewTab({
                     <h3 className="font-headline text-sm sm:text-base font-bold text-navy-deep dark:text-white">
                       Top Realized Master Styles
                     </h3>
-                    <p className="text-xs text-slate-400">By net realized revenue</p>
+                    <p className="text-xs text-slate-600 dark:text-slate-400">By net realized revenue</p>
                   </div>
                 </div>
-                <span className="text-[10px] font-bold text-primary px-2 py-0.5 rounded-full bg-primary/10">Ranked</span>
+                <span className="text-[11px] font-bold text-primary px-2 py-0.5 rounded-full bg-primary/10">Ranked</span>
               </div>
 
               <div className="space-y-2.5">
@@ -808,10 +790,10 @@ export function ExecutiveOverviewTab({
                           {sku.mainName}
                         </span>
                         <div className="flex items-center gap-1.5 mt-0.5">
-                          <span className="font-mono text-[10px] font-bold text-slate-700 dark:text-slate-300 bg-slate-100 dark:bg-deepBlack-card px-1.5 py-0.5 rounded border border-slate-200/80 dark:border-deepBlack-border shrink-0">
+                          <span className="font-mono text-[11px] font-bold text-slate-700 dark:text-slate-300 bg-slate-100 dark:bg-deepBlack-card px-1.5 py-0.5 rounded border border-slate-200/80 dark:border-deepBlack-border shrink-0">
                             {sku.masterSku}
                           </span>
-                          <span className="text-[10px] text-emerald-600 dark:text-emerald-400 font-semibold truncate">
+                          <span className="text-[11px] text-emerald-600 dark:text-emerald-400 font-semibold truncate">
                             • {sku.deliveredQty} net ({sku.grossQty} sent)
                           </span>
                         </div>
@@ -821,7 +803,7 @@ export function ExecutiveOverviewTab({
                       <span className="font-headline text-xs font-bold text-navy-deep dark:text-white block">
                         ৳ {Math.round(sku.deliveredRevenue).toLocaleString()}
                       </span>
-                      <span className="text-[10px] font-bold text-slate-400">
+                      <span className="text-[11px] font-bold text-slate-600 dark:text-slate-400">
                         {sku.returnRate.toFixed(1)}% ret
                       </span>
                     </div>

@@ -2,7 +2,6 @@
 
 import React, { useMemo, useState } from 'react';
 import { Calendar, FileSpreadsheet } from 'lucide-react';
-import { exportMonthlyNetSalesExcel } from '@/lib/excelExport';
 import { ReconciliationResult } from '@/lib/reconciliationEngine';
 import { ReconciledOrderRow, SummaryAnalytics } from '@/types';
 import { getItemCogsInfo } from '@/lib/woocommerceClient';
@@ -58,6 +57,7 @@ export function MonthEndCloseCard({
       if (onExport) {
         onExport();
       } else if (reconciliationResult) {
+        const { exportMonthlyNetSalesExcel } = await import('@/lib/excelExport');
         exportMonthlyNetSalesExcel(reconciliationResult, {
           monthLabel: closingPeriod.monthName,
         });
@@ -177,6 +177,7 @@ export function MonthEndCloseCard({
           courierMismatches: [],
           exchangedOrders: [],
         };
+        const { exportMonthlyNetSalesExcel } = await import('@/lib/excelExport');
         exportMonthlyNetSalesExcel(fallbackResult, {
           monthLabel: closingPeriod.monthName,
         });
@@ -199,7 +200,7 @@ export function MonthEndCloseCard({
         </div>
         <div>
           <div className="flex items-center gap-2 mb-1">
-            <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-orange-500/20 text-orange-300 border border-orange-500/30">
+            <span className="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-orange-500/20 text-orange-300 border border-orange-500/30">
               📅 Accounting Close
             </span>
             <span className="text-xs font-bold text-white">

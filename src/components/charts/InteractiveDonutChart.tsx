@@ -61,7 +61,7 @@ export function InteractiveDonutChart({
             {title && <h3 className="font-headline text-sm font-bold text-slate-900 dark:text-white">{title}</h3>}
             {subtitle && <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">{subtitle}</p>}
           </div>
-          <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-white font-mono border border-transparent dark:border-[#222222]">
+          <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-white font-mono border border-transparent dark:border-[#222222]">
             {formatValue(totalValue)}
           </span>
         </div>
@@ -116,13 +116,13 @@ export function InteractiveDonutChart({
 
           {/* Center Callout Display */}
           <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none text-center p-3">
-            <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-white line-clamp-1 transition-colors">
+            <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-white line-clamp-1 transition-colors">
               {activeSlice ? activeSlice.label : centerTotalLabel}
             </span>
             <span className="font-headline text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white leading-tight transition-colors">
               {activeSlice ? formatValue(activeSlice.value) : formatValue(totalValue)}
             </span>
-            <span className="text-[10px] font-mono font-bold text-slate-500 dark:text-white transition-colors">
+            <span className="text-[11px] font-mono font-bold text-slate-500 dark:text-white transition-colors">
               {activeSlice ? `${activeSlice.sharePercent.toFixed(1)}%` : '100%'}
             </span>
           </div>

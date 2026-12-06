@@ -346,7 +346,7 @@ export function DraggableAssistantButton({
             isTopSide ? 'top-full mt-2' : 'bottom-full mb-2'
           } ${
             isLeftSide ? 'left-0' : 'right-0'
-          } px-2.5 py-1 rounded-full bg-slate-900/95 dark:bg-[#1A1A1A] text-white text-[10px] font-bold tracking-tight shadow-xl border border-slate-700/80 dark:border-white/10 flex items-center gap-1.5 whitespace-nowrap pointer-events-none transition-all duration-200`}
+          } px-2.5 py-1 rounded-full bg-slate-900/95 dark:bg-[#1A1A1A] text-white text-[11px] font-bold tracking-tight shadow-xl border border-slate-700/80 dark:border-white/10 flex items-center gap-1.5 whitespace-nowrap pointer-events-none transition-all duration-200`}
         >
           <Check className="w-3 h-3 text-emerald-400" />
           <span>Position Reset</span>
@@ -365,7 +365,7 @@ export function DraggableAssistantButton({
       >
         <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0" />
         <span>DEEN Assistant</span>
-        <div className="flex items-center gap-1.5 pl-2 border-l border-slate-700/80 text-[10px] text-slate-400 font-normal">
+        <div className="flex items-center gap-1.5 pl-2 border-l border-slate-700/80 text-[11px] text-slate-400 font-normal">
           <Move className="w-3 h-3 text-orange-400 shrink-0" />
           <span>Drag to move</span>
         </div>

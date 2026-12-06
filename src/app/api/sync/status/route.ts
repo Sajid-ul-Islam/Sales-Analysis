@@ -38,7 +38,8 @@ async function resolveStatus(overrides?: SecretsOverrides) {
       pathaoStatus.message = `Authenticated with Pathao Hermes API. ${stores.length} merchant stores verified.`;
     }
   } catch (err: unknown) {
-    pathaoStatus.message = err instanceof Error ? err.message : 'Failed to authenticate with Pathao';
+    console.error('[API /api/sync/status] Pathao test error:', err);
+    pathaoStatus.message = 'Failed to authenticate with Pathao';
   }
 
   // Test WooCommerce
@@ -60,30 +61,37 @@ async function resolveStatus(overrides?: SecretsOverrides) {
       message: wcTest.message,
     };
   } catch (err: unknown) {
-    wcStatus.message = err instanceof Error ? err.message : 'Failed to connect to WooCommerce store';
+    console.error('[API /api/sync/status] WooCommerce test error:', err);
+    wcStatus.message = 'Failed to connect to WooCommerce store';
   }
 
   // Test GA4 & Meta in parallel
   const [ga4Status, metaStatus] = await Promise.all([
-    testGA4Connection().catch((err: unknown) => ({
-      connected: false,
-      propertyId: secrets.ga4.property_id || '',
-      clientEmail: secrets.gcp_service_account.client_email || '',
-      message: err instanceof Error ? err.message : 'GA4 connection test failed',
-      latencyMs: 0,
-    })),
+    testGA4Connection().catch((err: unknown) => {
+      console.error('[API /api/sync/status] GA4 test error:', err);
+      return {
+        connected: false,
+        propertyId: secrets.ga4.property_id || '',
+        clientEmail: secrets.gcp_service_account.client_email || '',
+        message: 'GA4 connection test failed',
+        latencyMs: 0,
+      };
+    }),
     testMetaConnection({
       overrideToken: overrides?.meta?.access_token,
       overridePixelId: overrides?.meta?.pixel_id,
       overrideAdAccountId: overrides?.meta?.ad_account_id,
-    }).catch((err: unknown) => ({
-      connected: false,
-      pixelId: secrets.meta.pixel_id || '',
-      adAccountId: secrets.meta.ad_account_id || '',
-      isTokenExpired: false,
-      message: err instanceof Error ? err.message : 'Meta connection test failed',
-      latencyMs: 0,
-    })),
+    }).catch((err: unknown) => {
+      console.error('[API /api/sync/status] Meta test error:', err);
+      return {
+        connected: false,
+        pixelId: secrets.meta.pixel_id || '',
+        adAccountId: secrets.meta.ad_account_id || '',
+        isTokenExpired: false,
+        message: 'Meta connection test failed',
+        latencyMs: 0,
+      };
+    }),
   ]);
 
   return {

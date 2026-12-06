@@ -735,7 +735,7 @@ export function CommandPaletteModal({
               {cat === 'AI Assistant' ? '✨ AI Assistant' : cat === 'Filters' ? '⚡ Filters' : cat}
             </button>
           ))}
-          <span className="ml-auto text-[11px] text-slate-400 dark:text-slate-500 shrink-0 hidden sm:inline">
+          <span className="ml-auto text-[11px] text-slate-600 dark:text-slate-400 shrink-0 hidden sm:inline">
             {filteredItems.length} results
           </span>
         </div>
@@ -749,7 +749,7 @@ export function CommandPaletteModal({
           className="flex-1 overflow-y-auto p-2 sm:p-2.5 space-y-1 no-scrollbar divide-y divide-slate-100/50 dark:divide-slate-900/50"
         >
           {filteredItems.length === 0 ? (
-            <div className="py-12 text-center text-slate-400 dark:text-slate-500">
+            <div className="py-12 text-center text-slate-600 dark:text-slate-400">
               <Search className="w-8 h-8 mx-auto mb-2 opacity-40 text-slate-400" />
               <p className="text-sm font-semibold">No matching commands or orders found</p>
               <p className="text-xs mt-1">Try searching for an order number like &quot;17967&quot; or &quot;sync&quot;</p>
@@ -821,17 +821,17 @@ export function CommandPaletteModal({
         <div className="px-4 py-2.5 bg-slate-50 dark:bg-deepBlack-sidebar border-t border-slate-200 dark:border-deepBlack-border flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
           <div className="flex items-center gap-3">
             <span className="inline-flex items-center gap-1">
-              <kbd className="px-1 py-0.5 rounded bg-white dark:bg-deepBlack-card border border-slate-200 dark:border-deepBlack-border font-mono text-[10px]">↑</kbd>
-              <kbd className="px-1 py-0.5 rounded bg-white dark:bg-deepBlack-card border border-slate-200 dark:border-deepBlack-border font-mono text-[10px]">↓</kbd>
+              <kbd className="px-1 py-0.5 rounded bg-white dark:bg-deepBlack-card border border-slate-200 dark:border-deepBlack-border font-mono text-[11px]">↑</kbd>
+              <kbd className="px-1 py-0.5 rounded bg-white dark:bg-deepBlack-card border border-slate-200 dark:border-deepBlack-border font-mono text-[11px]">↓</kbd>
               <span>to navigate</span>
             </span>
             <span className="inline-flex items-center gap-1">
-              <kbd className="px-1 py-0.5 rounded bg-white dark:bg-deepBlack-card border border-slate-200 dark:border-deepBlack-border font-mono text-[10px]">↵</kbd>
+              <kbd className="px-1 py-0.5 rounded bg-white dark:bg-deepBlack-card border border-slate-200 dark:border-deepBlack-border font-mono text-[11px]">↵</kbd>
               <span>to select</span>
             </span>
           </div>
           <span className="inline-flex items-center gap-1">
-            <kbd className="px-1 py-0.5 rounded bg-white dark:bg-deepBlack-card border border-slate-200 dark:border-deepBlack-border font-mono text-[10px]">ESC</kbd>
+            <kbd className="px-1 py-0.5 rounded bg-white dark:bg-deepBlack-card border border-slate-200 dark:border-deepBlack-border font-mono text-[11px]">ESC</kbd>
             <span>to close</span>
           </span>
         </div>

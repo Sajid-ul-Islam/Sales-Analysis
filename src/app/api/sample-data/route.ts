@@ -5,7 +5,9 @@ import fs from 'fs';
 import { sanitizeOrdersResponse } from '@/lib/auth/dataMasking';
 import { validateApiRequest } from '@/lib/auth/apiAuth';
 import { createDataProvenance } from '@/lib/dataAudit';
-import { getBaselineDataset } from '@/lib/baselineLoader';
+import { getBaselineDataset, clearBaselineMemoryCache } from '@/lib/baselineLoader';
+import { resolveWritableDataFilePath } from '@/lib/server/dataDir';
+import { compactOrderRows } from '@/lib/orderRowCompact';
 import { DatasetSnapshot, RawOrderRow } from '@/types';
 import { sampleDatasetSnapshot } from '@/lib/orderSampling';
 import { jsonWithEdgeCache, isClientFresh, createNotModifiedResponse } from '@/lib/edgeCache';
@@ -38,6 +40,15 @@ function parseExcelFile(filePath: string): RawOrderRow[] {
   }
 }
 
+function filterRowsUpdatedSince(rows: RawOrderRow[], sinceMs: number): RawOrderRow[] {
+  return rows.filter((r) => {
+    const rawTs = r.dateModified || r['Modified at'] || r.date_created || r['Order Date'] || r.Date || r.date;
+    if (!rawTs) return false;
+    const ms = Date.parse(String(rawTs));
+    return !Number.isNaN(ms) && ms >= sinceMs;
+  });
+}
+
 import { getCachedMaskedFallback, setCachedMaskedFallback, clearSampleDataMemoryCache } from '@/lib/sync/sampleDataCache';
 
 // ISR (Incremental Static Regeneration): Cache static baseline sample data for 1 hour
@@ -49,6 +60,9 @@ export async function GET(req: Request) {
     const isPrivileged = auth.authenticated && (auth.role === 'admin' || auth.role === 'operator');
 
     const url = new URL(req.url);
+    const updatedSinceParam = url.searchParams.get('updated_since')?.trim() || '';
+    const updatedSinceMs = updatedSinceParam ? Date.parse(updatedSinceParam) : Number.NaN;
+    const isDeltaQuery = Boolean(updatedSinceParam) && !Number.isNaN(updatedSinceMs);
     const isForceSync = url.searchParams.get('force') === 'true' ||
       url.searchParams.get('refresh') === 'true' ||
       req.headers.get('x-force-sync') === 'true';
@@ -57,6 +71,16 @@ export async function GET(req: Request) {
     // OPTION B: FORCED LIVE SYNC (Fallback to live WooCommerce REST API)
     // ─────────────────────────────────────────────────────────────────────────────
     if (isForceSync) {
+      if (!isPrivileged) {
+        return NextResponse.json(
+          {
+            success: false,
+            statusCode: 403,
+            message: 'Forbidden: Operator or Admin authentication required for forced live sync.',
+          },
+          { status: 403 }
+        );
+      }
       try {
         const testConn = await testWooCommerceConnection();
         if (testConn.success) {
@@ -147,22 +171,27 @@ export async function GET(req: Request) {
               mergedOrders.push(...rows);
             }
 
-            // Update in-memory baseline
-            baseline.orders = mergedOrders;
-            baseline.syncedAt = new Date().toISOString();
-            (baseline as unknown as Record<string, unknown>).updatedAt = new Date().toISOString();
-            baseline.sourceName = `⚡ Live WooCommerce Master (${mergedOrders.length.toLocaleString()} items · Refreshed ${new Date().toLocaleDateString('en-GB')})`;
+            const workingBaseline: DatasetSnapshot = {
+              ...baseline,
+              orders: mergedOrders,
+              syncedAt: new Date().toISOString(),
+              sourceName: `⚡ Live WooCommerce Master (${mergedOrders.length.toLocaleString()} items · Refreshed ${new Date().toLocaleDateString('en-GB')})`,
+            };
+            (workingBaseline as unknown as Record<string, unknown>).updatedAt = workingBaseline.syncedAt;
 
-            // Option C Auto-Refresh: Write back to src/data/baselineSample.json if writable (skip in test runs)
+            // Option C Auto-Refresh: Write compacted rows to Render/local baseline if writable (skip in test runs)
             if (process.env.VITEST !== 'true' && process.env.NODE_ENV !== 'test') {
               try {
-                const localPath = path.join(process.cwd(), 'src', 'data', 'baselineSample.json');
-                if (fs.existsSync(path.dirname(localPath))) {
-                  fs.writeFileSync(localPath, JSON.stringify(baseline, null, 2), 'utf8');
-                  console.log(`[API /api/sample-data] Option C: Persisted ${mergedOrders.length} orders directly to ${localPath}`);
-                }
+                const localPath = resolveWritableDataFilePath('baselineSample.json');
+                const diskPayload = {
+                  ...workingBaseline,
+                  orders: compactOrderRows(mergedOrders),
+                };
+                fs.writeFileSync(localPath, JSON.stringify(diskPayload, null, 2), 'utf8');
+                clearBaselineMemoryCache();
+                console.log(`[API /api/sample-data] Option C: Persisted ${mergedOrders.length} orders directly to ${localPath}`);
               } catch (fsErr) {
-                console.warn('[API /api/sample-data] Notice: Local disk write skipped (serverless environment):', fsErr);
+                console.warn('[API /api/sample-data] Notice: Local disk write skipped (read-only filesystem):', fsErr);
               }
             }
 
@@ -214,7 +243,7 @@ export async function GET(req: Request) {
 
             const sampleKey = auth.sampleRate ? String(auth.sampleRate) : '1';
             const liveEtag = `W/"live-${Date.now()}-${sampleKey}-${isPrivileged ? 'priv' : 'mask'}"`;
-            return jsonWithEdgeCache(livePayload, 'STATIC_DATASET', { req, etag: liveEtag, isPrivate: false });
+            return jsonWithEdgeCache(livePayload, 'PRIVATE_MUTATION', { req, etag: liveEtag, isPrivate: true });
           }
         }
       } catch (liveErr) {
@@ -227,7 +256,7 @@ export async function GET(req: Request) {
     // ─────────────────────────────────────────────────────────────────────────────
     // Fast path: if unprivileged fallback was already parsed & sanitized in this compute instance, serve immediately
     const cachedFallback = getCachedMaskedFallback();
-    if (!isPrivileged && (!auth.sampleRate || auth.sampleRate === 1) && cachedFallback) {
+    if (!isPrivileged && !isDeltaQuery && (!auth.sampleRate || auth.sampleRate === 1) && cachedFallback) {
       if (isClientFresh(req, cachedFallback.etag)) {
         return createNotModifiedResponse(cachedFallback.etag, 'STATIC_DATASET');
       }
@@ -361,6 +390,21 @@ export async function GET(req: Request) {
       pathaoDelivery: sanitizedPathao,
     };
 
+    if (isDeltaQuery) {
+      const deltaOrders = filterRowsUpdatedSince(sanitizedOrders, updatedSinceMs);
+      const deltaPayload = {
+        ...fallbackPayload,
+        isDelta: true,
+        updatedSince: updatedSinceParam,
+        ordersCount: deltaOrders.length,
+        orders: deltaOrders,
+      };
+      return jsonWithEdgeCache(deltaPayload, 'PRIVATE_MUTATION', {
+        req,
+        isPrivate: isPrivileged,
+      });
+    }
+
     const sampleKey = auth.sampleRate ? String(auth.sampleRate) : '1';
     const fallbackEtag = `W/"baseline-${sanitizedOrders.length}-${sampleKey}-${isPrivileged ? 'priv' : 'mask'}"`;
 
@@ -371,7 +415,11 @@ export async function GET(req: Request) {
       });
     }
 
-    return jsonWithEdgeCache(fallbackPayload, 'STATIC_DATASET', { req, etag: fallbackEtag, isPrivate: false });
+    return jsonWithEdgeCache(fallbackPayload, isPrivileged ? 'PRIVATE_MUTATION' : 'STATIC_DATASET', {
+      req,
+      etag: fallbackEtag,
+      isPrivate: isPrivileged,
+    });
   } catch (error: unknown) {
     console.error('Error reading sample data:', error);
     return NextResponse.json(
@@ -393,9 +441,9 @@ export async function POST(req: Request) {
 
   try {
     const body: Partial<DatasetSnapshot> = await req.json().catch(() => ({}));
-    const targetPath = path.join(process.cwd(), 'src', 'data', 'baselineSample.json');
+    const targetPath = resolveWritableDataFilePath('baselineSample.json');
 
-    // Test if file is writable (e.g. running locally in Node vs read-only environment)
+    // Test if file is writable (e.g. running locally / Render Disk vs read-only environment)
     let isWritable = false;
     try {
       if (typeof fs !== 'undefined' && fs.existsSync && fs.existsSync(path.dirname(targetPath))) {
@@ -414,8 +462,9 @@ export async function POST(req: Request) {
       });
     }
 
+    const sanitizedBodyOrders = sanitizeOrdersResponse(body.orders || []);
     const payload = {
-      orders: sanitizeOrdersResponse(body.orders || []),
+      orders: compactOrderRows(sanitizedBodyOrders),
       pathaoDelivery: sanitizeOrdersResponse(body.pathaoDelivery || []),
       returns: sanitizeOrdersResponse(body.returns || []),
       partials: sanitizeOrdersResponse(body.partials || []),
@@ -425,12 +474,13 @@ export async function POST(req: Request) {
     };
 
     fs.writeFileSync(targetPath, JSON.stringify(payload, null, 2), 'utf8');
+    clearBaselineMemoryCache();
     clearSampleDataMemoryCache();
 
     return NextResponse.json({
       success: true,
       isReadOnly: false,
-      message: `Successfully saved ${payload.orders.length} orders & ${payload.returns.length} returns to src/data/baselineSample.json. Commit to Git to deploy on Vercel.`,
+      message: `Successfully saved ${payload.orders.length} orders & ${payload.returns.length} returns to baselineSample.json.`,
       ordersCount: payload.orders.length,
       returnsCount: payload.returns.length,
     });

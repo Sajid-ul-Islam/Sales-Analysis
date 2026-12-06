@@ -13,8 +13,9 @@
 
 import { ReconciledOrderRow } from '@/types';
 import { classifyProductCategory } from './reconciliationEngine';
+import { extractMasterSku } from './exportUtils';
 import { WcCogsData } from './woocommerceClient';
-import wcSkuCogsData from '@/data/wc-sku-cogs.json';
+import { getCogsDataSync } from './cogsStore';
 
 export interface ProductPricePoint {
   price: number;
@@ -207,7 +208,7 @@ export interface ComputeProductAnalyticsOptions {
   cogsPercent?: number;
   dateScopeDays?: number;
   cogsMap?: Record<string, number>;
-  wcCogsData?: typeof wcSkuCogsData;
+  wcCogsData?: WcCogsData;
 }
 
 /**
@@ -219,7 +220,7 @@ export function computeProductAnalytics(
 ): ProductAnalysisResult {
   const _cogsRate = (options.cogsPercent !== undefined ? options.cogsPercent : 42) / 100;
   const daysInScope = Math.max(1, options.dateScopeDays || 30);
-  const activeCogsData = options.wcCogsData || (wcSkuCogsData as unknown as WcCogsData);
+  const activeCogsData = options.wcCogsData || getCogsDataSync();
 
   if (!orders || orders.length === 0) {
     return {
@@ -480,7 +481,7 @@ export function computeProductAnalytics(
       unitCogs = activeCogsData.bySku[sku].cogs;
     } else if (activeCogsData?.bySku && sku) {
       const upper = sku.toUpperCase();
-      const stripped = sku.replace(/[-_](?:(?:[2-5]?X[SL])|[SML]|(?:[2-5]?XL)|XS|XXL|XXXL|\d{2})\s*$/i, '').trim();
+      const stripped = extractMasterSku(sku);
       if (activeCogsData.bySku[upper]?.cogs) {
         unitCogs = activeCogsData.bySku[upper].cogs;
       } else if (stripped && activeCogsData.bySku[stripped]?.cogs) {
