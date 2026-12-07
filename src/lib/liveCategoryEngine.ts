@@ -67,7 +67,7 @@ export const CATEGORY_COLOR_MAP: Record<string, string> = {
   'Flannel Shirt': '#2563eb',
   'Oxford': '#3b82f6',
   'Oxford Shirt': '#3b82f6',
-  'Denim Shirt': '#60a5fa',
+  'Denim Shirt': '#0284c7',
   'Formal': '#1d4ed8',
   'Formal Shirt': '#1d4ed8',
   'Kaftan': '#0284c7',
@@ -168,6 +168,13 @@ export function getCategoryForSales(name?: string | null): string {
   // Twill Chino (both sub and main cat should be twill chino)
   if (hasAny(['five pocket', '5 pocket', '5-pocket', 'twill', 'chino'], nameStr)) return 'Twill Chino';
 
+  // Denim Shirt (independent main category due to high sales volume)
+  const isDenimShirt =
+    nameStr.includes('denim') &&
+    nameStr.includes('shirt') &&
+    !hasAny(['pant', 'trouser', 'panjabi', 'punjabi'], nameStr);
+  if (isDenimShirt) return 'Denim Shirt';
+
   // Shirt
   const isShirt =
     (nameStr.includes('shirt') || hasAny(['executive', 'formal'], nameStr)) &&
@@ -214,6 +221,10 @@ export function getSubCategoryForSales(name?: string | null, parentCategory?: st
 
   if (category === 'Twill Chino' || category === 'Twill' || category === 'Twill Five Pockets') {
     return 'Twill Chino';
+  }
+
+  if (category === 'Denim Shirt') {
+    return 'Denim Shirt';
   }
 
   if (category === 'Shirt' || category === 'FS Shirt' || category === 'HS Shirt') {

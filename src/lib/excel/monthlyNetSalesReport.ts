@@ -381,7 +381,9 @@ export function buildMonthlyNetSalesWorkbook(
 
     'Twill Chino': 'Five Pocket Twill & Chino Pants',
 
-    'Shirt': 'Denim, Flannel, Cuban Collar & Full/Half Sleeve Shirts',
+    'Denim Shirt': 'Full & Casual Denim Shirts',
+
+    'Shirt': 'Flannel, Cuban Collar & Full/Half Sleeve Shirts',
 
     'Polo': 'Classic Pique, Solid & Knitted Polos',
 
@@ -415,6 +417,8 @@ export function buildMonthlyNetSalesWorkbook(
     if (low.includes('twill') || low.includes('chino')) return 'Twill Chino';
 
     if (low.includes('polo')) return 'Polo';
+
+    if (low.includes('denim') && low.includes('shirt') && !low.includes('jacket')) return 'Denim Shirt';
 
     if (low.includes('shirt')) return 'Shirt';
 

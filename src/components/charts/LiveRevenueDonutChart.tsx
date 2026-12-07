@@ -45,6 +45,8 @@ const CANONICAL_SLICE_COLORS: Record<string, string> = {
   'Trousers': '#fb923c',
   'Jacket': '#f43f5e',
   'Denim Jacket': '#f43f5e',
+  'Shirt': '#3b82f6',
+  'Denim Shirt': '#0284c7',
   'Casual': '#a855f7',
   'Hoodie': '#f59e0b',
   'T-Shirt': '#e11d48',

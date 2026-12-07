@@ -98,6 +98,7 @@ export const normalizeCat = (raw: string): string => {
   const low = r.toLowerCase();
   if (low.includes("twill") || low.includes("chino")) return "Twill Chino";
   if (low.includes("polo")) return "Polo";
+  if (low.includes("denim") && low.includes("shirt") && !low.includes("jacket")) return "Denim Shirt";
   if (low.includes("shirt")) return "Shirt";
   if (low.includes("t-shirt") || low.includes("tank top") || low.includes("drop shoulder") || low.includes("tee")) return "T-Shirt";
   if (low.includes("sweat") || low.includes("hoodie")) return "Sweatshirt";

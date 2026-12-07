@@ -199,6 +199,7 @@ function detectBrand(name: string): string {
 function normalizeCategory(cat: string, name: string): string {
   if (/cargo/i.test(name)) return 'Cargo';
   if (/twill|chino|five\s*pocket|5\s*pocket/i.test(name) || /twill/i.test(cat)) return 'Twill Chino';
+  if (/denim/i.test(name) && /shirt/i.test(name) && !/jacket/i.test(name)) return 'Denim Shirt';
   return cat || getCategoryForSales(name) || 'General Apparel';
 }
 

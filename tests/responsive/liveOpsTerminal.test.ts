@@ -72,6 +72,9 @@ describe('Live Operations & Shipped Orders Engine (DEEN-OPS Specification)', () 
       expect(getCategoryForSales('Banana Republic Chino Pant')).toBe('Twill Chino');
       expect(getCategoryForSales('Classic Polo Shirt Navy')).toBe('Polo');
       expect(getCategoryForSales('Heavyweight Winter Hoodie')).toBe('Sweatshirt');
+      expect(getCategoryForSales('DEEN Dark Blue Denim Shirt')).toBe('Denim Shirt');
+      expect(getCategoryForSales('DEEN Light Blue Denim Full Sleeve Shirt - XL')).toBe('Denim Shirt');
+      expect(getCategoryForSales('Vintage Denim Jacket')).toBe('Jacket');
       expect(getCategoryForSales('Casual Full Sleeve Shirt')).toBe('Shirt');
       expect(getCategoryForSales('Cuban Half Sleeve Shirt')).toBe('Shirt');
       expect(getCategoryForSales('DEEN Breathable Face Mask')).toBe('Accessories');

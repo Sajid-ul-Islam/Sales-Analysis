@@ -95,7 +95,8 @@ export function ExecutiveOverviewTab({
       const groups: Record<string, { dispatched: number; returns: number; net: number; revenue: number; icon: string; sub: string }> = {
         'Jeans': { dispatched: 0, returns: 0, net: 0, revenue: 0, icon: '👖', sub: 'Slim & Regular Fit Jeans' },
         'Twill Chino': { dispatched: 0, returns: 0, net: 0, revenue: 0, icon: '👖', sub: 'Five Pocket Twill & Chino Pants' },
-        'Shirt': { dispatched: 0, returns: 0, net: 0, revenue: 0, icon: '👔', sub: 'Denim, Flannel, Cuban, Full Sleeve & Half Shirts' },
+        'Denim Shirt': { dispatched: 0, returns: 0, net: 0, revenue: 0, icon: '👔', sub: 'Full & Casual Denim Shirts' },
+        'Shirt': { dispatched: 0, returns: 0, net: 0, revenue: 0, icon: '👔', sub: 'Flannel, Cuban, Full Sleeve & Half Shirts' },
         'Polo': { dispatched: 0, returns: 0, net: 0, revenue: 0, icon: '👕', sub: 'Classic Pique, Solid & Knitted Polos' },
         'T-Shirt': { dispatched: 0, returns: 0, net: 0, revenue: 0, icon: '👕', sub: 'Solid Tees, Tank Tops & Drop Shoulder' },
         'Jacket': { dispatched: 0, returns: 0, net: 0, revenue: 0, icon: '🧥', sub: 'Denim Jackets & Outerwear' },
@@ -114,6 +115,7 @@ export function ExecutiveOverviewTab({
         const low = r.toLowerCase();
         if (low.includes('twill') || low.includes('chino')) return 'Twill Chino';
         if (low.includes('polo')) return 'Polo';
+        if (low.includes('denim') && low.includes('shirt') && !low.includes('jacket')) return 'Denim Shirt';
         if (low.includes('shirt')) return 'Shirt';
         if (low.includes('t-shirt') || low.includes('tank top') || low.includes('drop shoulder') || low.includes('tee')) return 'T-Shirt';
         if (low.includes('sweat') || low.includes('hoodie')) return 'Sweatshirt';
@@ -192,6 +194,7 @@ export function ExecutiveOverviewTab({
       const low = r.toLowerCase();
       if (low.includes('twill') || low.includes('chino')) return 'Twill Chino';
       if (low.includes('polo')) return 'Polo';
+      if (low.includes('denim') && low.includes('shirt') && !low.includes('jacket')) return 'Denim Shirt';
       if (low.includes('shirt')) return 'Shirt';
       if (low.includes('t-shirt') || low.includes('tank top') || low.includes('drop shoulder') || low.includes('tee')) return 'T-Shirt';
       if (low.includes('sweat') || low.includes('hoodie')) return 'Sweatshirt';

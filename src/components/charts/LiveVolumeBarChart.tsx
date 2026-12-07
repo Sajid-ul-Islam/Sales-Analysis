@@ -134,6 +134,8 @@ export function LiveVolumeBarChart({
     'Formal Trouser': '#2563eb',
     'Denim Jacket': '#f43f5e',
     'Jacket': '#f43f5e',
+    'Shirt': '#3b82f6',
+    'Denim Shirt': '#0284c7',
     'Accessories': '#d97706',
     'Wallet': '#d97706',
     'General Apparel': '#94a3b8',

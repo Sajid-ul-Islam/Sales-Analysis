@@ -797,7 +797,8 @@ export function OutletSalesTab({
     }> = {
       'Jeans': { name: 'Jeans', sub: 'Slim & Regular Fit Jeans', icon: '👖', unitsSold: 0, revenue: 0, ordersCount: 0, totalCogs: 0, cogsCoveredRevenue: 0, coveredUnits: 0, branchSales: {} },
       'Twill Chino': { name: 'Twill Chino', sub: 'Five Pocket Twill & Chino Pants', icon: '👖', unitsSold: 0, revenue: 0, ordersCount: 0, totalCogs: 0, cogsCoveredRevenue: 0, coveredUnits: 0, branchSales: {} },
-      'Shirt': { name: 'Shirt', sub: 'Denim, Flannel, Cuban, Full Sleeve & Half Shirts', icon: '👔', unitsSold: 0, revenue: 0, ordersCount: 0, totalCogs: 0, cogsCoveredRevenue: 0, coveredUnits: 0, branchSales: {} },
+      'Denim Shirt': { name: 'Denim Shirt', sub: 'Full & Casual Denim Shirts', icon: '👔', unitsSold: 0, revenue: 0, ordersCount: 0, totalCogs: 0, cogsCoveredRevenue: 0, coveredUnits: 0, branchSales: {} },
+      'Shirt': { name: 'Shirt', sub: 'Flannel, Cuban, Full Sleeve & Half Shirts', icon: '👔', unitsSold: 0, revenue: 0, ordersCount: 0, totalCogs: 0, cogsCoveredRevenue: 0, coveredUnits: 0, branchSales: {} },
       'Polo': { name: 'Polo', sub: 'Classic Pique, Solid & Knitted Polos', icon: '👕', unitsSold: 0, revenue: 0, ordersCount: 0, totalCogs: 0, cogsCoveredRevenue: 0, coveredUnits: 0, branchSales: {} },
       'T-Shirt': { name: 'T-Shirt', sub: 'Solid Tees, Tank Tops & Drop Shoulder', icon: '👕', unitsSold: 0, revenue: 0, ordersCount: 0, totalCogs: 0, cogsCoveredRevenue: 0, coveredUnits: 0, branchSales: {} },
       'Jacket': { name: 'Jacket', sub: 'Denim Jackets & Outerwear', icon: '🧥', unitsSold: 0, revenue: 0, ordersCount: 0, totalCogs: 0, cogsCoveredRevenue: 0, coveredUnits: 0, branchSales: {} },
@@ -815,6 +816,7 @@ export function OutletSalesTab({
       const low = r.toLowerCase();
       if (low.includes('twill') || low.includes('chino')) return 'Twill Chino';
       if (low.includes('polo')) return 'Polo';
+      if (low.includes('denim') && low.includes('shirt') && !low.includes('jacket')) return 'Denim Shirt';
       if (low.includes('shirt')) return 'Shirt';
       if (low.includes('t-shirt') || low.includes('tank top') || low.includes('drop shoulder') || low.includes('tee')) return 'T-Shirt';
       if (low.includes('sweat') || low.includes('hoodie')) return 'Sweatshirt';
