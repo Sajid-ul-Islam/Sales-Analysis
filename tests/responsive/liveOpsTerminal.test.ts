@@ -2137,6 +2137,58 @@ describe('Live Operations & Shipped Orders Engine (DEEN-OPS Specification)', () 
       }
     });
   });
+
+  describe('Empty / Unfetched Data Handling (No Demo Fallback Leakage)', () => {
+    it('returns empty categoryItems, subCategoryItems, and avgUnitsSold = 0 when today has no fetched orders but historical orders exist', () => {
+      const historicalOnly: RawOrderRow[] = [
+        {
+          'Order ID': '8101',
+          'Order Date': '2026-12-08T10:00:00Z',
+          'Date Modified': '2026-12-08T11:00:00Z',
+          'Status Modified Date': '2026-12-08T11:00:00Z',
+          'Item Name': 'DEEN Slim Fit Jeans',
+          Quantity: 2,
+          'Item Cost': 2200,
+          'Order Amount': 4400,
+          'Delivery Status': 'shipped',
+          'Order Source': 'Online',
+        },
+      ];
+
+      const report = processLiveOpsData(historicalOnly, {
+        view: 'Today Shipped',
+        anchorDate: '2026-12-09',
+        historicalOrders: historicalOnly,
+      });
+
+      expect(report.shippedItems.rawValue).toBe(0);
+      expect(report.salesRevenue.rawValue).toBe(0);
+      expect(report.shippedOrders.rawValue).toBe(0);
+      expect(report.categoryItems).toEqual([]);
+      expect(report.subCategoryItems).toEqual([]);
+      expect(report.avgUnitsSold).toBe(0);
+    });
+
+    it('returns zeroed metrics and empty chart arrays when no orders are fetched at all', () => {
+      const report = processLiveOpsData([], {
+        view: 'Today Shipped',
+        anchorDate: '2026-12-09',
+      });
+
+      expect(report.shippedItems.rawValue).toBe(0);
+      expect(report.salesRevenue.rawValue).toBe(0);
+      expect(report.shippedOrders.rawValue).toBe(0);
+      expect(report.categoryItems).toEqual([]);
+      expect(report.subCategoryItems).toEqual([]);
+      expect(report.avgUnitsSold).toBe(0);
+      expect(report.avg7dMetrics.items).toBe(0);
+      expect(report.avg7dMetrics.orders).toBe(0);
+      expect(report.avg7dMetrics.revenue).toBe(0);
+      expect(report.avg7dMetrics.aov).toBe(0);
+      expect(report.salesRevenue.sparkline.every((v) => v === 0)).toBe(true);
+      expect(report.shippedItems.sparkline.every((v) => v === 0)).toBe(true);
+    });
+  });
 });
 
 

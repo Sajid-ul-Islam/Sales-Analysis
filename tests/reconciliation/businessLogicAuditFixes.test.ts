@@ -1,11 +1,14 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
 import { runReconciliationEngine } from '@/lib/reconciliationEngine';
 import { detectFulfillmentBranch as detectParserBranch, hasMultiParcelSuffix } from '@/lib/reconciliation/parsers';
 import { detectFulfillmentBranch as detectOrderBranch } from '@/lib/fulfillmentUtils';
 import { matchPartialItemsAdvanced, OrderItemEntry } from '@/lib/subsetSum';
 import { computeProductAnalytics } from '@/lib/productAnalytics';
-import { processLiveOpsData, isOrderProcessing } from '@/lib/liveOpsProcessor';
+import { processLiveOpsData, isOrderProcessing, isOrderInQueue } from '@/lib/liveOpsProcessor';
 import { parseOrderDate, computePeriodMetrics } from '@/lib/dateFilter';
+import { isLegacyBaselineSnapshot, runBaselineDatasetLoad } from '@/lib/clientBaselineLoader';
+import { syncLiveTerminalData } from '@/lib/sync/liveTerminalSync';
+import * as wcClient from '@/lib/woocommerceClient';
 import { RawOrderRow, ReconciledOrderRow } from '@/types';
 
 describe('Whole-App Business Logic Audit — Regression Suite', () => {
@@ -775,6 +778,124 @@ describe('Whole-App Business Logic Audit — Regression Suite', () => {
       expect(metrics.exchangeOrders).toBe(1);
       expect(metrics.grossRevenue).toBe(2000);
       expect(metrics.deliveredRevenue).toBe(2000);
+    });
+  });
+
+  describe('14. No Static Baseline Auto-Load & Ghost Processing Cleanup (18 vs 40)', () => {
+    it('identifies legacy baselineSample snapshots while preserving user spreadsheet uploads & live syncs', () => {
+      expect(
+        isLegacyBaselineSnapshot(
+          { orders: [], returns: [], partials: [], exchanges: [], pathaoDelivery: [], sourceName: '📁 Verified Master Ledger (6,191 Orders)' },
+          null
+        )
+      ).toBe(true);
+      expect(
+        isLegacyBaselineSnapshot(
+          { orders: [], returns: [], partials: [], exchanges: [], pathaoDelivery: [], sourceName: 'Custom' },
+          'W/"baseline-6191-1-priv"'
+        )
+      ).toBe(true);
+      expect(
+        isLegacyBaselineSnapshot(
+          { orders: [], returns: [], partials: [], exchanges: [], pathaoDelivery: [], sourceName: '📂 Oct Orders.xlsx (120 rows)' },
+          null
+        )
+      ).toBe(false);
+      expect(
+        isLegacyBaselineSnapshot(
+          { orders: [], returns: [], partials: [], exchanges: [], pathaoDelivery: [], sourceName: '☁️ Live Cloud (45 orders total)' },
+          null
+        )
+      ).toBe(false);
+    });
+
+    it('never fetches /api/sample-data when starting cleanly with empty storage', async () => {
+      let fetchedSampleData = false;
+      const origFetch = globalThis.fetch;
+      globalThis.fetch = (async () => {
+        fetchedSampleData = true;
+        throw new Error('Unexpected fetch to /api/sample-data');
+      }) as unknown as typeof fetch;
+
+      let loadedOrdersCount = -1;
+      let statusMsg = '';
+      try {
+        await runBaselineDatasetLoad({
+          forceBypassCache: false,
+          dateScope: '30d',
+          excludeAugust: true,
+          excludePOS: true,
+          applySampling: (ds) => ds,
+          setUploadedDataset: () => {},
+          setDataSourceMode: () => {},
+          setRawOrders: (o) => { loadedOrdersCount = o.length; },
+          setRawPathaoDelivery: () => {},
+          setRawReturns: () => {},
+          setRawPartials: () => {},
+          setRawExchanges: () => {},
+          setDataSourceName: () => {},
+          setDataProvenance: () => {},
+          setStatusMessage: (m) => { statusMsg = m; },
+          setIsProcessing: () => {},
+          setInitialLoading: () => {},
+          computeReconciliation: () => {},
+        });
+      } finally {
+        globalThis.fetch = origFetch;
+      }
+
+      expect(fetchedSampleData).toBe(false);
+      expect(loadedOrdersCount).toBe(0);
+      expect(statusMsg).toContain('Ready');
+    });
+
+    it('reconciles stale historical processing ghost orders when live WooCommerce sync runs (18 live + 22 stale -> 18)', async () => {
+      const liveWcOrders = Array.from({ length: 18 }, (_, i) => ({
+        id: 21000 + i,
+        number: String(21000 + i),
+        status: 'processing',
+        total: '1500',
+        date_created: '2026-12-08T09:00:00',
+        date_modified: '2026-12-08T09:05:00',
+        created_via: 'checkout',
+        billing: { first_name: 'Buyer', phone: `017100000${String(i).padStart(2, '0')}`, city: 'Dhaka' },
+        line_items: [{ id: i + 1, name: 'DEEN Shirt - L', sku: 'SKU-LIVE', quantity: 1, price: 1500, total: '1500' }],
+        meta_data: [],
+      }));
+
+      const staleHistoricalOrders: RawOrderRow[] = Array.from({ length: 22 }, (_, i) => ({
+        'Order ID': String(20760 + i),
+        orderId: String(20760 + i),
+        'Order Date': '2026-11-19 11:00:00',
+        'Delivery Status': 'processing',
+        status: 'processing',
+        rawWcStatus: 'processing',
+        'Created Via': 'checkout',
+        'Order Amount': 1800,
+        Quantity: 1,
+      }));
+
+      const spyTest = vi.spyOn(wcClient, 'testWooCommerceConnection').mockResolvedValue({
+        success: true,
+        status: 200,
+        message: 'ok',
+      });
+      const spyFetch = vi.spyOn(wcClient, 'fetchWooCommerceOrders').mockResolvedValue(liveWcOrders as never);
+
+      try {
+        const res = await syncLiveTerminalData({
+          fetchLiveWc: true,
+          activeOrders: staleHistoricalOrders,
+          limitConsignments: 0,
+        });
+
+        const stillOpen = res.orders.filter(o => isOrderProcessing(o) || isOrderInQueue(o));
+        expect(stillOpen.length).toBe(18);
+        expect(stillOpen.every(o => Number(o['Order ID']) >= 21000)).toBe(true);
+      } finally {
+        spyTest.mockRestore();
+        spyFetch.mockRestore();
+      }
     });
   });
 });

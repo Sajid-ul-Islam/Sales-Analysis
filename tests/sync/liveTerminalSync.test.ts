@@ -95,7 +95,7 @@ describe('Live Terminal Synchronization & Courier Reconciliation Engine', () => 
       const withoutFlag = detectCourierDiscrepancy('shipped', 'Returned', 2500, 0);
       expect(withoutFlag.type).toBe('RETURNED_BUT_SHIPPED');
 
-      // With isReturnFromWp: true — store has already acknowledged the return in WordPress
+      // With isReturnFromWp: true â€” store has already acknowledged the return in WordPress
       const withFlag = detectCourierDiscrepancy('shipped', 'Returned', 2500, 0, {
         isReturnFromWp: true,
       });
@@ -104,7 +104,7 @@ describe('Live Terminal Synchronization & Courier Reconciliation Engine', () => 
     });
 
     it('suppresses RETURNED_BUT_SHIPPED when WooCommerce status itself is "returned" (wc_status mark)', () => {
-      // wc status 'returned' is captured by the isWpReturn regex — no alert needed
+      // wc status 'returned' is captured by the isWpReturn regex â€” no alert needed
       const disc = detectCourierDiscrepancy('returned', 'Returned', 1800, 0);
       expect(disc.hasDiscrepancy).toBe(false);
       expect(disc.type).toBe('NONE');
@@ -381,20 +381,19 @@ describe('Live Terminal Synchronization & Courier Reconciliation Engine', () => 
       expect(parseDateToEpoch(null)).toBe(0);
     });
 
-    it('falls back to bundled baseline data when no orders are provided', async () => {
+    it('returns empty orders instead of injecting fake baseline orders when no orders are provided', async () => {
       const result = await syncLiveTerminalData({
         limitConsignments: 5,
         skipNetwork: true,
       });
 
       expect(result.success).toBe(true);
-      expect(result.orders.length).toBeGreaterThan(0);
-      expect(result.stats.totalOrders).toBeGreaterThan(0);
-      expect(result.stats.handedOverRate).toBeGreaterThanOrEqual(0);
+      expect(result.orders.length).toBe(0);
+      expect(result.stats.totalOrders).toBe(0);
     });
   });
 
-  describe('indexWebhookRecord — real-time Pathao webhook ingestion into courierTrackingMap', () => {
+  describe('indexWebhookRecord â€” real-time Pathao webhook ingestion into courierTrackingMap', () => {
     const makeWebhook = (
       overrides: Partial<PathaoWebhookRecord>
     ): PathaoWebhookRecord => ({
@@ -462,7 +461,7 @@ describe('Live Terminal Synchronization & Courier Reconciliation Engine', () => 
 
     it('writes both consignmentId and baseOrderId keys for branch-suffixed orders', () => {
       const map: Record<string, CourierTrackingInfo> = {};
-      // Order '17500 m' — Mirpur branch — baseOrderId should strip suffix
+      // Order '17500 m' â€” Mirpur branch â€” baseOrderId should strip suffix
       indexWebhookRecord(
         makeWebhook({ consignmentId: 'RD-BRANCH-99', merchantOrderId: '17500 m' }),
         map

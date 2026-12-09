@@ -292,21 +292,21 @@ export function LiveOpsTab({
     if (liveOrders.length === 0) return orders;
     if (orders.length === 0) return liveOrders;
     const liveOrderIds = new Set(liveOrders.map((o) => cleanOrderId(o['Order ID'] || o.orderId)));
-    const liveQueueIds = new Set(
+    const liveOpenOrderIds = new Set(
       liveOrders
-        .filter(isOrderInQueue)
+        .filter((o) => isOrderInQueue(o) || isOrderProcessing(o))
         .map((o) => cleanOrderId(o['Order ID'] || o.orderId))
         .filter(Boolean)
     );
-    const hasLiveQueue = liveQueueIds.size > 0;
+    const hasAuthoritativeOpenSnapshot = wcConnected || liveOpenOrderIds.size > 0 || liveOrders.length > 0;
 
     const historicalWithoutLive = orders
       .filter((o) => !liveOrderIds.has(cleanOrderId(o['Order ID'] || o.orderId)))
       .map((o) => {
-        // If live synced orders are present and authoritative live queue orders are known,
-        // any older historical order that is NOT in liveQueueIds cannot be in the active fulfillment queue.
-        // It was dispatched or completed in real life; reconcile it so it doesn't linger as a ghost queue order.
-        if (hasLiveQueue && isOrderInQueue(o)) {
+        // If live synced orders are present and authoritative live queue/processing orders are known,
+        // any older un-refreshed order that was previously marked on-hold/waiting/processing
+        // is NOT in the live open set and has already been dispatched/completed in real life.
+        if (hasAuthoritativeOpenSnapshot && (isOrderInQueue(o) || isOrderProcessing(o))) {
           return {
             ...o,
             'Delivery Status': 'Shipped',
@@ -319,7 +319,7 @@ export function LiveOpsTab({
         return o;
       });
     return [...liveOrders, ...historicalWithoutLive];
-  }, [liveOrders, orders]);
+  }, [liveOrders, orders, wcConnected]);
 
   // Anchor date for the 7-day strip is ALWAYS today (Asia/Dhaka).
   // The strip must show the last 7 calendar days ending TODAY, not the last date present in the dataset.
@@ -451,18 +451,18 @@ export function LiveOpsTab({
         const resolvedOrders = (() => {
           if (prev.length === 0) return incoming;
           const newOrderIds = new Set(incoming.map((r) => cleanOrderId(r['Order ID'] || r.orderId)));
-          const liveQueueIds = new Set(
+          const liveOpenIds = new Set(
             incoming
-              .filter(isOrderInQueue)
+              .filter((r) => isOrderInQueue(r) || isOrderProcessing(r))
               .map((r) => cleanOrderId(r['Order ID'] || r.orderId))
               .filter(Boolean)
           );
-          const hasLiveQueue = liveQueueIds.size > 0;
+          const hasLiveOpenSnapshot = Boolean(data.wcConnected) || liveOpenIds.size > 0;
 
           const older = prev
             .filter((r) => !newOrderIds.has(cleanOrderId(r['Order ID'] || r.orderId)))
             .map((r) => {
-              if (hasLiveQueue && isOrderInQueue(r)) {
+              if (hasLiveOpenSnapshot && (isOrderInQueue(r) || isOrderProcessing(r))) {
                 return {
                   ...r,
                   'Delivery Status': 'Shipped',

@@ -16,7 +16,6 @@ import {
   SHIPPED_STATUSES,
   CANCELLED_STATUSES,
   LiveCategoryItem,
-  DEFAULT_DEEN_OPS_CATEGORY_ITEMS,
   LiveTopProduct,
   AllOrdersBreakdown,
   DayHistorySummary,
@@ -493,12 +492,12 @@ export function processLiveOpsData(
   const computedAvgRevenue = Math.round(sum7dRevenue / divisor);
   const computedAvgAov = computedAvgOrders > 0 ? Math.round(computedAvgRevenue / computedAvgOrders) : 0;
 
-  // Strict integer baselines
-  const avg7dItems = computedAvgItems > 0 ? computedAvgItems : (prevItemsCount || 27);
-  const avg7dOrders = computedAvgOrders > 0 ? computedAvgOrders : (prevOrdersCount || 21);
-  const avg7dRevenue = computedAvgRevenue > 0 ? computedAvgRevenue : (prevRevenue || 35174);
-  const avg7dAov = computedAvgAov > 0 ? computedAvgAov : (prevBasket || 1674);
-  const avg7dNewPct = 82;
+  // Strict integer baselines (0 when no historical orders exist yet)
+  const avg7dItems = computedAvgItems > 0 ? computedAvgItems : prevItemsCount;
+  const avg7dOrders = computedAvgOrders > 0 ? computedAvgOrders : prevOrdersCount;
+  const avg7dRevenue = computedAvgRevenue > 0 ? computedAvgRevenue : prevRevenue;
+  const avg7dAov = computedAvgAov > 0 ? computedAvgAov : prevBasket;
+  const avg7dNewPct = computedAvgOrders > 0 || prevOrdersCount > 0 ? 82 : 0;
 
   const avg7dMetrics = {
     items: avg7dItems,
@@ -535,21 +534,10 @@ export function processLiveOpsData(
   const retPct = customerMix.retPercent;
 
   // Sparklines using genuine 7-day data
-  const sparklineItems = dailyStats.some((s) => s.itemCount > 0)
-    ? dailyStats.map((s) => s.itemCount)
-    : [20, 24, 22, 28, prevItemsCount || 27, activeItemsCount || 38];
-
-  const sparklineRevenue = dailyStats.some((s) => s.revenue > 0)
-    ? dailyStats.map((s) => s.revenue)
-    : [28000, 32000, 31000, 39000, prevRevenue || 35174, activeRevenue || 43273];
-
-  const sparklineOrders = dailyStats.some((s) => s.orderCount > 0)
-    ? dailyStats.map((s) => s.orderCount)
-    : [15, 18, 17, 22, prevOrdersCount || 21, activeOrdersCount || 26];
-
-  const sparklineBasket = dailyStats.some((s) => s.aov > 0)
-    ? dailyStats.map((s) => s.aov)
-    : [1500, 1550, 1600, 1620, prevBasket || 1674, activeBasket || 1664];
+  const sparklineItems = dailyStats.map((s) => s.itemCount);
+  const sparklineRevenue = dailyStats.map((s) => s.revenue);
+  const sparklineOrders = dailyStats.map((s) => s.orderCount);
+  const sparklineBasket = dailyStats.map((s) => s.aov);
 
   // 5. DEEN Selects vs DEEN Regular Statistics (Commercial Sales Only)
   const itemsForSelects = commercialActiveOrders.map((o) => ({
@@ -646,16 +634,12 @@ export function processLiveOpsData(
   const rawCatItems = buildItemsList(catMap, activeRevenue, false);
   const rawSubCatItems = buildItemsList(subCatMap, activeRevenue, true);
 
-  const categoryItems = rawCatItems.length > 0
-    ? rawCatItems
-    : (activeOrders.length === 0 && orders.length > 0 ? [] : DEFAULT_DEEN_OPS_CATEGORY_ITEMS);
-  const subCategoryItems = rawSubCatItems.length > 0
-    ? rawSubCatItems
-    : (activeOrders.length === 0 && orders.length > 0 ? [] : DEFAULT_DEEN_OPS_CATEGORY_ITEMS);
+  const categoryItems = rawCatItems;
+  const subCategoryItems = rawSubCatItems;
 
-  // Compute average units benchmark for bar chart
+  // Compute average units benchmark for bar chart (0 when no category items exist)
   const activeItemsCountForAvg = categoryItems.reduce((acc, c) => acc + c.volume, 0);
-  const avgUnitsSold = categoryItems.length > 0 ? Math.round((activeItemsCountForAvg / categoryItems.length) * 10) / 10 : 3.8;
+  const avgUnitsSold = categoryItems.length > 0 ? Math.round((activeItemsCountForAvg / categoryItems.length) * 10) / 10 : 0;
 
   // 5. Build Top Products Spotlight & Executive Briefing Ranking (aggregated by Master SKU)
   const prodMap = new Map<string, {

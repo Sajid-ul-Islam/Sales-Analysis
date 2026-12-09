@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useMemo } from 'react';
-import { LiveCategoryItem, DEFAULT_DEEN_OPS_CATEGORY_ITEMS, computeDynamicYAxis } from '@/lib/liveOpsProcessor';
+import { LiveCategoryItem, computeDynamicYAxis } from '@/lib/liveOpsProcessor';
 
 export type BarChartSizeMode = 'AUTO' | 'COMPACT' | 'STANDARD' | 'TALL' | 'MAX';
 
@@ -30,11 +30,10 @@ export function LiveVolumeBarChart({
 }: LiveVolumeBarChartProps) {
   const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
 
-  // If items has elements, use them; if empty with avgUnitsSold === 0, render empty state; otherwise fallback
+  // Use real category items only; never fabricate fallback demo bars when data is unfetched or empty
   const sourceItems = useMemo(() => {
-    const hasRealItems = Boolean(items && items.length > 0);
-    return hasRealItems ? items : (avgUnitsSold === 0 ? [] : DEFAULT_DEEN_OPS_CATEGORY_ITEMS);
-  }, [items, avgUnitsSold]);
+    return items && items.length > 0 ? items : [];
+  }, [items]);
 
   // Order categories: Strictly from large to small by volume (units sold)
   // In full-width or modal views, show more categories to maximize visual detail

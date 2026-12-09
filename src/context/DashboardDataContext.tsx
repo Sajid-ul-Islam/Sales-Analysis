@@ -45,6 +45,7 @@ import {
   upsertGenericRows,
   saveOrdersToPartitions,
   loadPartitionsForDateRange,
+  clearAllPartitions,
 } from '@/lib/sync/partitionStore';
 import {
   DEFAULT_TAB_ID,
@@ -401,6 +402,8 @@ export function DashboardDataProvider({ children }: { children: React.ReactNode 
             );
             if (!stale) setResult(res);
           } catch {}
+        } else {
+          setResult(null);
         }
         return;
       }
@@ -453,16 +456,30 @@ export function DashboardDataProvider({ children }: { children: React.ReactNode 
 
   const handleResetBaseline = useCallback(() => {
     removeCacheItem(DEEN_CACHE_KEYS.ACTIVE_DATASET);
+    removeCacheItem(DEEN_CACHE_KEYS.LIVE_TERMINAL);
+    clearAllPartitions().catch(() => {});
     if (typeof window !== 'undefined') {
       try {
         localStorage.removeItem('deen_dataset_etag');
+        localStorage.removeItem('deen_dataset_last_sync_iso');
+        localStorage.setItem('deen_no_baseline_v1', '1');
       } catch {}
     }
+    setRawOrders([]);
+    setRawPathaoDelivery([]);
+    setRawReturns([]);
+    setRawPartials([]);
+    setRawExchanges([]);
+    setResult(null);
+    setCloudApiDataset(null);
+    setUploadedDataset(null);
+    setDataProvenance(null);
     setDateScope('30d');
     setCustomDateRange(undefined);
     setCookie(DEEN_COOKIE_KEYS.DATE_SCOPE, '30d', { days: 30 });
-    loadPreloadedBaselineData(true);
-  }, [loadPreloadedBaselineData]);
+    setDataSourceName('Ready for Live Sync or Upload');
+    setStatusMessage('Cleared cached data. Starting fresh without bundled baseline.');
+  }, []);
 
   const handleDateScopeChange = useCallback(
     async (range: DateScope, customRange?: CustomDateRange) => {
@@ -815,6 +832,9 @@ export function DashboardDataProvider({ children }: { children: React.ReactNode 
         setUploadedDataset(uploadedSnapshot);
         setDataSourceMode('UPLOAD');
         setCookie(DEEN_COOKIE_KEYS.SOURCE_MODE, 'UPLOAD', { days: 30 });
+        if (typeof window !== 'undefined') {
+          try { localStorage.setItem('deen_no_baseline_v1', '1'); } catch {}
+        }
         setCacheItem(DEEN_CACHE_KEYS.ACTIVE_DATASET, uploadedSnapshot, { ttlMs: 7 * 24 * 3600 * 1000, tag: 'dataset' });
 
         setRawOrders(ordersToUse);
@@ -921,6 +941,9 @@ export function DashboardDataProvider({ children }: { children: React.ReactNode 
       };
 
       setCloudApiDataset(snapshot);
+      if (typeof window !== 'undefined') {
+        try { localStorage.setItem('deen_no_baseline_v1', '1'); } catch {}
+      }
       setCacheItem(DEEN_CACHE_KEYS.ACTIVE_DATASET, snapshot, { ttlMs: 24 * 3600 * 1000, tag: 'dataset' });
       if (type === 'orders') {
         setCacheItem(DEEN_CACHE_KEYS.WC_SYNC, rows, { ttlMs: 3600 * 1000, tag: 'api' });
@@ -1041,6 +1064,9 @@ export function DashboardDataProvider({ children }: { children: React.ReactNode 
         setDataProvenance(provenance);
       }
       setCloudApiDataset(dataset);
+      if (typeof window !== 'undefined') {
+        try { localStorage.setItem('deen_no_baseline_v1', '1'); } catch {}
+      }
       setCacheItem(DEEN_CACHE_KEYS.ACTIVE_DATASET, dataset, { ttlMs: 24 * 3600 * 1000, tag: 'dataset' });
       setRawOrders(dataset.orders || []);
       setRawReturns(dataset.returns || []);
@@ -1089,7 +1115,7 @@ export function DashboardDataProvider({ children }: { children: React.ReactNode 
           );
           setStatusMessage(`Switched active view to Uploaded Spreadsheets (${uploadedDataset.orders.length.toLocaleString()} orders).`);
         } else {
-          loadPreloadedBaselineData();
+          setStatusMessage('No uploaded spreadsheet active yet. Drop files above or sync live WooCommerce data.');
         }
       } else if (cloudApiDataset && cloudApiDataset.orders.length > 0) {
         setRawOrders(cloudApiDataset.orders);
@@ -1116,7 +1142,7 @@ export function DashboardDataProvider({ children }: { children: React.ReactNode 
         }
       }
     },
-    [uploadedDataset, cloudApiDataset, computeReconciliation, excludeAugust, excludePOS, loadPreloadedBaselineData]
+    [uploadedDataset, cloudApiDataset, computeReconciliation, excludeAugust, excludePOS]
   );
 
   const handleApplyAgenticAction = useCallback(

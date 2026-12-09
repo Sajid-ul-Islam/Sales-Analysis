@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useMemo } from 'react';
-import { LiveCategoryItem, DEFAULT_DEEN_OPS_CATEGORY_ITEMS } from '@/lib/liveOpsProcessor';
+import { LiveCategoryItem } from '@/lib/liveOpsProcessor';
 
 interface LiveRevenueDonutChartProps {
   items: LiveCategoryItem[];
@@ -91,20 +91,19 @@ export function LiveRevenueDonutChart({
 }: LiveRevenueDonutChartProps) {
   const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
 
-  // If items has elements, use them; if empty with totalRevenue === 0, render empty state; otherwise fallback
+  // Use real category items only; never fabricate fallback demo slices when data is unfetched or empty
   const sourceItems = useMemo(() => {
-    const hasRealItems = Boolean(items && items.length > 0);
-    return hasRealItems ? items : (totalRevenue === 0 ? [] : DEFAULT_DEEN_OPS_CATEGORY_ITEMS);
-  }, [items, totalRevenue]);
+    return items && items.length > 0 ? items : [];
+  }, [items]);
 
   // Slices to render (up to 10)
   const topSlices: LiveCategoryItem[] = sourceItems.slice(0, 10);
   const sumSliceRevenue = topSlices.reduce((sum, s) => sum + s.revenue, 0);
-  const effectiveTotal = sumSliceRevenue > 0 ? sumSliceRevenue : (totalRevenue > 0 ? totalRevenue : 43273);
-  const effectiveRevenue = totalRevenue > 0 ? totalRevenue : (effectiveTotal > 0 ? effectiveTotal : (items && items.length > 0 ? 0 : 43273));
+  const effectiveTotal = sumSliceRevenue > 0 ? sumSliceRevenue : totalRevenue;
+  const effectiveRevenue = totalRevenue > 0 ? totalRevenue : sumSliceRevenue;
   const effectiveSelectsShare = selectsShare !== undefined && selectsShare !== null && selectsShare >= 0
     ? selectsShare
-    : (sourceItems === DEFAULT_DEEN_OPS_CATEGORY_ITEMS ? 43.7 : 0);
+    : 0;
 
   // Donut geometry: ViewBox = 340x340, Center = (170, 170), rOuter = 138, rInner = 74
   // Maximizes chart capability and visual presence across card space
@@ -129,7 +128,7 @@ export function LiveRevenueDonutChart({
     });
   }, [topSlices, isSubCategory]);
 
-  if (sourceItems.length === 0 && effectiveRevenue === 0) {
+  if (sourceItems.length === 0) {
     return (
       <div className="relative flex flex-col items-center justify-center p-6 text-center select-none w-full min-h-[280px]">
         <div className="w-14 h-14 rounded-full bg-slate-100 dark:bg-[#1A1A1A] flex items-center justify-center text-2xl mb-2 text-slate-600 dark:text-slate-400">

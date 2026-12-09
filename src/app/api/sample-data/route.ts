@@ -142,81 +142,19 @@ export async function GET(req: Request) {
 
           if (rawWcOrders && rawWcOrders.length > 0) {
             const freshRows = formatWooCommerceToOrderRows(rawWcOrders);
-            const baseline = getBaselineDataset();
-
-            // Non-destructively upsert fresh rows into master baseline
-            const orderMap = new Map<string, RawOrderRow[]>();
-            for (const r of baseline.orders || []) {
-              const oid = String(r['Order ID'] || r.orderId || r.orderNumber || '');
-              if (!oid) continue;
-              if (!orderMap.has(oid)) orderMap.set(oid, []);
-              orderMap.get(oid)!.push(r);
-            }
-
-            const freshMap = new Map<string, RawOrderRow[]>();
-            for (const r of freshRows) {
-              const oid = String(r['Order ID'] || r.orderId || r.orderNumber || '');
-              if (!oid) continue;
-              if (!freshMap.has(oid)) freshMap.set(oid, []);
-              freshMap.get(oid)!.push(r);
-            }
-
-            // Fresh incoming orders overwrite existing matching IDs
-            for (const [oid, rows] of freshMap.entries()) {
-              orderMap.set(oid, rows);
-            }
-
-            const mergedOrders: RawOrderRow[] = [];
-            for (const rows of orderMap.values()) {
-              mergedOrders.push(...rows);
-            }
-
-            const workingBaseline: DatasetSnapshot = {
-              ...baseline,
-              orders: mergedOrders,
-              syncedAt: new Date().toISOString(),
-              sourceName: `⚡ Live WooCommerce Master (${mergedOrders.length.toLocaleString()} items · Refreshed ${new Date().toLocaleDateString('en-GB')})`,
-            };
-            (workingBaseline as unknown as Record<string, unknown>).updatedAt = workingBaseline.syncedAt;
-
-            // Option C Auto-Refresh: Write compacted rows to Render/local baseline if writable (skip in test runs)
-            if (process.env.VITEST !== 'true' && process.env.NODE_ENV !== 'test') {
-              try {
-                const localPath = resolveWritableDataFilePath('baselineSample.json');
-                const diskPayload = {
-                  ...workingBaseline,
-                  orders: compactOrderRows(mergedOrders),
-                };
-                fs.writeFileSync(localPath, JSON.stringify(diskPayload, null, 2), 'utf8');
-                clearBaselineMemoryCache();
-                console.log(`[API /api/sample-data] Option C: Persisted ${mergedOrders.length} orders directly to ${localPath}`);
-              } catch (fsErr) {
-                console.warn('[API /api/sample-data] Notice: Local disk write skipped (read-only filesystem):', fsErr);
-              }
-            }
-
-            // Clear in-memory cache
             clearSampleDataMemoryCache();
 
-            let sanitizedOrders = isPrivileged ? mergedOrders : sanitizeOrdersResponse(mergedOrders);
-            let sanitizedReturns = isPrivileged ? (baseline.returns || []) : sanitizeOrdersResponse(baseline.returns || []);
-            let sanitizedPartials = isPrivileged ? (baseline.partials || []) : sanitizeOrdersResponse(baseline.partials || []);
-            let sanitizedExchanges = isPrivileged ? (baseline.exchanges || []) : sanitizeOrdersResponse(baseline.exchanges || []);
-            let sanitizedPathao = isPrivileged ? (baseline.pathaoDelivery || []) : sanitizeOrdersResponse(baseline.pathaoDelivery || []);
+            let sanitizedOrders = isPrivileged ? freshRows : sanitizeOrdersResponse(freshRows);
 
             if (auth.sampleRate && auth.sampleRate < 1) {
               const sampled = sampleDatasetSnapshot({
                 orders: sanitizedOrders,
-                returns: sanitizedReturns,
-                partials: sanitizedPartials,
-                exchanges: sanitizedExchanges,
-                pathaoDelivery: sanitizedPathao,
+                returns: [],
+                partials: [],
+                exchanges: [],
+                pathaoDelivery: [],
               }, auth.sampleRate);
               sanitizedOrders = sampled.orders;
-              sanitizedReturns = sampled.returns;
-              sanitizedPartials = sampled.partials;
-              sanitizedExchanges = sampled.exchanges;
-              sanitizedPathao = sampled.pathaoDelivery || [];
             }
 
             const provenance = createDataProvenance('live_api', rawWcOrders.length, !isPrivileged);
@@ -224,21 +162,21 @@ export async function GET(req: Request) {
               success: true,
               source: 'live_woocommerce_forced',
               ordersPath: 'WooCommerce REST API (Live Force Sync)',
-              returnsPath: 'baselineSample.json (Historical)',
-              partialsPath: 'baselineSample.json (Historical)',
-              exchangesPath: 'baselineSample.json (Historical)',
-              pathaoDeliveryPath: 'baselineSample.json (Historical)',
+              returnsPath: null,
+              partialsPath: null,
+              exchangesPath: null,
+              pathaoDeliveryPath: null,
               ordersCount: sanitizedOrders.length,
-              returnsCount: sanitizedReturns.length,
-              partialsCount: sanitizedPartials.length,
-              exchangesCount: sanitizedExchanges.length,
-              pathaoDeliveryCount: sanitizedPathao.length,
+              returnsCount: 0,
+              partialsCount: 0,
+              exchangesCount: 0,
+              pathaoDeliveryCount: 0,
               provenance,
               orders: sanitizedOrders,
-              returns: sanitizedReturns,
-              partials: sanitizedPartials,
-              exchanges: sanitizedExchanges,
-              pathaoDelivery: sanitizedPathao,
+              returns: [],
+              partials: [],
+              exchanges: [],
+              pathaoDelivery: [],
             };
 
             const sampleKey = auth.sampleRate ? String(auth.sampleRate) : '1';

@@ -346,14 +346,14 @@ export function Header({
         <div className="hidden sm:flex items-center gap-1 shrink-0">
           <div className="h-5 w-px bg-slate-200 dark:bg-deepBlack-border mx-1" />
 
-{/* Reset Baseline Action */}
+{/* Clear Cache / Reset Workspace Action */}
           {onResetBaseline && (
             <button
               type="button"
               onClick={onResetBaseline}
               className="inline-flex items-center justify-center p-2 min-w-[40px] min-h-[40px] rounded-xl text-slate-400 hover:text-primary dark:text-slate-500 dark:hover:text-orange-400 hover:bg-slate-100 dark:hover:bg-white/10 active:scale-95 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer"
-              title="Reload verified master baseline ledger"
-              aria-label="Reload verified baseline dataset"
+              title="Clear cached dataset"
+              aria-label="Clear cached dataset"
             >
               <RefreshCw className="w-4 h-4 shrink-0" />
             </button>
@@ -481,7 +481,7 @@ export function Header({
                 </button>
               )}
 
-              {/* Reload Baseline Option */}
+              {/* Clear Cache Option */}
               {onResetBaseline && (
                 <button
                   type="button"
@@ -492,7 +492,7 @@ export function Header({
                   className="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/10 transition-colors cursor-pointer"
                 >
                   <RefreshCw className="w-4 h-4 text-primary-dark dark:text-orange-400 shrink-0" />
-                  <span className="flex-1 text-left">Reload Baseline (1,026)</span>
+                  <span className="flex-1 text-left">Clear Cache & Reset</span>
                 </button>
               )}
 

@@ -6,7 +6,7 @@ import { createDataProvenance } from '@/lib/dataAudit';
 import { buildTimelineIndex, extractCustomerBilling, classifyCustomer } from '@/lib/customerRegistry';
 import { getLiveWebhookUpdates, PathaoWebhookRecord } from '@/lib/pathaoWebhookEngine';
 import { getBaselineDataset } from '@/lib/baselineLoader';
-import { isOrderInQueue } from '@/lib/liveOpsProcessor';
+import { isOrderInQueue, isOrderProcessing } from '@/lib/liveOpsProcessor';
 
 export {
   type StandardCourierStatus,
@@ -288,20 +288,20 @@ export async function syncLiveTerminalData(options: {
           const liveRows = formatWooCommerceToOrderRows(fetched);
           if (Array.isArray(options.activeOrders) && options.activeOrders.length > 0) {
             const liveOrderIds = new Set(liveRows.map((r) => cleanOrderId(r['Order ID'] || r.orderId)));
-            const liveQueueIds = new Set(
+            const liveOpenIds = new Set(
               liveRows
-                .filter(isOrderInQueue)
+                .filter((r) => isOrderInQueue(r) || isOrderProcessing(r))
                 .map((r) => cleanOrderId(r['Order ID'] || r.orderId))
                 .filter(Boolean)
             );
-            const hasLiveQueue = liveQueueIds.size > 0;
+            const hasLiveOpenSnapshot = wcConnected || liveOpenIds.size > 0;
 
             const nonOverlapping = options.activeOrders
               .filter((r) => !liveOrderIds.has(cleanOrderId(r['Order ID'] || r.orderId)))
               .map((r) => {
-                // If live WooCommerce queue orders were fetched, any older un-refreshed order that was previously
-                // marked on-hold/processing but is NOT in liveQueueIds has already been dispatched/completed in real life.
-                if (hasLiveQueue && isOrderInQueue(r)) {
+                // If live WooCommerce active orders were fetched, any older un-refreshed order that was previously
+                // marked on-hold/waiting/processing but is NOT in liveOpenIds has already been dispatched/completed.
+                if (hasLiveOpenSnapshot && (isOrderInQueue(r) || isOrderProcessing(r))) {
                   return {
                     ...r,
                     'Delivery Status': 'Shipped',
@@ -324,15 +324,10 @@ export async function syncLiveTerminalData(options: {
     }
   }
 
-  // Fallback to active orders passed from client or bundled baseline dataset
+  // Fallback strictly to active orders passed from client (never inject fake bundled baseline orders)
   if (rawOrders.length === 0) {
     if (Array.isArray(options.activeOrders) && options.activeOrders.length > 0) {
       rawOrders = options.activeOrders;
-    } else {
-      const baselineData = getBaselineDataset();
-      if (baselineData && Array.isArray((baselineData as { orders?: RawOrderRow[] }).orders)) {
-        rawOrders = (baselineData as { orders: RawOrderRow[] }).orders;
-      }
     }
   }
 
@@ -441,15 +436,17 @@ export async function syncLiveTerminalData(options: {
     }
   }
 
-  // Fallback: Populate courier data from bundled baseline data (pathaoDelivery) if unmapped
-  const baselineFallback = getBaselineDataset();
-  const fallbackDelivery = (baselineFallback && Array.isArray((baselineFallback as { pathaoDelivery?: Record<string, unknown>[] }).pathaoDelivery))
-    ? (baselineFallback as { pathaoDelivery: Record<string, unknown>[] }).pathaoDelivery
-    : [];
+  // Offline consignment matching helper ONLY when skipNetwork is explicitly requested (e.g. unit tests)
+  if (options.skipNetwork) {
+    const baselineFallback = getBaselineDataset();
+    const fallbackDelivery = (baselineFallback && Array.isArray((baselineFallback as { pathaoDelivery?: Record<string, unknown>[] }).pathaoDelivery))
+      ? (baselineFallback as { pathaoDelivery: Record<string, unknown>[] }).pathaoDelivery
+      : [];
 
-  if (fallbackDelivery.length > 0) {
-    for (const po of fallbackDelivery) {
-      indexTrackingRecord(po, courierTrackingMap, phoneTrackingMap);
+    if (fallbackDelivery.length > 0) {
+      for (const po of fallbackDelivery) {
+        indexTrackingRecord(po, courierTrackingMap, phoneTrackingMap);
+      }
     }
   }
 

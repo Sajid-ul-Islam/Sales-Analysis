@@ -127,9 +127,9 @@ export function FileDropzone({
             type="button"
             onClick={onLoadPreloadedData}
             className="px-2.5 py-1.5 rounded-lg bg-slate-50 dark:bg-deepBlack-sidebar hover:bg-slate-100 dark:hover:bg-deepBlack-hover text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-deepBlack-border text-xs font-bold transition-all shadow-2xs"
-            title="Reload verified master baseline"
+            title="Clear cached dataset and start fresh"
           >
-            Reset Baseline
+            Clear Cache
           </button>
           <button
             type="button"
@@ -172,7 +172,7 @@ export function FileDropzone({
             className="px-3 py-1.5 rounded-lg bg-orange-50 dark:bg-orange-950/40 hover:bg-orange-100 dark:hover:bg-orange-900/40 text-primary border border-orange-200/60 dark:border-orange-900/60 text-xs font-bold flex items-center gap-1.5 transition-colors shadow-2xs active:scale-95"
           >
             <FolderOpen className="w-3.5 h-3.5" />
-            <span>Load Master Baseline</span>
+            <span>Clear Workspace</span>
           </button>
           {rawOrdersCount && rawOrdersCount > 0 ? (
             <button

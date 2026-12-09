@@ -427,8 +427,14 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
           {!result && !initialLoading && !isStandaloneView && (
             <EmptyState
               title="Ready to Reconcile Your Store Orders"
-              description="Drag & drop your store order files and Pathao delivery manifests into the dropzones above, or sync live data directly from WooCommerce & Pathao in the Cloud toolbar."
-              onLoadBaseline={handleResetBaseline}
+              description="Drag & drop your store order files and courier manifests into the dropzones above, or sync live orders directly from WooCommerce."
+              onConnectApi={handleRefreshLiveData}
+              onDropFiles={() => {
+                if (typeof document !== 'undefined') {
+                  document.getElementById('mainContent')?.scrollTo({ top: 0, behavior: 'smooth' });
+                }
+              }}
+              isLoading={isProcessing}
             />
           )}
 
