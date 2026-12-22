@@ -170,6 +170,17 @@ export function detectBranchFromOrder(
     paymentMethodText.includes('no-checkout') ||
     paymentMethodText.includes('non-checkout');
 
+  const createdByMeta = meta.find((m: WcMetaItem) => m.key === '_sip_created_by' || m.key === '_sip_cashier_id' || m.key === 'cashier_id');
+  const cashierId = createdByMeta ? String(createdByMeta.value).trim() : '';
+  const isPosCashier = cashierId === '3' || cashierId === '572' || cashierId === '35' || cashierId === '69';
+  const hasPosOutlet = Boolean(outletId && outletId !== '0' && outletId !== '1');
+  const isOutletSuffix = /[-_]?[mcws]$/i.test(cleanId) || /\s+[mcws]$/i.test(String(orderId).trim());
+
+  const isEcomPayment = isEcomPaymentMethod(order?.payment_method, order?.payment_method_title);
+  const isWebCheckout = effectiveCreatedVia === 'checkout' || effectiveCreatedVia === 'store-api';
+  const hasCourierTracking = Boolean(order?.shipping_lines && order.shipping_lines.length > 0) ||
+    meta.some((m: WcMetaItem) => /pathao|consignment|tracking|ptc_/i.test(m.key || ''));
+
   // 1. Exchange Replacement: D-17263 / DD-17263 / ex-17263 / RET-XXXX / "Exchange for #17839" / "Exchanged" / No-Checkout orders
   if (
     hasSipExchangeMeta ||
@@ -182,9 +193,17 @@ export function detectBranchFromOrder(
     hasNoCheckoutNotice ||
     meta.some((m: WcMetaItem) => /substatus|custom_status|status_label/i.test(m.key || '') && /exchange/i.test(String(m.value)))
   ) {
+    // Distinguish physical Outlet POS exchanges from Ecommerce exchanges:
+    // Outlet exchanges originate at a physical branch register (POS outlet/cashier/suffix) with no courier tracking.
+    const isOutletExchange =
+      !hasCourierTracking &&
+      !isEcomPayment &&
+      !isWebCheckout &&
+      (hasPosOutlet || isPosCashier || isPosMeta || effectiveCreatedVia === 'pos' || isOutletSuffix);
+
     return {
-      isPos: false,
-      outletId: '',
+      isPos: isOutletExchange,
+      outletId: isOutletExchange ? outletId : '',
       fulfillmentBranch: 'Exchange Replacement',
       branchCode: 'EXCHANGE',
     };
@@ -199,15 +218,7 @@ export function detectBranchFromOrder(
   // Strict user rule: An order is an online ecommerce order ONLY if it was placed via web checkout
   // (created_via: checkout), has an explicit ecom payment method (sip_ecom/ecom),
   // or has courier tracking. In-store counter payments (bKash QR, Card terminal) are POS retail sales.
-  const isEcomPayment = isEcomPaymentMethod(order?.payment_method, order?.payment_method_title);
-  const isWebCheckout = effectiveCreatedVia === 'checkout' || effectiveCreatedVia === 'store-api';
-  const hasCourierTracking = Boolean(order?.shipping_lines && order.shipping_lines.length > 0) ||
-    meta.some((m: WcMetaItem) => /pathao|consignment|tracking|ptc_/i.test(m.key || ''));
-
   const isOnlineDispatch = isEcomPayment || isWebCheckout || hasCourierTracking;
-
-  const createdByMeta = meta.find((m: WcMetaItem) => m.key === '_sip_created_by' || m.key === '_sip_cashier_id' || m.key === 'cashier_id');
-  const cashierId = createdByMeta ? String(createdByMeta.value).trim() : '';
 
   // 3. Mirpur Outlet POS: 17263 m, POS Outlet ID 2, Cashier 3 (mirpur12posuser), or legacy ID 1
   if (outletId === '2' || cashierId === '3' || /[-_]?m$/i.test(cleanId) || /\s+m$/i.test(String(orderId).trim()) || (outletId === '1' && (isPosMeta || effectiveCreatedVia === 'pos'))) {

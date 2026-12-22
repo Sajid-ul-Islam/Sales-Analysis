@@ -192,7 +192,7 @@ export function LiveOpsAnalyticsSection({
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 items-stretch">
           {/* Left Chart: Revenue Share (TK) Donut */}
           <div
-            className="bg-white dark:bg-black border border-slate-200/90 dark:border-[#1F1F1F] rounded-2xl p-4 sm:p-5 shadow-xs flex flex-col justify-between transition-all duration-300 h-full"
+            className="[container-type:inline-size] min-w-0 bg-white dark:bg-black border border-slate-200/90 dark:border-[#1F1F1F] rounded-2xl p-4 sm:p-5 shadow-xs flex flex-col justify-between transition-all duration-300 h-full"
             style={{ minHeight: `${resolvedCardMinHeight}px` }}
           >
             <div className="flex items-center justify-between mb-2">
@@ -226,7 +226,7 @@ export function LiveOpsAnalyticsSection({
 
           {/* Right Chart: Sales Volume by Category Bar Chart */}
           <div
-            className="bg-white dark:bg-black border border-slate-200/90 dark:border-[#1F1F1F] rounded-2xl p-4 sm:p-5 shadow-xs flex flex-col justify-between transition-all duration-300 h-full"
+            className="[container-type:inline-size] min-w-0 bg-white dark:bg-black border border-slate-200/90 dark:border-[#1F1F1F] rounded-2xl p-4 sm:p-5 shadow-xs flex flex-col justify-between transition-all duration-300 h-full"
             style={{ minHeight: `${resolvedCardMinHeight}px` }}
           >
             <div className="flex items-center justify-between mb-2 gap-2 flex-wrap sm:flex-nowrap">

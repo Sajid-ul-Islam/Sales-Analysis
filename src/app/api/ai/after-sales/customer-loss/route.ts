@@ -57,9 +57,8 @@ interface HighRiskProfileItem {
 export async function POST(req: NextRequest) {
   try {
     const body = (await req.json().catch(() => ({}))) || {};
-    const { profiles = [], _summary, byok } = body as {
+    const { profiles = [], byok } = body as {
       profiles?: CustomerRiskProfileInput[];
-      _summary?: unknown;
       byok?: { apiKey?: string; provider?: string; model?: string };
     };
 

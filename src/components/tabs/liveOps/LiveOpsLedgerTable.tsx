@@ -1,6 +1,6 @@
 "use client";
 
-import React from 'react';
+import React, { useState } from 'react';
 import { SuffixHygieneBadge, NoSearchResults } from '@/components/common';
 import {
   Package,
@@ -104,10 +104,18 @@ export function LiveOpsLedgerTable({
   setSelectedDetailOrder,
   getRatingForPhone,
 }: LiveOpsLedgerTableProps) {
+  const [showMobileFilters, setShowMobileFilters] = useState(false);
+  const [mobileLimit, setMobileLimit] = useState(30);
+  const activeMobileFilterCount =
+    (categoryFilter !== 'ALL' ? 1 : 0) +
+    (courierFilter !== 'ALL' ? 1 : 0) +
+    (pipelineFilter !== 'ALL' ? 1 : 0) +
+    (posBranchFilter !== 'ALL' ? 1 : 0);
+
   return (
     <>
       {/* ── Real-Time Orders Manifest & Shipped Ledger ── */}
-      <div className="bg-white dark:bg-[#0A0A0A] rounded-3xl border border-slate-200/90 dark:border-[#1F1F1F] p-5 shadow-xs space-y-4">
+      <div className="bg-white dark:bg-[#0A0A0A] rounded-3xl border border-slate-200/90 dark:border-[#1F1F1F] p-4 sm:p-5 shadow-xs space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 dark:border-[#1F1F1F] pb-3">
           <div>
             <div className="flex items-center gap-3 flex-wrap">
@@ -254,8 +262,25 @@ export function LiveOpsLedgerTable({
           </div>
         </div>
 
+        {/* Mobile Collapsible Filter Toggle */}
+        <div className="flex sm:hidden items-center justify-between gap-2">
+          <button
+            type="button"
+            onClick={() => setShowMobileFilters((v) => !v)}
+            aria-expanded={showMobileFilters}
+            className="inline-flex items-center gap-2 px-3.5 py-2 min-h-[44px] rounded-xl border border-slate-200 dark:border-[#262626] bg-slate-50 dark:bg-[#121212] text-xs font-bold text-slate-700 dark:text-slate-200 active:scale-95 transition-all"
+          >
+            <span>{showMobileFilters ? 'Hide Filters' : 'Filters & Channels'}</span>
+            {activeMobileFilterCount > 0 && (
+              <span className="px-1.5 py-0.5 rounded-full text-[11px] bg-primary text-white font-mono">
+                {activeMobileFilterCount}
+              </span>
+            )}
+          </button>
+        </div>
+
         {/* Order Channel Telemetry Filter Chips */}
-        <div className="flex items-center gap-2 flex-wrap pb-1">
+        <div className={`${showMobileFilters ? 'flex' : 'hidden'} sm:flex items-center gap-2 flex-wrap pb-1`}>
           <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mr-1">
             Order Channel:
           </span>
@@ -448,19 +473,20 @@ export function LiveOpsLedgerTable({
         {/* Filters Bar: Search & Category Dropdown */}
         <div className="flex flex-col sm:flex-row items-center gap-3">
           <div className="relative flex-1 w-full">
-            <Search className="absolute left-3 top-2.5 w-4 h-4 text-slate-400" />
+            <Search className="absolute left-3 top-3 sm:top-2.5 w-4 h-4 text-slate-600 dark:text-slate-400 pointer-events-none" />
             <input aria-label="Search live orders"
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search by Order ID, Consignment ID, Customer, Phone, SKU, or Product..."
-              className="w-full pl-9 pr-4 py-2 rounded-xl border border-slate-200 dark:border-[#222] bg-slate-50/50 dark:bg-[#121212] text-xs text-slate-800 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white dark:focus:bg-[#181818] transition-all"
+              className="w-full pl-9 pr-9 py-2.5 sm:py-2 min-h-[44px] sm:min-h-[36px] rounded-xl border border-slate-200 dark:border-[#222] bg-slate-50/50 dark:bg-[#121212] text-xs text-slate-800 dark:text-white placeholder-slate-500 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white dark:focus:bg-[#181818] transition-all"
             />
             {searchQuery && (
               <button
                 type="button"
+                aria-label="Clear search query"
                 onClick={() => setSearchQuery('')}
-                className="absolute right-3 top-2.5 text-xs text-slate-600 dark:text-slate-400 hover:text-slate-600 font-bold"
+                className="absolute right-2 top-1/2 -translate-y-1/2 min-w-[32px] min-h-[32px] flex items-center justify-center text-xs text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white font-bold"
               >
                 ✕
               </button>
@@ -471,7 +497,7 @@ export function LiveOpsLedgerTable({
             <select aria-label="Filter by product category"
               value={categoryFilter}
               onChange={(e) => setCategoryFilter(e.target.value)}
-              className="w-full sm:w-48 px-3 py-2 rounded-xl border border-slate-200 dark:border-[#222] bg-slate-50 dark:bg-[#121212] text-xs text-slate-700 dark:text-slate-200 font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="w-full sm:w-48 px-3 py-2.5 sm:py-2 min-h-[44px] sm:min-h-[36px] rounded-xl border border-slate-200 dark:border-[#222] bg-slate-50 dark:bg-[#121212] text-xs text-slate-700 dark:text-slate-200 font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500"
             >
               <option value="ALL">All Categories ({uniqueCategories.length})</option>
               {uniqueCategories.map((c) => (
@@ -483,10 +509,92 @@ export function LiveOpsLedgerTable({
           </div>
         </div>
 
+        {/* Mobile Card List (< 768px): Replaces wide horizontal table scrolling on phones */}
+        <div className="md:hidden space-y-2.5">
+          {filteredOrderWiseGroups.length === 0 ? (
+            <div className="py-8 text-center text-xs text-slate-600 dark:text-slate-400">
+              No orders match the current filters.
+            </div>
+          ) : (
+            <>
+              {filteredOrderWiseGroups.slice(0, mobileLimit).map((grp) => {
+                const lead = grp.primaryRow || grp.items[0]?.row;
+                const oid = grp.orderId;
+                const totalAmt = grp.totalAmount;
+                const itemCount = grp.totalQuantity;
+                const firstItem = grp.items[0]?.itemName || 'Apparel Item';
+                const extraItems = grp.items.length > 1 ? ` +${grp.items.length - 1} more` : '';
+                const customer = grp.customerName || 'Guest';
+                const phone = grp.phone || '';
+                const wcStatus = String(
+                  (lead as Record<string, unknown>)?.rawWcStatus ||
+                  (lead as Record<string, unknown>)?.status ||
+                  grp.wcStatus ||
+                  'shipped'
+                );
+                const courierStatus = String(grp.courierStatus || 'Untracked');
+
+                return (
+                  <button
+                    key={`mobile-card-${oid}`}
+                    type="button"
+                    onClick={() => lead && setSelectedDetailOrder(lead)}
+                    className="w-full text-left p-3.5 rounded-2xl border border-slate-200/90 dark:border-[#1F1F1F] bg-slate-50/50 dark:bg-[#101010] active:scale-[0.99] transition-all space-y-2 cursor-pointer"
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="flex items-center gap-2 min-w-0">
+                        <span className="font-mono font-black text-xs text-slate-900 dark:text-white">#{oid}</span>
+                        {lead && <SipInventoryBadge inventory={String((lead as Record<string, unknown>).sipInventory || 'Central Warehouse')} />}
+                      </div>
+                      <span className="font-mono tabular-nums font-black text-sm text-slate-900 dark:text-white shrink-0">
+                        ৳{Math.round(totalAmt).toLocaleString()}
+                      </span>
+                    </div>
+
+                    <div className="text-xs text-slate-700 dark:text-slate-300 font-semibold truncate">
+                      {firstItem}
+                      {extraItems && <span className="text-slate-600 dark:text-slate-400 font-normal">{extraItems}</span>}
+                    </div>
+
+                    <div className="flex items-center justify-between gap-2 text-[11px] text-slate-600 dark:text-slate-400">
+                      <span className="truncate">{customer}{phone ? ` • ${phone}` : ''}</span>
+                      <span className="font-mono tabular-nums shrink-0">{itemCount} pc{itemCount > 1 ? 's' : ''}</span>
+                    </div>
+
+                    <div className="flex items-center justify-between gap-2 pt-1 border-t border-slate-200/60 dark:border-[#1F1F1F]">
+                      <div className="flex items-center gap-1.5 flex-wrap">
+                        <span className="px-2 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 dark:bg-[#1A1A1A] text-slate-700 dark:text-slate-300">
+                          {wcStatus === 'completed' ? 'Shipped' : wcStatus}
+                        </span>
+                        <span className="px-2 py-0.5 rounded-full text-[11px] font-bold bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300">
+                          {courierStatus}
+                        </span>
+                      </div>
+                      <span className="text-[11px] font-bold text-primary dark:text-orange-400 inline-flex items-center gap-0.5 shrink-0">
+                        Details <ArrowUpRight className="w-3 h-3" />
+                      </span>
+                    </div>
+                  </button>
+                );
+              })}
+
+              {filteredOrderWiseGroups.length > mobileLimit && (
+                <button
+                  type="button"
+                  onClick={() => setMobileLimit((n) => n + 30)}
+                  className="w-full py-2.5 min-h-[44px] rounded-xl border border-slate-200 dark:border-[#262626] bg-slate-50 dark:bg-[#121212] text-xs font-bold text-slate-700 dark:text-slate-200 active:scale-95 transition-all"
+                >
+                  Load 30 more ({filteredOrderWiseGroups.length - mobileLimit} remaining)
+                </button>
+              )}
+            </>
+          )}
+        </div>
+
         {/* Data Table with Pathao Courier Status & Consignment ID */}
         <div
           ref={tableContainerRef}
-          className="overflow-x-auto overflow-y-auto max-h-[720px] min-w-0 rounded-2xl border border-slate-100 dark:border-[#1F1F1F] w-full"
+          className="hidden md:block overflow-x-auto overflow-y-auto max-h-[720px] min-w-0 rounded-2xl border border-slate-100 dark:border-[#1F1F1F] w-full"
         >
           <table className="w-full text-left border-collapse text-xs">
             <thead className="sticky top-0 z-20 bg-slate-50 dark:bg-[#0A0A0A] shadow-xs backdrop-blur-md">

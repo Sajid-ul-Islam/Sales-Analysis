@@ -237,18 +237,22 @@ export function applyThemeToDocument(settings: CustomThemeSettings) {
 
   // Handle Dark Canvas option
   const isDark = settings.backgroundId === 'dark-canvas' || settings.darkModeCanvas;
+  root.style.colorScheme = isDark ? 'dark' : 'light';
+  root.setAttribute('data-theme', isDark ? 'dark' : 'light');
+
   if (isDark) {
     document.body.classList.add('dark-canvas');
-    document.documentElement.classList.add('dark');
+    root.classList.add('dark');
     root.style.setProperty('--bg-surface', '#000000');
     root.style.setProperty('--sidebar-surface', '#050505');
     root.style.setProperty('--card-surface', '#0A0A0A');
     root.style.setProperty('--border-surface', '#1F1F1F');
     root.style.setProperty('--text-surface', '#F9FAFB');
+    root.style.setProperty('--text-muted', '#94A3B8');
     document.body.style.backgroundColor = '#000000';
   } else {
     document.body.classList.remove('dark-canvas');
-    document.documentElement.classList.remove('dark');
+    root.classList.remove('dark');
     // Apply Background Style
     const bgPreset = BACKGROUND_PRESETS.find(b => b.id === settings.backgroundId) || BACKGROUND_PRESETS[0];
     root.style.setProperty('--bg-surface', bgPreset.bgHex);
@@ -256,6 +260,7 @@ export function applyThemeToDocument(settings: CustomThemeSettings) {
     root.style.setProperty('--card-surface', bgPreset.cardHex);
     root.style.setProperty('--border-surface', bgPreset.borderHex);
     root.style.setProperty('--text-surface', bgPreset.textHex);
+    root.style.setProperty('--text-muted', '#475569');
     document.body.style.backgroundColor = bgPreset.bgHex;
   }
 }

@@ -94,8 +94,14 @@ export function DashboardUIProvider({ children }: { children: React.ReactNode })
   }, []);
 
   const handleToggleTheme = useCallback(() => {
-    setIsDarkMode((prev) => {
-      const nextMode = !prev;
+    const currentlyDark =
+      typeof document !== 'undefined'
+        ? document.documentElement.classList.contains('dark') ||
+          document.body.classList.contains('dark-canvas')
+        : isDarkMode;
+    const nextMode = !currentlyDark;
+
+    const applyThemeChange = () => {
       if (typeof window !== 'undefined') {
         const saved = loadSavedThemeSettings();
         const updated = {
@@ -104,18 +110,25 @@ export function DashboardUIProvider({ children }: { children: React.ReactNode })
           darkModeCanvas: nextMode,
         };
         saveThemeSettings(updated);
-        if (nextMode) {
-          document.documentElement.classList.add('dark');
-          document.body.classList.add('dark-canvas');
-        } else {
-          document.documentElement.classList.remove('dark');
-          document.body.classList.remove('dark-canvas');
-        }
         window.dispatchEvent(new CustomEvent('deen-theme-changed', { detail: { isDark: nextMode } }));
       }
-      return nextMode;
-    });
-  }, []);
+      setIsDarkMode(nextMode);
+    };
+
+    const docWithTransition =
+      typeof document !== 'undefined'
+        ? (document as Document & { startViewTransition?: (cb: () => void) => void })
+        : null;
+    const prefersReducedMotion =
+      typeof window !== 'undefined' &&
+      window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+
+    if (docWithTransition?.startViewTransition && !prefersReducedMotion) {
+      docWithTransition.startViewTransition(applyThemeChange);
+    } else {
+      applyThemeChange();
+    }
+  }, [isDarkMode]);
 
   // Stable action references — consumers calling only setters never re-render on UI state changes
   const actionsValue = useMemo<DashboardUIActionsValue>(

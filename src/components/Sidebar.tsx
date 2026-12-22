@@ -553,23 +553,17 @@ export function Sidebar({
       >
         <div className="flex flex-col min-h-0 flex-1">
           {/* Brand Header */}
-          <div className="h-16 px-4 border-b border-slate-100 dark:border-[#1F1F1F] flex items-center justify-between shrink-0">
+          <div className="h-16 px-3.5 border-b border-slate-100 dark:border-[#1F1F1F] flex items-center justify-between gap-2 shrink-0">
             <DeenLogo size="md" />
-            <div className="flex items-center gap-1.5">
-              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200/60 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-800">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                Live
-              </span>
-              <button
-                type="button"
-                onClick={handleToggleCollapse}
-                className="min-w-[36px] min-h-[36px] inline-flex items-center justify-center rounded-lg text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/10 active:scale-95 transition-all cursor-pointer"
-                title="Collapse sidebar (⌘B)"
-                aria-label="Collapse sidebar"
-              >
-                <PanelLeftClose className="w-4 h-4" />
-              </button>
-            </div>
+            <button
+              type="button"
+              onClick={handleToggleCollapse}
+              className="min-w-[34px] min-h-[34px] shrink-0 inline-flex items-center justify-center rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/10 active:scale-95 transition-all cursor-pointer"
+              title="Collapse sidebar (⌘B)"
+              aria-label="Collapse sidebar"
+            >
+              <PanelLeftClose className="w-4 h-4" />
+            </button>
           </div>
 
           {/* Grouped Navigation Links (WCAG AA >=44px) */}

@@ -126,7 +126,9 @@ export function getShortCategoryLabel(name: string): string {
   if (lower.includes('trouser') || lower.includes('jogger')) return 'Trousers';
   if (lower.includes('full sleeve') || lower === 'fs shirt') return 'FS Shirt';
   if (lower.includes('half sleeve') || lower === 'hs shirt') return 'HS Shirt';
-  if (lower.includes('mask') || lower.includes('accessor') || lower.includes('belt') || lower.includes('bottle') || lower.includes('mug') || lower.includes('boxer') || lower.includes('card holder') || lower.includes('passport') || lower.includes('wallet')) return 'Accessories';
+  if (lower.includes('wallet') || lower.includes('bifold')) return 'Wallet';
+  if (lower.includes('mask')) return 'Mask';
+  if (lower.includes('accessor') || lower.includes('belt') || lower.includes('bottle') || lower.includes('mug') || lower.includes('boxer') || lower.includes('card holder') || lower.includes('passport')) return 'Accessories';
   if (lower.includes('other')) return 'General Apparel';
 
   const prefixes = ['FS Shirt - ', 'HS Shirt - ', 'FS T-Shirt - ', 'HS T-Shirt - ', 'FS Shirt ', 'HS Shirt ', 'FS ', 'HS '];
@@ -184,8 +186,12 @@ export function getCategoryForSales(name?: string | null): string {
   // Cargo (If cargo trousers, main cat should be cargo)
   if (nameStr.includes('cargo')) return 'Cargo';
 
-  // Accessories (Card Holder, Passport Holder, Wallet, Boxer, Mask, Belt, Bottle, Mug)
-  if (hasAny(['card holder', 'passport', 'wallet', 'bifold', 'coin pocket long wallet', 'mask', 'face mask', 'accessor', 'belt', 'bottle', 'water bottle', 'mug', 'boxer'], nameStr)) return 'Accessories';
+  // Wallet & Mask (dedicated top-level categories instead of generic Accessories)
+  if (hasAny(['wallet', 'bifold', 'coin pocket long wallet'], nameStr)) return 'Wallet';
+  if (hasAny(['mask', 'face mask'], nameStr)) return 'Mask';
+
+  // Accessories (Card Holder, Passport Holder, Boxer, Belt, Bottle, Mug)
+  if (hasAny(['card holder', 'passport', 'accessor', 'belt', 'bottle', 'water bottle', 'mug', 'boxer'], nameStr)) return 'Accessories';
   if ((hasAny(['backpack', 'tote', 'leather bag'], nameStr) || /\bbag(s)?\b/.test(nameStr)) && !nameStr.includes('baggy')) return 'Leather Bag';
 
   // Trousers

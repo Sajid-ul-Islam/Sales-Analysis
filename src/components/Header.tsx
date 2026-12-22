@@ -172,27 +172,35 @@ export function Header({
     }
 
     // Autonomous fallback: toggle class and persist settings
-    const nextMode = !activeDarkMode;
-    setInternalDarkMode(nextMode);
+    const currentlyDark =
+      typeof document !== 'undefined'
+        ? document.documentElement.classList.contains('dark') ||
+          document.body.classList.contains('dark-canvas')
+        : activeDarkMode;
+    const nextMode = !currentlyDark;
 
-    if (typeof window !== 'undefined') {
-      const saved = loadSavedThemeSettings();
-      const updated = {
-        ...saved,
-        backgroundId: (nextMode ? 'dark-canvas' : 'super-white') as BackgroundStyleId,
-        darkModeCanvas: nextMode
-      };
-      saveThemeSettings(updated);
-
-      if (nextMode) {
-        document.documentElement.classList.add('dark');
-        document.body.classList.add('dark-canvas');
-      } else {
-        document.documentElement.classList.remove('dark');
-        document.body.classList.remove('dark-canvas');
+    const applyFallback = () => {
+      setInternalDarkMode(nextMode);
+      if (typeof window !== 'undefined') {
+        const saved = loadSavedThemeSettings();
+        const updated = {
+          ...saved,
+          backgroundId: (nextMode ? 'dark-canvas' : 'super-white') as BackgroundStyleId,
+          darkModeCanvas: nextMode
+        };
+        saveThemeSettings(updated);
+        window.dispatchEvent(new CustomEvent('deen-theme-changed', { detail: { isDark: nextMode } }));
       }
+    };
 
-      window.dispatchEvent(new CustomEvent('deen-theme-changed', { detail: { isDark: nextMode } }));
+    const docWithTransition =
+      typeof document !== 'undefined'
+        ? (document as Document & { startViewTransition?: (cb: () => void) => void })
+        : null;
+    if (docWithTransition?.startViewTransition && !window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
+      docWithTransition.startViewTransition(applyFallback);
+    } else {
+      applyFallback();
     }
   };
 
@@ -231,7 +239,7 @@ export function Header({
           </button>
         )}
         <div className="relative flex-1 min-w-0 max-w-xs md:max-w-sm">
-          <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+          <Search className="w-4 h-4 text-slate-600 dark:text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
           <input
             ref={searchRef}
             type="text"
@@ -239,6 +247,8 @@ export function Header({
             onChange={handleSearchChange}
             onKeyDown={(e) => {
               if (e.key === 'Enter' && searchTerm.trim()) {
+                if (e.nativeEvent.isComposing || e.keyCode === 229) return;
+                e.preventDefault();
                 onToggleCopilot?.(searchTerm.trim());
                 setSearchTerm('');
               }
@@ -250,7 +260,7 @@ export function Header({
             }}
             placeholder="Search orders or ask AI..."
             aria-label="Search orders, SKUs, customer phones, or ask DEEN Assistant"
-            className="w-full min-w-0 pl-9 pr-16 sm:pr-24 py-2 sm:py-2.5 min-h-[40px] sm:min-h-[44px] bg-slate-100/70 hover:bg-slate-100 focus:bg-white dark:bg-deepBlack-sidebar dark:hover:bg-deepBlack-card dark:focus:bg-deepBlack-canvas text-xs border border-transparent hover:border-slate-200 dark:hover:border-deepBlack-border focus:border-slate-300 dark:focus:border-slate-700 rounded-xl placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none transition-all text-slate-800 dark:text-slate-100"
+            className="w-full min-w-0 pl-9 pr-16 sm:pr-24 py-2 sm:py-2.5 min-h-[40px] sm:min-h-[44px] bg-slate-100/70 hover:bg-slate-100 focus:bg-white dark:bg-deepBlack-sidebar dark:hover:bg-deepBlack-card dark:focus:bg-deepBlack-canvas text-xs border border-transparent hover:border-slate-200 dark:hover:border-deepBlack-border focus:border-slate-300 dark:focus:border-slate-700 rounded-xl placeholder-slate-500 dark:placeholder-slate-500 focus:outline-none transition-all text-slate-800 dark:text-slate-100"
           />
           {searchTerm ? (
             <div className="absolute right-1.5 top-1/2 -translate-y-1/2 flex items-center gap-1">
@@ -405,7 +415,7 @@ export function Header({
           <button
             type="button"
             onClick={handleThemeToggle}
-            className="inline-flex items-center justify-center p-2 min-w-[40px] min-h-[40px] rounded-xl text-slate-400 hover:text-amber-500 dark:text-slate-400 dark:hover:text-amber-400 hover:bg-slate-100 dark:hover:bg-white/10 active:scale-95 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-primary group cursor-pointer"
+            className="inline-flex items-center justify-center p-2 min-w-[40px] min-h-[40px] rounded-xl text-slate-600 hover:text-amber-600 dark:text-slate-400 dark:hover:text-amber-400 hover:bg-slate-100 dark:hover:bg-white/10 active:scale-95 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-primary group cursor-pointer"
             title={activeDarkMode ? 'Switch to light mode (Current: Dark)' : 'Switch to dark mode (Current: Light)'}
             aria-label={activeDarkMode ? 'Switch to light mode' : 'Switch to dark mode'}
             aria-pressed={activeDarkMode}
@@ -413,7 +423,7 @@ export function Header({
             {activeDarkMode ? (
               <Sun className="w-4 h-4 text-amber-400 group-hover:rotate-45 transition-transform shrink-0" />
             ) : (
-              <Moon className="w-4 h-4 text-slate-400 group-hover:-rotate-12 transition-transform shrink-0" />
+              <Moon className="w-4 h-4 text-slate-600 group-hover:-rotate-12 transition-transform shrink-0" />
             )}
           </button>
         </div>

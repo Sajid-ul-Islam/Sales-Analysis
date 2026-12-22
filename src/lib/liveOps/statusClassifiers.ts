@@ -779,7 +779,7 @@ export function isOrderPos(order: RawOrderRow): boolean {
   // Central Warehouse orders (including 'Warehouse (Mirpur)') are strictly NEVER POS orders
   if (loc.includes('warehouse') || loc.includes('central') || loc.includes('online')) return false;
 
-  const outletId = String(o.outletId || o['Outlet ID'] || o._sip_outlet_id || o._pos_outlet_id || '').trim();
+  const outletId = String(o.outletId || o['Outlet ID'] || o._sip_outlet_id || o._pos_outlet_id || o.sipOutletId || o.sip_outlet_id || '').trim();
   const cashierId = String(o.cashierId || o.cashier_id || o._sip_cashier_id || '').trim();
   // Cashier 1508 is Central Warehouse manager (mohimanul), NOT a POS cashier!
   const isPosCashier = cashierId === '3' || cashierId === '572' || cashierId === '35' || cashierId === '69';
@@ -843,7 +843,7 @@ export function isOrderOnline(order: RawOrderRow): boolean {
   const loc = String(o.fulfillmentLocation || o.fulfillmentBranch || o.outletName || o.storeName || '').toLowerCase().trim();
   if (loc.includes('pos') || loc.includes('register')) return false;
 
-  const outletId = String(o.outletId || o['Outlet ID'] || o._sip_outlet_id || o._pos_outlet_id || '').trim();
+  const outletId = String(o.outletId || o['Outlet ID'] || o._sip_outlet_id || o._pos_outlet_id || o.sipOutletId || o.sip_outlet_id || '').trim();
   const cashierId = String(o.cashierId || o.cashier_id || o._sip_cashier_id || '').trim();
   // Cashier 1508 is Central Warehouse, NOT POS
   const isPosCashier = cashierId === '3' || cashierId === '572' || cashierId === '35' || cashierId === '69';

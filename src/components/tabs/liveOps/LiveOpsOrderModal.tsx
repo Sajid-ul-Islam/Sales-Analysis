@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect } from 'react';
+import React, { useEffect, useRef } from 'react';
 import {
   Package,
   Truck,
@@ -58,29 +58,46 @@ export function LiveOpsOrderModal({
   onCopyMessage,
   onSelectOrder,
 }: LiveOpsOrderModalProps) {
+  const dialogRef = useRef<HTMLDialogElement>(null);
+
   useEffect(() => {
-    if (!selectedDetailOrder) return;
+    const el = dialogRef.current;
+    if (!selectedDetailOrder || !el) return;
+    if (typeof el.showModal === 'function' && !el.open) {
+      el.showModal();
+    }
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
     };
     window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
+      if (typeof el.close === 'function' && el.open) {
+        el.close();
+      }
+    };
   }, [selectedDetailOrder, onClose]);
 
   if (!selectedDetailOrder) return null;
 
   return (
-        <div
+        <dialog
+          ref={dialogRef}
+          role="dialog"
+          aria-modal="true"
+          aria-label={`Order #${String(selectedDetailOrder['Order ID'] || selectedDetailOrder.orderId || '')} Telemetry Details`}
+          onCancel={(e) => {
+            e.preventDefault();
+            onClose();
+          }}
           onClick={() => onClose()}
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 dark:bg-black/80 backdrop-blur-xs animate-in fade-in duration-200 cursor-pointer"
+          className="fixed inset-0 z-50 m-0 h-dvh w-screen max-h-none max-w-none bg-transparent p-0 backdrop:bg-slate-900/60 dark:backdrop:bg-black/80 backdrop:backdrop-blur-xs open:flex items-end sm:items-center justify-center sm:p-4 overscroll-contain animate-in fade-in duration-200 cursor-pointer"
         >
           <div
-            role="dialog"
-            aria-modal="true"
-            aria-label={`Order #${String(selectedDetailOrder['Order ID'] || selectedDetailOrder.orderId || '')} Telemetry Details`}
             onClick={(e) => e.stopPropagation()}
-            className="bg-white dark:bg-deepBlack-card rounded-3xl max-w-2xl w-full border border-slate-200 dark:border-deepBlack-border shadow-2xl p-6 space-y-5 overflow-y-auto max-h-[90vh] cursor-default"
+            className="bg-white dark:bg-deepBlack-card rounded-t-3xl sm:rounded-3xl max-w-2xl w-full border border-slate-200 dark:border-deepBlack-border shadow-2xl p-5 sm:p-6 pb-[calc(1.25rem+env(safe-area-inset-bottom,0px))] sm:pb-6 space-y-5 overflow-y-auto max-h-[92dvh] cursor-default overscroll-contain"
           >
+            <div className="sm:hidden w-10 h-1 rounded-full bg-slate-300 dark:bg-slate-700 mx-auto -mt-1 mb-1" aria-hidden="true" />
             <div className="flex items-start justify-between border-b border-slate-100 dark:border-deepBlack-border pb-3">
               <div>
                 <div className="flex items-center gap-2 flex-wrap">
@@ -111,7 +128,7 @@ export function LiveOpsOrderModal({
                     Pathao: {String(selectedDetailOrder['Courier Status'] || selectedDetailOrder.courierStatus || 'Untracked')}
                   </span>
                 </div>
-                <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+                <p className="text-xs text-slate-600 dark:text-slate-400 mt-1">
                   Placed on {String(selectedDetailOrder['Order Date'] || '')}
                   {Boolean(selectedDetailOrder['Date Completed'] || selectedDetailOrder['Date Modified']) &&
                    String(selectedDetailOrder['Date Completed'] || selectedDetailOrder['Date Modified']) !== String(selectedDetailOrder['Order Date']) && (
@@ -501,12 +518,12 @@ export function LiveOpsOrderModal({
               <button
                 type="button"
                 onClick={() => onClose()}
-                className="px-4 py-2 rounded-xl border border-slate-200 dark:border-deepBlack-border text-slate-700 dark:text-slate-300 font-bold text-xs hover:bg-slate-50 dark:hover:bg-deepBlack-hover transition-colors"
+                className="px-4 py-2.5 min-h-[44px] sm:min-h-[36px] rounded-xl border border-slate-200 dark:border-deepBlack-border text-slate-700 dark:text-slate-300 font-bold text-xs hover:bg-slate-50 dark:hover:bg-deepBlack-hover active:scale-95 transition-all"
               >
                 Close
               </button>
             </div>
           </div>
-        </div>
+        </dialog>
   );
 }

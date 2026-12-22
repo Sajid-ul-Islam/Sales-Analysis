@@ -17,6 +17,7 @@ import {
   ShoppingBag,
 } from 'lucide-react';
 import { AIReturnDiagnosisCard } from '@/components/after-sales/AIReturnDiagnosisCard';
+import { SipInventoryBadge } from './liveOps/LiveOpsHelpers';
 import {
   FinancialLeakageWaterfallChart,
   ReturnReasonParetoChart,
@@ -42,82 +43,6 @@ export interface OrderWiseReturnGroup {
   orderAmount: number;
   items: ReturnedItemRow[];
   sipInventories: string[];
-}
-
-export function SipInventoryBadge({
-  inventory,
-  className = '',
-}: {
-  inventory?: string;
-  className?: string;
-}) {
-  const inv = String(inventory || '').trim();
-
-  if (/mirpur/i.test(inv)) {
-    return (
-      <span
-        className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-purple-100 text-purple-800 border border-purple-200 dark:bg-purple-950/60 dark:text-purple-300 dark:border-purple-800 font-sans shadow-2xs ${className}`}
-        title="SIP Inventory: Mirpur Outlet"
-      >
-        <span>🏬</span>
-        <span>Mirpur Outlet</span>
-      </span>
-    );
-  }
-  if (/cumilla|comilla/i.test(inv)) {
-    return (
-      <span
-        className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800 border border-amber-200 dark:bg-amber-950/60 dark:text-amber-300 dark:border-amber-800 font-sans shadow-2xs ${className}`}
-        title="SIP Inventory: Cumilla Branch"
-      >
-        <span>🏬</span>
-        <span>Cumilla Branch</span>
-      </span>
-    );
-  }
-  if (/wari/i.test(inv)) {
-    return (
-      <span
-        className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-teal-100 text-teal-800 border border-teal-200 dark:bg-teal-950/60 dark:text-teal-300 dark:border-teal-800 font-sans shadow-2xs ${className}`}
-        title="SIP Inventory: Wari Branch"
-      >
-        <span>🏬</span>
-        <span>Wari Branch</span>
-      </span>
-    );
-  }
-  if (/sylhet/i.test(inv)) {
-    return (
-      <span
-        className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-indigo-100 text-indigo-800 border border-indigo-200 dark:bg-indigo-950/60 dark:text-indigo-300 dark:border-indigo-800 font-sans shadow-2xs ${className}`}
-        title="SIP Inventory: Sylhet Branch"
-      >
-        <span>🏬</span>
-        <span>Sylhet Branch</span>
-      </span>
-    );
-  }
-  if (/exchange/i.test(inv)) {
-    return (
-      <span
-        className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-violet-100 text-violet-800 border border-violet-200 dark:bg-violet-950/60 dark:text-violet-300 dark:border-violet-800 font-sans shadow-2xs ${className}`}
-        title="Exchange Replacement"
-      >
-        <span>🔄</span>
-        <span>Exchange</span>
-      </span>
-    );
-  }
-  // Default: Central Warehouse
-  return (
-    <span
-      className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-sky-50 text-sky-700 border border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800 font-sans shadow-2xs ${className}`}
-      title="SIP Inventory: Central Warehouse"
-    >
-      <span>🌐</span>
-      <span>Central Warehouse</span>
-    </span>
-  );
 }
 
 function formatReturnDate(val: unknown): string {

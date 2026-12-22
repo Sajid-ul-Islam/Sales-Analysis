@@ -137,6 +137,7 @@ export function LiveVolumeBarChart({
     'Denim Shirt': '#0284c7',
     'Accessories': '#d97706',
     'Wallet': '#d97706',
+    'Mask': '#14b8a6',
     'General Apparel': '#94a3b8',
   };
 

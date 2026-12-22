@@ -1019,7 +1019,7 @@ export function LiveOpsTab({
       ? report.activeOrders.filter(isOrderExchange)
       : filteredOrders.filter((o) => !isOrderExchange(o));
 
-    const sortedOrders = [...targetOrders].sort(compareOrdersByNumber);
+    const sortedOrders = targetOrders.toSorted(compareOrdersByNumber);
     const exportData = sortedOrders.map((o) => {
       const itemName = String(o['Item Name'] || '');
       const sku = String(o.SKU || '');
@@ -1122,19 +1122,19 @@ export function LiveOpsTab({
           </div>
 
           {/* Primary Action Controls */}
-          <div className="flex items-center gap-2 self-start sm:self-auto flex-wrap">
+          <div className="flex items-center gap-2 w-full sm:w-auto flex-wrap">
             {/* Channel Segmented Filter */}
             <div
               role="radiogroup"
               aria-label="Filter orders by channel"
-              className="inline-flex items-center p-0.5 rounded-xl bg-slate-100 dark:bg-[#121212] border border-slate-200/80 dark:border-[#1F1F1F] text-xs font-bold shadow-2xs"
+              className="inline-flex items-center p-0.5 rounded-xl bg-slate-100 dark:bg-[#121212] border border-slate-200/80 dark:border-[#1F1F1F] text-xs font-bold shadow-2xs overflow-x-auto max-w-full"
             >
               <button
                 type="button"
                 role="radio"
                 aria-checked={channelFilter === 'ONLINE'}
                 onClick={() => setChannelFilter('ONLINE')}
-                className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg transition-all cursor-pointer ${
+                className={`flex items-center gap-1.5 px-2.5 py-2 sm:py-1 min-h-[40px] sm:min-h-[30px] shrink-0 rounded-lg transition-all cursor-pointer ${
                   channelFilter === 'ONLINE'
                     ? 'bg-white dark:bg-[#1E1E1E] text-blue-700 dark:text-blue-400 shadow-xs'
                     : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
@@ -1159,7 +1159,7 @@ export function LiveOpsTab({
                 role="radio"
                 aria-checked={channelFilter === 'POS'}
                 onClick={() => setChannelFilter('POS')}
-                className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg transition-all cursor-pointer ${
+                className={`flex items-center gap-1.5 px-2.5 py-2 sm:py-1 min-h-[40px] sm:min-h-[30px] shrink-0 rounded-lg transition-all cursor-pointer ${
                   channelFilter === 'POS'
                     ? 'bg-white dark:bg-[#1E1E1E] text-emerald-700 dark:text-emerald-400 shadow-xs'
                     : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
@@ -1184,7 +1184,7 @@ export function LiveOpsTab({
                 role="radio"
                 aria-checked={channelFilter === 'ALL'}
                 onClick={() => setChannelFilter('ALL')}
-                className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg transition-all cursor-pointer ${
+                className={`flex items-center gap-1.5 px-2.5 py-2 sm:py-1 min-h-[40px] sm:min-h-[30px] shrink-0 rounded-lg transition-all cursor-pointer ${
                   channelFilter === 'ALL'
                     ? 'bg-white dark:bg-[#1E1E1E] text-slate-900 dark:text-white shadow-xs'
                     : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
@@ -1506,7 +1506,7 @@ export function LiveOpsTab({
       </div>
 
       {/* ── 5 Operational KPI Cards (Top Row: Pixel-Matched to DEEN-OPS Screenshot) ── */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
+      <div className="grid grid-cols-2 lg:grid-cols-5 gap-2.5 sm:gap-3.5 pb-1">
         {/* Card 1: SHIPPED ITEMS - TODAY */}
         <div className="kpi-card min-w-0 bg-white dark:bg-black rounded-2xl p-3.5 sm:p-4.5 xl:p-5 border border-slate-200/90 dark:border-[#1F1F1F] shadow-xs flex flex-col justify-between hover:shadow-md transition-shadow relative overflow-hidden group">
           <div className="flex items-start justify-between min-w-0">

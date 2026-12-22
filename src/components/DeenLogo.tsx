@@ -32,15 +32,15 @@ export function DeenLogo({
   const markDimensions = size === 'sm' ? 'w-7 h-7 !rounded-lg' : size === 'lg' ? 'w-10 h-10 !rounded-xl' : 'w-8 h-8 !rounded-xl';
 
   return (
-    <div className={`flex items-center gap-3 select-none ${className}`}>
+    <div className={`flex items-center gap-2.5 min-w-0 select-none ${className}`}>
       <DeenLogoMark className={markDimensions} />
       {showText && (
-        <div className="flex flex-col">
-          <span className="font-headline font-black text-sm tracking-tight text-slate-900 dark:text-white leading-none">
+        <div className="flex flex-col min-w-0">
+          <span className="font-headline font-black text-[13px] tracking-tight text-slate-900 dark:text-white leading-tight whitespace-nowrap">
             DEEN COMMERCE
           </span>
-          <span className="text-[11px] font-bold text-primary dark:text-orange-400 uppercase tracking-wider mt-0.5">
-            Sales & Growth
+          <span className="text-[10px] font-bold text-primary dark:text-orange-400 uppercase tracking-wider leading-tight whitespace-nowrap">
+            Sales &amp; Growth
           </span>
         </div>
       )}

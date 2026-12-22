@@ -126,7 +126,6 @@ export function processLiveOpsData(
   const prevDateIso = formatDateToIsoDay(prevWorkday);
 
   const refDayName = getDayName(refDate);
-  const _prevDayName = getDayName(prevWorkday);
 
   // Helper to determine POS walk-in transaction date (placed or modified on date)
   const isPosOrderOnDate = (o: RawOrderRow, targetIso: string) => {

@@ -245,72 +245,97 @@ export function buildLiveShippedOrdersWorkbook(
 
   }
 
-  // 3. Product Listing (SKU-Size wise quantity summary for quick QC)
+  // 3. Product Listing (Warehouse-only Item Name, SKU & Total Ordered Quantity)
+  const isWarehouseOrder = (o: RawOrderRow): boolean => {
+    const oRec = o as unknown as Record<string, unknown>;
+    if (oRec.isBranchFulfillment === true) return false;
+
+    const branchCode = String(oRec.branchCode || oRec.inventoryCode || '').toUpperCase().trim();
+    if (branchCode && branchCode !== 'ONLINE' && branchCode !== 'WAREHOUSE' && branchCode !== 'EXCHANGE') {
+      return false;
+    }
+
+    const sipOutletId = String(
+      oRec.sipOutletId || oRec.sip_outlet_id || oRec.outletId || oRec['Outlet ID'] || oRec._sip_outlet_id || ''
+    ).trim();
+    if (sipOutletId && sipOutletId !== '0' && sipOutletId !== '1') {
+      return false;
+    }
+
+    const inv = String(
+      oRec.sipInventory ||
+      oRec.sip_inventory ||
+      oRec['SIP Inventory'] ||
+      oRec.inventorySource ||
+      oRec.fulfillmentBranch ||
+      oRec['Fulfillment Branch'] ||
+      ''
+    ).toLowerCase().trim();
+
+    if (inv) {
+      if (inv.includes('warehouse') || inv.includes('central') || inv.includes('online store')) {
+        return true;
+      }
+      if (
+        inv.includes('mirpur outlet') ||
+        inv.includes('mirpur-12') ||
+        inv.includes('cumilla') ||
+        inv.includes('comilla') ||
+        inv.includes('wari') ||
+        inv.includes('sylhet') ||
+        inv.includes('outlet')
+      ) {
+        return false;
+      }
+    }
+
+    return true;
+  };
+
   const productListingMap = new Map<
     string,
     {
-      sku: string;
       itemName: string;
-      size: string;
-      category: string;
+      sku: string;
       totalQty: number;
-      orderIds: Set<string>;
     }
   >();
 
   for (const o of sortedOrders) {
+    if (!isWarehouseOrder(o)) continue;
+
     const itemName = String(o['Item Name'] || o.itemName || o.name || '').trim();
     const sku = String(o.SKU || o.sku || '').trim() || 'N/A';
-    let size = String(o.Size || o.size || '').trim();
-    if (!size && itemName.includes(' - ')) {
-      size = itemName.split(' - ').pop()?.trim() || '';
-    }
-    const normalizedSize = size ? size.toUpperCase() : 'N/A';
-    const cat = getCategoryForSales(itemName);
     const qty = Number(o.Quantity ?? o.quantity ?? o.qty ?? 1) || 1;
-    const oid = String(o['Order ID'] || o.orderId || o.id || '').trim();
 
-    const key = `${sku}||${normalizedSize}||${itemName}`;
+    const key = `${sku}||${itemName}`;
     const existing = productListingMap.get(key);
     if (existing) {
       existing.totalQty += qty;
-      if (oid) existing.orderIds.add(oid);
     } else {
-      const orderIds = new Set<string>();
-      if (oid) orderIds.add(oid);
       productListingMap.set(key, {
-        sku,
         itemName,
-        size: normalizedSize,
-        category: cat,
+        sku,
         totalQty: qty,
-        orderIds,
       });
     }
   }
 
   const productListingRows = Array.from(productListingMap.values())
-    .sort((a, b) => b.totalQty - a.totalQty || a.sku.localeCompare(b.sku) || a.size.localeCompare(b.size))
+    .sort((a, b) => b.totalQty - a.totalQty || a.sku.localeCompare(b.sku) || a.itemName.localeCompare(b.itemName))
     .map((entry) => ({
-      SKU: entry.sku,
       'Item Name': entry.itemName,
-      Size: entry.size,
-      Category: entry.category,
+      SKU: entry.sku,
       'Total Quantity': entry.totalQty,
-      'Order Count': entry.orderIds.size,
-      'Order IDs': Array.from(entry.orderIds).join(', '),
     }));
 
   if (productListingRows.length > 0) {
+    const itemCount = productListingRows.length;
     const totalListingQty = productListingRows.reduce((sum, r) => sum + r['Total Quantity'], 0);
     productListingRows.push({
-      SKU: 'TOTAL',
-      'Item Name': `${productListingRows.length} SKU-Size Variants`,
-      Size: '',
-      Category: '',
+      'Item Name': `TOTAL (${itemCount} Items)`,
+      SKU: '',
       'Total Quantity': totalListingQty,
-      'Order Count': new Set(sortedOrders.map((o) => String(o['Order ID'] || o.orderId || o.id || '').trim()).filter(Boolean)).size,
-      'Order IDs': '',
     });
   }
 

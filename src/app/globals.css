@@ -4,7 +4,7 @@
 
 @layer base {
   :root {
-    color-scheme: light dark;
+    color-scheme: light;
     scrollbar-color: #cbd5e1 #f1f5f9;
     --background: 210 40% 98%;
     --foreground: 222 47% 11%;
@@ -12,10 +12,24 @@
     --primary-hover: #D4490E;
     --primary-subtle: #FFF7ED;
     --brand-navy: #0F172A;
+    --bg-surface: #FFFFFF;
+    --sidebar-surface: #FFFFFF;
+    --card-surface: #FFFFFF;
+    --border-surface: #E2E8F0;
+    --text-surface: #0F172A;
+    --text-muted: #475569;
   }
 
-  .dark {
+  .dark,
+  [data-theme="dark"] {
+    color-scheme: dark;
     scrollbar-color: #475569 #0f172a;
+    --bg-surface: #000000;
+    --sidebar-surface: #050505;
+    --card-surface: #0A0A0A;
+    --border-surface: #1F1F1F;
+    --text-surface: #F9FAFB;
+    --text-muted: #94A3B8;
   }
 
   * {

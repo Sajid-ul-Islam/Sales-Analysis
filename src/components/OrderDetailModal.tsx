@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { ReconciledOrderRow } from '@/types';
 import {
   X,
@@ -40,6 +40,7 @@ export function OrderDetailModal({
   onOverrideChange
 }: OrderDetailModalProps) {
   const [overrides, setOverrides] = useState<Record<string, ManualOverride>>({});
+  const dialogRef = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
     if (isOpen) {
@@ -48,12 +49,21 @@ export function OrderDetailModal({
   }, [isOpen]);
 
   useEffect(() => {
-    if (!isOpen) return;
+    const el = dialogRef.current;
+    if (!isOpen || !el) return;
+    if (typeof el.showModal === 'function' && !el.open) {
+      el.showModal();
+    }
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
     };
     window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+      if (typeof el.close === 'function' && el.open) {
+        el.close();
+      }
+    };
   }, [isOpen, onClose]);
 
   if (!isOpen || !orderId) return null;
@@ -108,15 +118,20 @@ export function OrderDetailModal({
   });
 
   return (
-    <div
+    <dialog
+      ref={dialogRef}
       role="dialog"
       aria-modal="true"
       aria-label={`Order details for #${primary.orderId}`}
+      onCancel={(e) => {
+        e.preventDefault();
+        onClose();
+      }}
       onClick={onClose}
-      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-900/60 dark:bg-black/80 backdrop-blur-xs animate-in fade-in duration-200 cursor-pointer"
+      className="fixed inset-0 z-50 m-0 h-dvh w-screen max-h-none max-w-none bg-transparent p-0 backdrop:bg-slate-900/60 dark:backdrop:bg-black/80 backdrop:backdrop-blur-xs open:flex items-end sm:items-center justify-center sm:p-4 overscroll-contain animate-in fade-in duration-200 cursor-pointer"
     >
       <div
-        className="bg-white dark:bg-deepBlack-card w-full max-w-4xl rounded-2xl shadow-2xl border border-slate-200/90 dark:border-deepBlack-border overflow-hidden flex flex-col max-h-[90vh] transition-all cursor-default"
+        className="bg-white dark:bg-deepBlack-card w-full max-w-4xl rounded-t-3xl sm:rounded-2xl shadow-2xl border border-slate-200/90 dark:border-deepBlack-border overflow-hidden flex flex-col max-h-[92dvh] sm:max-h-[90vh] pb-[env(safe-area-inset-bottom,0px)] transition-all cursor-default overscroll-contain"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header Bar */}
@@ -330,12 +345,12 @@ export function OrderDetailModal({
           <button
             type="button"
             onClick={onClose}
-            className="w-full sm:w-auto px-5 py-2 min-h-[40px] rounded-xl bg-primary hover:bg-primary-hover active:scale-95 text-white font-bold transition-all shadow-xs cursor-pointer flex items-center justify-center"
+            className="w-full sm:w-auto px-5 py-2.5 min-h-[44px] sm:min-h-[40px] rounded-xl bg-primary hover:bg-primary-hover active:scale-95 text-white font-bold transition-all shadow-xs cursor-pointer flex items-center justify-center"
           >
             Done
           </button>
         </div>
       </div>
-    </div>
+    </dialog>
   );
 }

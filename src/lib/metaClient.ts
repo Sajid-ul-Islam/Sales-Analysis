@@ -176,9 +176,7 @@ export async function fetchFullMetaAnalytics(
   overrideToken?: string,
   _configuredMetaCost?: number
 ): Promise<MetaFullReport> {
-  const _startTime = Date.now();
   const secrets = getSecretsConfig();
-  const pixelId = secrets.meta.pixel_id || '0000000000000000';
   const adAccountId = normalizeAdAccountId(secrets.meta.ad_account_id || 'act_0000000000000000');
   const token = overrideToken || secrets.meta.access_token;
 
@@ -236,11 +234,7 @@ export async function fetchFullMetaAnalytics(
         roas: purchaseRoas,
       }));
 
-      // 3. Live Pixel Stats
-      const pixelStatsRes = await fetch(
-        `https://graph.facebook.com/v19.0/${pixelId}/stats?access_token=${token}`
-      );
-      const _pixelStatsData = await pixelStatsRes.json();
+      // 3. Pixel Funnel Estimates from Insights
 
       const pixelEvents: MetaPixelEventStat[] = [
         { event: 'PageView', label: '1. Store Visits (PageView)', count: impressions > 0 ? Math.round(impressions * 0.45) : 184200 },

@@ -77,8 +77,12 @@ describe('Live Operations & Shipped Orders Engine (DEEN-OPS Specification)', () 
       expect(getCategoryForSales('Vintage Denim Jacket')).toBe('Jacket');
       expect(getCategoryForSales('Casual Full Sleeve Shirt')).toBe('Shirt');
       expect(getCategoryForSales('Cuban Half Sleeve Shirt')).toBe('Shirt');
-      expect(getCategoryForSales('DEEN Breathable Face Mask')).toBe('Accessories');
-      expect(getCategoryForSales('Breathable Face Mask')).toBe('Accessories');
+      expect(getCategoryForSales('DEEN Breathable Face Mask')).toBe('Mask');
+      expect(getCategoryForSales('Breathable Face Mask')).toBe('Mask');
+      expect(getCategoryForSales('DEEN Genuine Leather Bifold Wallet')).toBe('Wallet');
+      expect(getCategoryForSales('DEEN Coin Pocket Long Wallet')).toBe('Wallet');
+      expect(getShortCategoryLabel('DEEN Breathable Face Mask')).toBe('Mask');
+      expect(getShortCategoryLabel('DEEN Genuine Leather Bifold Wallet')).toBe('Wallet');
       expect(getCategoryForSales('DEEN Black Premium Leather Belt')).toBe('Accessories');
       expect(getCategoryForSales('DEEN Insulated Water Bottle')).toBe('Accessories');
       expect(getCategoryForSales('DEEN Ceramic Coffee Mug')).toBe('Accessories');
@@ -2187,6 +2191,137 @@ describe('Live Operations & Shipped Orders Engine (DEEN-OPS Specification)', () 
       expect(report.avg7dMetrics.aov).toBe(0);
       expect(report.salesRevenue.sparkline.every((v) => v === 0)).toBe(true);
       expect(report.shippedItems.sparkline.every((v) => v === 0)).toBe(true);
+    });
+
+    it('shows both outlet and ecom exchanges in ALL view, but only ecom exchanges in ONLINE (Ecommerce) view', () => {
+      const mixedExchangeOrders: any[] = [
+        {
+          'Order ID': 'D-18001',
+          'Order Date': '2026-12-22T09:00:00Z',
+          'Date Modified': '2026-12-22T10:00:00Z',
+          'Item Name': 'DEEN Slim Fit Jeans',
+          Quantity: 1,
+          'Item Cost': 2000,
+          'Order Amount': 2000,
+          'Delivery Status': 'shipped',
+          rawWcStatus: 'shipped',
+          created_via: 'admin',
+          'Consignment ID': 'PT-990011',
+          isPos: false,
+        },
+        {
+          'Order ID': '18002',
+          'Order Date': '2026-12-22T09:30:00Z',
+          'Date Modified': '2026-12-22T10:30:00Z',
+          'Item Name': 'DEEN Polo Shirt',
+          Quantity: 1,
+          'Item Cost': 1200,
+          'Order Amount': 1200,
+          'Delivery Status': 'completed',
+          rawWcStatus: 'completed',
+          created_via: 'sip_exchange',
+          _sip_exchange_order: '1',
+          outletId: '7',
+          sipOutletId: '7',
+          isPos: true,
+        },
+      ];
+
+      const onlineReport = processLiveOpsData(mixedExchangeOrders, {
+        view: 'Today Shipped',
+        channelFilter: 'ONLINE',
+        anchorDate: '2026-12-22',
+      });
+      expect(onlineReport.exchangeStats.count).toBe(1);
+      expect(onlineReport.exchangeStats.replacementOrders.map((o) => o['Order ID'])).toEqual(['D-18001']);
+
+      const allReport = processLiveOpsData(mixedExchangeOrders, {
+        view: 'Today Shipped',
+        channelFilter: 'ALL',
+        anchorDate: '2026-12-22',
+      });
+      expect(allReport.exchangeStats.count).toBe(2);
+
+      const posReport = processLiveOpsData(mixedExchangeOrders, {
+        view: 'Today Shipped',
+        channelFilter: 'POS',
+        anchorDate: '2026-12-22',
+      });
+      expect(posReport.exchangeStats.count).toBe(1);
+      expect(posReport.exchangeStats.replacementOrders.map((o) => o['Order ID'])).toEqual(['18002']);
+    });
+
+    it('exports Product Listing sheet with only warehouse orders and Item Name, SKU, Total Quantity columns', () => {
+      const todayIso = '2026-12-22';
+      const ordersPool = [
+        {
+          'Order ID': '19001',
+          'Order Date': `${todayIso}T09:00:00Z`,
+          'Date Modified': `${todayIso}T10:00:00Z`,
+          'Item Name': 'DEEN Slim Fit Jeans - 32',
+          SKU: 'JNS-SLIM-32',
+          Quantity: 2,
+          'Item Cost': 2000,
+          'Order Amount': 4000,
+          'Delivery Status': 'shipped',
+          rawWcStatus: 'shipped',
+          created_via: 'checkout',
+          sipInventory: 'Central Warehouse',
+          sipOutletId: '1',
+          isPos: false,
+        },
+        {
+          'Order ID': '19002',
+          'Order Date': `${todayIso}T09:30:00Z`,
+          'Date Modified': `${todayIso}T10:30:00Z`,
+          'Item Name': 'DEEN Slim Fit Jeans - 32',
+          SKU: 'JNS-SLIM-32',
+          Quantity: 1,
+          'Item Cost': 2000,
+          'Order Amount': 2000,
+          'Delivery Status': 'shipped',
+          rawWcStatus: 'shipped',
+          created_via: 'checkout',
+          sipInventory: 'Central Warehouse',
+          sipOutletId: '1',
+          isPos: false,
+        },
+        {
+          'Order ID': '19003 c',
+          'Order Date': `${todayIso}T09:45:00Z`,
+          'Date Modified': `${todayIso}T10:45:00Z`,
+          'Item Name': 'DEEN Polo Shirt - L',
+          SKU: 'POL-NVY-L',
+          Quantity: 3,
+          'Item Cost': 1200,
+          'Order Amount': 3600,
+          'Delivery Status': 'shipped',
+          rawWcStatus: 'shipped',
+          created_via: 'checkout',
+          sipInventory: 'Cumilla Branch',
+          sipOutletId: '7',
+          isBranchFulfillment: true,
+          isPos: false,
+        },
+      ] as unknown as RawOrderRow[];
+
+      const report = processLiveOpsData(ordersPool, {
+        view: 'Today Shipped',
+        anchorDate: todayIso,
+      });
+      const wb = buildLiveShippedOrdersWorkbook(ordersPool, report);
+      expect(wb.SheetNames).toContain('Product Listing');
+
+      const listing = XLSX.utils.sheet_to_json<Record<string, unknown>>(wb.Sheets['Product Listing']);
+      expect(listing.length).toBe(2); // 1 warehouse item row + 1 TOTAL row
+      expect(Object.keys(listing[0]).sort()).toEqual(['Item Name', 'SKU', 'Total Quantity']);
+      expect(listing[0]).toEqual({
+        'Item Name': 'DEEN Slim Fit Jeans - 32',
+        SKU: 'JNS-SLIM-32',
+        'Total Quantity': 3,
+      });
+      expect(listing[1]['Item Name']).toBe('TOTAL (1 Items)');
+      expect(listing[1]['Total Quantity']).toBe(3);
     });
   });
 });

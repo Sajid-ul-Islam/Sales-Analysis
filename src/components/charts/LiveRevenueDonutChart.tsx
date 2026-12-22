@@ -58,6 +58,7 @@ const CANONICAL_SLICE_COLORS: Record<string, string> = {
   'Twill': '#f97316',
   'Accessories': '#d97706',
   'Wallet': '#d97706',
+  'Mask': '#14b8a6',
   'General Apparel': '#94a3b8',
 };
 
@@ -116,9 +117,9 @@ export function LiveRevenueDonutChart({
   const orderedSlices = useMemo(() => {
     if (topSlices.length <= 1) return topSlices;
     if (isSubCategory) {
-      return [...topSlices].sort((a, b) => b.revenue - a.revenue);
+      return topSlices.toSorted((a, b) => b.revenue - a.revenue);
     }
-    return [...topSlices].sort((a, b) => {
+    return topSlices.toSorted((a, b) => {
       const pA = CANONICAL_CLOCKWISE_SEQUENCE[a.displayName] || CANONICAL_CLOCKWISE_SEQUENCE[a.name] || 99;
       const pB = CANONICAL_CLOCKWISE_SEQUENCE[b.displayName] || CANONICAL_CLOCKWISE_SEQUENCE[b.name] || 99;
       if (pA !== 99 && pB !== 99) return pA - pB;
@@ -202,6 +203,7 @@ export function LiveRevenueDonutChart({
       lx,
       ly,
       midAngle,
+      angleDelta,
       fillColor,
       sharePercent: slice.revenueShare,
       isHovered: hoveredIdx === idx,
@@ -369,11 +371,32 @@ export function LiveRevenueDonutChart({
               );
             })}
 
-            {/* Slices labels (Inside Slice) for Main Categories (>= 6% share) */}
+            {/* Slices labels (Inside Slice) for Main Categories (>= 5% share) */}
             {slicePaths.map((sp) => {
               if (sp.isSmall) return null; // Small slices are rendered with callouts above
               const rawName = sp.slice.displayName || sp.slice.name;
               const sliceLabel = isSubCategory ? rawName : formatShortCategoryName(rawName);
+
+              // Dynamically size label to fit cleanly inside the slice without overlapping edges
+              const rMid = (rOuter + rInner) / 2;
+              const sinA = Math.abs(Math.sin(sp.midAngle));
+              const cosA = Math.abs(Math.cos(sp.midAngle));
+              const chordAtMid = sp.angleDelta >= Math.PI ? rMid * 2 : 2 * rMid * Math.sin(sp.angleDelta / 2);
+              const maxTangential = Math.max(22, chordAtMid - 12);
+              const maxRadial = (rOuter - rInner) - 12;
+              const safeBoxWidth = Math.min(
+                sp.angleDelta < 1.2 ? maxTangential * 0.82 : maxTangential / Math.max(0.5, sinA),
+                maxRadial / Math.max(0.55, cosA),
+                96
+              );
+              const estimatedCharWidthRatio = 0.62;
+              const maxLabelFs = safeBoxWidth / (Math.max(1, sliceLabel.length) * estimatedCharWidthRatio);
+              const baseNameFontSize = Math.max(6.8, Math.min(11, Number(maxLabelFs.toFixed(1))));
+              const basePctFontSize = Math.max(7.5, Math.min(11.5, Number((baseNameFontSize + 0.5).toFixed(1))));
+              const nameFontSize = sp.isHovered ? Math.min(13, baseNameFontSize + 2) : baseNameFontSize;
+              const pctFontSize = sp.isHovered ? Math.min(14, basePctFontSize + 2) : basePctFontSize;
+              const labelOffsetY = Math.max(5, baseNameFontSize * 0.62);
+              const pctOffsetY = Math.max(6, basePctFontSize * 0.68);
 
               const hoverScale = sp.isHovered ? 1.25 : 1;
               return (
@@ -389,10 +412,10 @@ export function LiveRevenueDonutChart({
                 >
                   <text
                     x={sp.lx}
-                    y={sp.ly - 7}
+                    y={sp.ly - labelOffsetY}
                     textAnchor="middle"
                     dominantBaseline="central"
-                    fontSize={sp.isHovered ? '13' : '11'}
+                    fontSize={nameFontSize}
                     fontWeight="900"
                     fill="#ffffff"
                     className="drop-shadow-md font-headline transition-all duration-200"
@@ -401,10 +424,10 @@ export function LiveRevenueDonutChart({
                   </text>
                   <text
                     x={sp.lx}
-                    y={sp.ly + 8}
+                    y={sp.ly + pctOffsetY}
                     textAnchor="middle"
                     dominantBaseline="central"
-                    fontSize={sp.isHovered ? '14' : '11.5'}
+                    fontSize={pctFontSize}
                     fontWeight="900"
                     fill="#ffffff"
                     className="drop-shadow-md font-headline transition-all duration-200"
