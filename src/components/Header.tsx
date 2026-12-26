@@ -260,7 +260,7 @@ export function Header({
             }}
             placeholder="Search orders or ask AI..."
             aria-label="Search orders, SKUs, customer phones, or ask DEEN Assistant"
-            className="w-full min-w-0 pl-9 pr-16 sm:pr-24 py-2 sm:py-2.5 min-h-[40px] sm:min-h-[44px] bg-slate-100/70 hover:bg-slate-100 focus:bg-white dark:bg-deepBlack-sidebar dark:hover:bg-deepBlack-card dark:focus:bg-deepBlack-canvas text-xs border border-transparent hover:border-slate-200 dark:hover:border-deepBlack-border focus:border-slate-300 dark:focus:border-slate-700 rounded-xl placeholder-slate-500 dark:placeholder-slate-500 focus:outline-none transition-all text-slate-800 dark:text-slate-100"
+            className="w-full min-w-0 pl-9 pr-16 sm:pr-24 py-2 sm:py-2.5 min-h-[40px] sm:min-h-[44px] bg-slate-100/70 hover:bg-slate-100 focus:bg-white dark:bg-deepBlack-sidebar dark:hover:bg-deepBlack-card dark:focus:bg-deepBlack-canvas text-xs border border-transparent hover:border-slate-200 dark:hover:border-deepBlack-border focus:border-slate-300 dark:focus:border-slate-700 rounded-xl placeholder-slate-500 dark:placeholder-slate-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 transition-all text-slate-800 dark:text-slate-100"
           />
           {searchTerm ? (
             <div className="absolute right-1.5 top-1/2 -translate-y-1/2 flex items-center gap-1">

@@ -193,21 +193,21 @@ export function MonthEndCloseCard({
   };
 
   return (
-    <div className="w-full my-4 p-4 md:p-5 rounded-2xl bg-gradient-to-r from-orange-950/30 via-neutral-900 to-neutral-900 border border-orange-500/30 shadow-xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 animate-fadeIn">
+    <div className="w-full my-4 p-4 md:p-5 rounded-2xl bg-gradient-to-r from-orange-50 via-white to-white dark:from-orange-950/30 dark:via-neutral-900 dark:to-neutral-900 border border-orange-200 dark:border-orange-500/30 shadow-sm dark:shadow-xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 animate-fadeIn">
       <div className="flex items-start gap-3.5">
-        <div className="w-10 h-10 rounded-xl bg-orange-500/15 border border-orange-500/30 flex items-center justify-center text-orange-400 shrink-0">
+        <div className="w-10 h-10 rounded-xl bg-orange-100 dark:bg-orange-500/15 border border-orange-200 dark:border-orange-500/30 flex items-center justify-center text-orange-600 dark:text-orange-400 shrink-0">
           <Calendar className="w-5 h-5" />
         </div>
         <div>
           <div className="flex items-center gap-2 mb-1">
-            <span className="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-orange-500/20 text-orange-300 border border-orange-500/30">
-              📅 Accounting Close
+            <span className="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-orange-100 dark:bg-orange-500/20 text-orange-700 dark:text-orange-300 border border-orange-200 dark:border-orange-500/30">
+              Accounting Close
             </span>
-            <span className="text-xs font-bold text-white">
+            <span className="text-xs font-bold text-slate-900 dark:text-white">
               {closingPeriod.monthName} Financial Period
             </span>
           </div>
-          <p className="text-xs text-neutral-300 leading-relaxed max-w-xl">
+          <p className="text-xs text-slate-600 dark:text-neutral-300 leading-relaxed max-w-xl">
             Reconcile realized net revenue, return deductions, COGS, and Pathao COD settlement into the official 7-sheet closing ledger.
           </p>
         </div>

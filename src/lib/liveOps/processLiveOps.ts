@@ -476,6 +476,8 @@ export function processLiveOpsData(
   // Integer rule for 7-day averages: Math.round everywhere!
   const activeDaysWithData = dailyStats.filter((s) => s.orderCount > 0);
   const divisor = Math.max(1, activeDaysWithData.length);
+  const baselineLabelShort = `${divisor}D Avg`;
+  const baselineLabelLong = `${divisor}-Day Avg`;
 
   const sum7dItems = dailyStats.reduce((acc, s) => acc + s.itemCount, 0);
   const sum7dOrders = dailyStats.reduce((acc, s) => acc + s.orderCount, 0);
@@ -723,7 +725,7 @@ export function processLiveOpsData(
   const format7dDelta = (deltaVal: number, pct: number | null, prefix: string = '', avgVal: number) => {
     const sign = deltaVal >= 0 ? '+' : '';
     const pctStr = pct !== null ? `${sign}${pct}%` : `${sign}${deltaVal}`;
-    return `${deltaVal >= 0 ? '▲' : '▼'} ${pctStr} vs 7D Avg (${prefix}${avgVal.toLocaleString()})`;
+    return `${deltaVal >= 0 ? '▲' : '▼'} ${pctStr} vs ${baselineLabelShort} (${prefix}${avgVal.toLocaleString()})`;
   };
 
   // 9. Synthesize Executive Briefing
@@ -908,7 +910,7 @@ export function processLiveOpsData(
     todayIso: anchorDateIso,
     comparisonDate: prevDateIso,
     refDayName,
-    prevDayName: '7-Day Avg',
+    prevDayName: baselineLabelLong,
     isFallbackDate,
 
     shippedItems: {
@@ -916,7 +918,7 @@ export function processLiveOpsData(
       rawValue: activeItemsCount,
       prevValue: avg7dItems, // strictly integer
       rawPrevValue: avg7dItems,
-      prevDayName: '7-Day Avg',
+      prevDayName: baselineLabelLong,
       deltaAbs: deltaItems,
       deltaPercent: deltaItemsPct,
       deltaFormatted: format7dDelta(deltaItems, deltaItemsPct, '', avg7dItems),
@@ -929,7 +931,7 @@ export function processLiveOpsData(
       rawValue: Math.round(activeRevenue),
       prevValue: `TK ${avg7dRevenue.toLocaleString()}`, // strictly integer
       rawPrevValue: avg7dRevenue,
-      prevDayName: '7-Day Avg',
+      prevDayName: baselineLabelLong,
       deltaAbs: deltaRev,
       deltaPercent: deltaRevPct,
       deltaFormatted: format7dDelta(deltaRev, deltaRevPct, 'TK ', avg7dRevenue),
@@ -946,7 +948,7 @@ export function processLiveOpsData(
       rawValue: activeOrdersCount,
       prevValue: avg7dOrders, // strictly integer
       rawPrevValue: avg7dOrders,
-      prevDayName: '7-Day Avg',
+      prevDayName: baselineLabelLong,
       deltaAbs: deltaOrders,
       deltaPercent: deltaOrdersPct,
       deltaFormatted: format7dDelta(deltaOrders, deltaOrdersPct, '', avg7dOrders),
@@ -959,7 +961,7 @@ export function processLiveOpsData(
       rawValue: activeBasket,
       prevValue: `TK ${avg7dAov.toLocaleString()}`, // strictly integer
       rawPrevValue: avg7dAov,
-      prevDayName: '7-Day Avg',
+      prevDayName: baselineLabelLong,
       deltaAbs: deltaBasket,
       deltaPercent: deltaBasketPct,
       deltaFormatted: format7dDelta(deltaBasket, deltaBasketPct, 'TK ', avg7dAov),

@@ -3,6 +3,7 @@
 import { getDhakaTodayIso } from '@/lib/timezone';
 
 import React, { useState, useMemo, useEffect, useCallback, useRef } from 'react';
+import { toPng } from 'html-to-image';
 import {
   Sparkles,
   Info,
@@ -110,6 +111,61 @@ export function LiveOpsTab({
   // Bar Chart Size & Height Adjuster State
   const [barChartSize, setBarChartSize] = useState<BarChartSizeMode>('AUTO');
   const [barChartCustomHeight, setBarChartCustomHeight] = useState<number | null>(null);
+  const snapshotRef = useRef<HTMLDivElement>(null);
+  const [isCapturingSnapshot, setIsCapturingSnapshot] = useState(false);
+  const [snapshotCaptured, setSnapshotCaptured] = useState(false);
+
+  const handleCaptureSnapshot = useCallback(async () => {
+    if (!snapshotRef.current || isCapturingSnapshot) return;
+    setIsCapturingSnapshot(true);
+    try {
+      const el = snapshotRef.current;
+      const isDark = document.documentElement.classList.contains('dark');
+      const bgColor = isDark ? '#000000' : '#ffffff';
+      const pad = 24;
+      const dataUrl = await toPng(el, {
+        pixelRatio: 2,
+        backgroundColor: bgColor,
+        width: el.offsetWidth + pad * 2,
+        height: el.offsetHeight + pad * 2,
+        style: {
+          padding: `${pad}px`,
+          margin: '0',
+          backgroundColor: bgColor,
+          boxSizing: 'border-box',
+        },
+        filter: (node) => {
+          if (node instanceof HTMLElement && node.dataset?.snapshotExclude === 'true') {
+            return false;
+          }
+          return true;
+        },
+      });
+
+      // Copy PNG to clipboard if supported
+      if (typeof navigator !== 'undefined' && navigator.clipboard && typeof ClipboardItem !== 'undefined') {
+        try {
+          const res = await fetch(dataUrl);
+          const blob = await res.blob();
+          await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
+        } catch (clipErr) {
+          console.warn('Clipboard image copy unavailable:', clipErr);
+        }
+      }
+
+      const link = document.createElement('a');
+      const dateStr = new Date().toISOString().slice(0, 10);
+      link.download = `DEEN_LiveOps_Snapshot_${dateStr}.png`;
+      link.href = dataUrl;
+      link.click();
+      setSnapshotCaptured(true);
+      setTimeout(() => setSnapshotCaptured(false), 2500);
+    } catch (err) {
+      console.error('Failed to capture LiveOps snapshot:', err);
+    } finally {
+      setIsCapturingSnapshot(false);
+    }
+  }, [isCapturingSnapshot]);
 
   useEffect(() => {
     try {
@@ -1505,6 +1561,8 @@ export function LiveOpsTab({
         </div>
       </div>
 
+      {/* ── 5 Operational KPI Cards + Performance Outlook Snapshot Region ── */}
+      <div ref={snapshotRef} className="space-y-4 sm:space-y-6">
       {/* ── 5 Operational KPI Cards (Top Row: Pixel-Matched to DEEN-OPS Screenshot) ── */}
       <div className="grid grid-cols-2 lg:grid-cols-5 gap-2.5 sm:gap-3.5 pb-1">
         {/* Card 1: SHIPPED ITEMS - TODAY */}
@@ -1802,7 +1860,7 @@ export function LiveOpsTab({
 
             <div className="mt-1.5 min-w-0">
               <span className="inline-block text-[11px] font-bold px-2 py-0.5 rounded-full border bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-400 border-emerald-200/80 dark:border-emerald-800/80 truncate max-w-full">
-                {report.customerMix.deltaNew >= 0 ? '▲ +' : '▼ '}{report.customerMix.deltaNew} New vs 7D Avg ({report.customerMix.prevNew}N / {report.customerMix.prevRet}R)
+                {report.customerMix.deltaNew >= 0 ? '▲ +' : '▼ '}{report.customerMix.deltaNew} New vs {report.shippedItems.prevDayName.replace('-Day Avg', 'D Avg')} ({report.customerMix.prevNew}N / {report.customerMix.prevRet}R)
               </span>
             </div>
           </div>
@@ -1842,7 +1900,11 @@ export function LiveOpsTab({
         onSetSizeMode={handleSetSizeMode}
         onAdjustHeight={handleAdjustHeight}
         onOpenVolumeModal={() => setIsVolumeModalOpen(true)}
+        onCaptureSnapshot={handleCaptureSnapshot}
+        isCapturingSnapshot={isCapturingSnapshot}
+        snapshotCaptured={snapshotCaptured}
       />
+      </div>
 
       {/* ── Fullscreen Modal for Sales Volume by Category ── */}
       <LiveOpsVolumeModal

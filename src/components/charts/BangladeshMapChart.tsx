@@ -7,7 +7,8 @@ import {
   Coins,
   AlertTriangle,
   Compass,
-  RotateCcw
+  RotateCcw,
+  X
 } from 'lucide-react';
 
 export type MapMetricType = 'orders' | 'revenue' | 'returnRate';
@@ -348,9 +349,10 @@ export function BangladeshMapChart({
                   <button
                     type="button"
                     onClick={() => setSelectedDivisionId(null)}
-                    className="text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 p-1 text-xs font-bold"
+                    aria-label="Clear selected division"
+                    className="text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 p-1 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
                   >
-                    ✕
+                    <X className="w-3.5 h-3.5" />
                   </button>
                 </div>
 

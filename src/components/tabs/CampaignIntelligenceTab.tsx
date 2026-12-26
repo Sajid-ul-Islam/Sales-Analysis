@@ -28,6 +28,7 @@ import {
   X,
 } from 'lucide-react';
 import { ReconciledOrderRow, SummaryMetrics } from '@/types';
+import { ConfirmDialog } from '@/components/common';
 import { DateScope, CustomDateRange, DateScopeCounts } from '@/lib/dateFilter';
 import { MarketingAnalyticsTab } from './MarketingAnalyticsTab';
 import {
@@ -178,6 +179,16 @@ export function CampaignIntelligenceTab({
   const [simAov, setSimAov] = useState<number>(3100);
   const [simMargin, setSimMargin] = useState<number>(55);
   const [simDiscount, setSimDiscount] = useState<number>(180);
+
+  const [confirmState, setConfirmState] = useState<{
+    isOpen: boolean;
+    title: string;
+    description: string;
+    confirmLabel: string;
+    variant: 'danger' | 'warning' | 'info';
+    infoOnly?: boolean;
+    onConfirm: () => void;
+  } | null>(null);
   const [simSubsidy, setSimSubsidy] = useState<number>(75);
   const [simRetention, setSimRetention] = useState<number>(84);
 
@@ -281,22 +292,40 @@ export function CampaignIntelligenceTab({
   };
 
   const handleDeleteCampaign = (id: string) => {
-    if (confirm('Are you sure you want to delete this campaign?')) {
-      const updated = deleteStoredCampaign(id);
-      setCampaigns(updated);
-      if (selectedCampaignId === id && updated.length > 0) {
-        setSelectedCampaignId(updated[0].id);
-      }
-    }
+    const target = campaigns.find((c) => c.id === id);
+    const label = target?.name ? `"${target.name}"` : 'this campaign';
+    setConfirmState({
+      isOpen: true,
+      title: `Delete ${label}?`,
+      description: 'This permanently removes the campaign configuration and budget targets from your local workspace.',
+      confirmLabel: 'Delete campaign',
+      variant: 'danger',
+      onConfirm: () => {
+        const updated = deleteStoredCampaign(id);
+        setCampaigns(updated);
+        if (selectedCampaignId === id && updated.length > 0) {
+          setSelectedCampaignId(updated[0].id);
+        }
+        setConfirmState(null);
+      },
+    });
   };
 
   const handleResetDefaults = () => {
-    if (confirm('Reset all campaigns and thresholds to default Winter 2026-2027 configurations?')) {
-      const defs = resetCampaignsToDefault();
-      setCampaigns(defs);
-      setSelectedCampaignId(defs[0].id);
-      setThresholdTiers(DEFAULT_SPENDING_THRESHOLDS);
-    }
+    setConfirmState({
+      isOpen: true,
+      title: 'Reset all campaigns to defaults?',
+      description: 'This will overwrite your custom campaigns and spending thresholds with the default Winter 2026-2027 configurations.',
+      confirmLabel: 'Reset campaigns',
+      variant: 'warning',
+      onConfirm: () => {
+        const defs = resetCampaignsToDefault();
+        setCampaigns(defs);
+        setSelectedCampaignId(defs[0].id);
+        setThresholdTiers(DEFAULT_SPENDING_THRESHOLDS);
+        setConfirmState(null);
+      },
+    });
   };
 
   const copyToClipboard = (text: string, id: string) => {
@@ -1364,8 +1393,19 @@ export function CampaignIntelligenceTab({
 
               <div className="flex items-center gap-2">
                 <button
-                  onClick={() => alert('Offline Ad Report Import: Drag & drop your Meta/Google Ads CSV export here to update manual spend figures.')}
-                  className="px-3 py-1.5 rounded-lg bg-slate-50 dark:bg-deepBlack-elevated hover:bg-slate-100 dark:hover:bg-deepBlack-hover text-xs font-medium text-slate-900 dark:text-white border border-slate-200 dark:border-deepBlack-border transition-colors flex items-center gap-1.5"
+                  type="button"
+                  onClick={() =>
+                    setConfirmState({
+                      isOpen: true,
+                      title: 'Import Offline Ad Report',
+                      description: 'Drag and drop your Meta or Google Ads CSV export into the Campaign Analytics dropzone to update manual spend figures.',
+                      confirmLabel: 'Got it',
+                      variant: 'info',
+                      infoOnly: true,
+                      onConfirm: () => setConfirmState(null),
+                    })
+                  }
+                  className="px-3 py-1.5 rounded-lg bg-slate-50 dark:bg-deepBlack-elevated hover:bg-slate-100 dark:hover:bg-deepBlack-hover text-xs font-medium text-slate-900 dark:text-white border border-slate-200 dark:border-deepBlack-border transition-colors flex items-center gap-1.5 cursor-pointer"
                 >
                   <FileSpreadsheet className="w-3.5 h-3.5 text-primary" />
                   Import Ads CSV
@@ -1657,6 +1697,19 @@ export function CampaignIntelligenceTab({
             </form>
           </div>
         </div>
+      )}
+
+      {confirmState && (
+        <ConfirmDialog
+          isOpen={confirmState.isOpen}
+          title={confirmState.title}
+          description={confirmState.description}
+          confirmLabel={confirmState.confirmLabel}
+          variant={confirmState.variant}
+          infoOnly={confirmState.infoOnly}
+          onConfirm={confirmState.onConfirm}
+          onCancel={() => setConfirmState(null)}
+        />
       )}
     </div>
   );

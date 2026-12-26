@@ -297,7 +297,7 @@ export function OrderDetailModal({
                                   e.target.value as 'Delivered' | 'Returned' | 'Exchange' | 'Dispute'
                                 )
                               }
-                              className="text-[11px] font-bold bg-white dark:bg-deepBlack-hover border border-slate-300 dark:border-deepBlack-border rounded-lg px-2 py-1 text-slate-700 dark:text-slate-200 hover:border-primary dark:hover:border-primary focus:outline-none focus:border-primary cursor-pointer"
+                              className="text-[11px] font-bold bg-white dark:bg-deepBlack-hover border border-slate-300 dark:border-deepBlack-border rounded-lg px-2 py-1 text-slate-700 dark:text-slate-200 hover:border-primary dark:hover:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus:border-primary cursor-pointer"
                             >
                               <option value="Delivered">Delivered</option>
                               <option value="Returned">Returned</option>

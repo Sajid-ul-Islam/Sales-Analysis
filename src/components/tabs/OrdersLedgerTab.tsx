@@ -375,7 +375,7 @@ export function OrdersLedgerTab({ orders, initialStatusFilter, initialTerritoryF
                 setSearchTerm(e.target.value);
                 setCurrentPage(1);
               }}
-              className="w-full bg-slate-50 dark:bg-deepBlack-sidebar border border-slate-200 dark:border-deepBlack-border rounded-xl pl-10 pr-4 py-2 text-xs text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-primary focus:bg-white dark:focus:bg-deepBlack-canvas transition-colors"
+              className="w-full bg-slate-50 dark:bg-deepBlack-sidebar border border-slate-200 dark:border-deepBlack-border rounded-xl pl-10 pr-4 py-2 text-xs text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus:border-primary focus:bg-white dark:focus:bg-deepBlack-canvas transition-colors"
             />
           </div>
 
@@ -408,7 +408,7 @@ export function OrdersLedgerTab({ orders, initialStatusFilter, initialTerritoryF
                 setStatusFilter(e.target.value);
                 setCurrentPage(1);
               }}
-              className="bg-slate-50 dark:bg-deepBlack-sidebar border border-slate-200 dark:border-deepBlack-border rounded-xl px-3 py-2 text-xs text-slate-700 dark:text-slate-200 focus:outline-none focus:border-primary focus:bg-white dark:focus:bg-deepBlack-canvas"
+              className="bg-slate-50 dark:bg-deepBlack-sidebar border border-slate-200 dark:border-deepBlack-border rounded-xl px-3 py-2 text-xs text-slate-700 dark:text-slate-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus:border-primary focus:bg-white dark:focus:bg-deepBlack-canvas"
             >
               <option value="ALL">All Statuses</option>
               <option value="DELIVERED">Delivered Only</option>
@@ -457,7 +457,7 @@ export function OrdersLedgerTab({ orders, initialStatusFilter, initialTerritoryF
                 setBranchFilter(e.target.value);
                 setCurrentPage(1);
               }}
-              className="bg-slate-50 dark:bg-deepBlack-sidebar border border-slate-200 dark:border-deepBlack-border rounded-xl px-3 py-2 text-xs text-slate-700 dark:text-slate-200 focus:outline-none focus:border-primary focus:bg-white dark:focus:bg-deepBlack-canvas"
+              className="bg-slate-50 dark:bg-deepBlack-sidebar border border-slate-200 dark:border-deepBlack-border rounded-xl px-3 py-2 text-xs text-slate-700 dark:text-slate-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus:border-primary focus:bg-white dark:focus:bg-deepBlack-canvas"
             >
               <option value="ALL">All Outlets / Branches</option>
               <option value="Online Store (Central Warehouse)">Online Store (Central Warehouse)</option>
@@ -473,7 +473,7 @@ export function OrdersLedgerTab({ orders, initialStatusFilter, initialTerritoryF
                 setTerritoryFilter(e.target.value);
                 setCurrentPage(1);
               }}
-              className="bg-slate-50 dark:bg-deepBlack-sidebar border border-slate-200 dark:border-deepBlack-border rounded-xl px-3 py-2 text-xs text-slate-700 dark:text-slate-200 focus:outline-none focus:border-primary focus:bg-white dark:focus:bg-deepBlack-canvas"
+              className="bg-slate-50 dark:bg-deepBlack-sidebar border border-slate-200 dark:border-deepBlack-border rounded-xl px-3 py-2 text-xs text-slate-700 dark:text-slate-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus:border-primary focus:bg-white dark:focus:bg-deepBlack-canvas"
             >
               <option value="ALL">All Territories</option>
               <option value="Inside Dhaka">Inside Dhaka</option>
@@ -487,7 +487,7 @@ export function OrdersLedgerTab({ orders, initialStatusFilter, initialTerritoryF
                   setAiTagFilter(e.target.value);
                   setCurrentPage(1);
                 }}
-                className="bg-orange-50/70 dark:bg-orange-950/40 border border-orange-200 dark:border-orange-800/40 rounded-xl px-3 py-2 text-xs font-bold text-primary focus:outline-none focus:border-primary"
+                className="bg-orange-50/70 dark:bg-orange-950/40 border border-orange-200 dark:border-orange-800/40 rounded-xl px-3 py-2 text-xs font-bold text-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus:border-primary"
               >
                 <option value="ALL">All AI Tags ({orders.filter((o) => Boolean(o.aiAuditTag)).length})</option>
                 {availableAiTags.map((tag, tIdx) => (
@@ -509,7 +509,7 @@ export function OrdersLedgerTab({ orders, initialStatusFilter, initialTerritoryF
               setPageSize(Number(e.target.value));
               setCurrentPage(1);
             }}
-            className="bg-slate-50 dark:bg-deepBlack-sidebar border border-slate-200 dark:border-deepBlack-border rounded-xl px-2.5 py-1.5 text-xs text-slate-700 dark:text-slate-200 focus:outline-none focus:border-primary focus:bg-white dark:focus:bg-deepBlack-canvas"
+            className="bg-slate-50 dark:bg-deepBlack-sidebar border border-slate-200 dark:border-deepBlack-border rounded-xl px-2.5 py-1.5 text-xs text-slate-700 dark:text-slate-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus:border-primary focus:bg-white dark:focus:bg-deepBlack-canvas"
           >
             <option value="25">25 / page</option>
             <option value="50">50 / page</option>

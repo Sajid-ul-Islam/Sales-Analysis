@@ -193,7 +193,7 @@ export function SkuHistoryModal({
               aria-label="Search SKU orders by order ID, customer name, or phone"
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full bg-slate-50 dark:bg-deepBlack-sidebar border border-slate-200 dark:border-deepBlack-border rounded-xl pl-8 pr-8 py-2 text-xs text-slate-800 dark:text-white placeholder-slate-500 dark:placeholder-slate-400 focus:outline-none focus:border-primary dark:focus:border-primary focus:bg-white dark:focus:bg-deepBlack-sidebar"
+              className="w-full bg-slate-50 dark:bg-deepBlack-sidebar border border-slate-200 dark:border-deepBlack-border rounded-xl pl-8 pr-8 py-2 text-xs text-slate-800 dark:text-white placeholder-slate-500 dark:placeholder-slate-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus:border-primary dark:focus:border-primary focus:bg-white dark:focus:bg-deepBlack-sidebar"
             />
             {searchTerm && (
               <button

@@ -12,6 +12,7 @@ import {
 import { useAuth } from '@/context/AuthContext';
 import { CloudSyncBar } from '@/components/CloudSyncBar';
 import { WebhookHubSection } from '@/components/settings/WebhookHubSection';
+import { ConfirmDialog } from '@/components/common';
 import {
   BackgroundPreset,
   CustomThemeSettings,
@@ -147,13 +148,30 @@ export function SettingsTab({
     }
   };
 
-  const handleSignOut = async () => {
-    if (confirm('Are you sure you want to sign out from DEEN Terminal?')) {
-      await logout();
-      if (typeof window !== 'undefined') {
-        window.location.href = '/login';
-      }
-    }
+  const [settingsConfirm, setSettingsConfirm] = useState<{
+    isOpen: boolean;
+    title: string;
+    description: string;
+    confirmLabel: string;
+    variant: 'danger' | 'warning' | 'info';
+    onConfirm: () => void;
+  } | null>(null);
+
+  const handleSignOut = () => {
+    setSettingsConfirm({
+      isOpen: true,
+      title: 'Sign out of DEEN Terminal?',
+      description: 'Your active session will end and you will be returned to the login screen. Saved settings and cached datasets remain intact.',
+      confirmLabel: 'Sign out',
+      variant: 'warning',
+      onConfirm: async () => {
+        setSettingsConfirm(null);
+        await logout();
+        if (typeof window !== 'undefined') {
+          window.location.href = '/login';
+        }
+      },
+    });
   };
 
   // Theme state
@@ -769,12 +787,20 @@ export function SettingsTab({
 
   // Clear local storage overrides
   const handleClearLocalOverrides = () => {
-    if (confirm('Are you sure you want to clear all locally cached order overrides and return tags?')) {
-      localStorage.removeItem('deen_order_overrides');
-      logAuditAction('Overrides Purged', 'Cleared manual order status modifications.');
-      showToast('Local order overrides cleared.');
-      if (onRefreshReconciliation) onRefreshReconciliation();
-    }
+    setSettingsConfirm({
+      isOpen: true,
+      title: 'Clear all local order overrides?',
+      description: 'This permanently removes all manual order status modifications and return tags stored in this browser.',
+      confirmLabel: 'Clear overrides',
+      variant: 'danger',
+      onConfirm: () => {
+        localStorage.removeItem('deen_order_overrides');
+        logAuditAction('Overrides Purged', 'Cleared manual order status modifications.');
+        showToast('Local order overrides cleared.');
+        setSettingsConfirm(null);
+        if (onRefreshReconciliation) onRefreshReconciliation();
+      },
+    });
   };
 
   return (
@@ -992,6 +1018,18 @@ export function SettingsTab({
           showToast(`BYOK API key configured: ${cfg.provider.toUpperCase()} (${cfg.model})`);
         }}
       />
+
+      {settingsConfirm && (
+        <ConfirmDialog
+          isOpen={settingsConfirm.isOpen}
+          title={settingsConfirm.title}
+          description={settingsConfirm.description}
+          confirmLabel={settingsConfirm.confirmLabel}
+          variant={settingsConfirm.variant}
+          onConfirm={settingsConfirm.onConfirm}
+          onCancel={() => setSettingsConfirm(null)}
+        />
+      )}
     </div>
   );
 }

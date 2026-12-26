@@ -30,6 +30,11 @@ import {
   CheckCircle2,
   Database,
   Terminal,
+  BarChart3,
+  Truck,
+  Package,
+  TrendingUp,
+  Zap,
 } from 'lucide-react';
 import { loadBYOKConfig, BYOKConfig } from '@/lib/byok';
 import { BYOKModal } from '@/components/ai/BYOKModal';
@@ -464,28 +469,32 @@ export function CopilotDrawer({
               onClick={() => handleSendQuery("What are today's sales, revenue, and shipped order numbers?")}
               className="text-[11px] font-medium bg-emerald-50/80 dark:bg-emerald-950/40 hover:bg-emerald-100 dark:hover:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 px-2.5 py-1 rounded-full border border-emerald-200 dark:border-emerald-800/60 shrink-0 shadow-2xs transition-colors flex items-center gap-1 active:scale-95 cursor-pointer"
             >
-              <span>📊 Today&apos;s Sales</span>
+              <BarChart3 className="w-3 h-3 shrink-0" />
+              <span>Today&apos;s Sales</span>
             </button>
             <button
               type="button"
               onClick={() => handleSendQuery("What is the real-time courier delivery status and discrepancy report?")}
               className="text-[11px] font-medium bg-cyan-50/80 dark:bg-cyan-950/40 hover:bg-cyan-100 dark:hover:bg-cyan-900/40 text-cyan-700 dark:text-cyan-300 px-2.5 py-1 rounded-full border border-cyan-200 dark:border-cyan-800/60 shrink-0 shadow-2xs transition-colors flex items-center gap-1 active:scale-95 cursor-pointer"
             >
-              <span>🚚 Courier Telemetry</span>
+              <Truck className="w-3 h-3 shrink-0" />
+              <span>Courier Telemetry</span>
             </button>
             <button
               type="button"
               onClick={() => handleSendQuery("How many orders are in the queue and what is the processing status?")}
               className="text-[11px] font-medium bg-amber-50/80 dark:bg-amber-950/40 hover:bg-amber-100 dark:hover:bg-amber-900/40 text-amber-700 dark:text-amber-300 px-2.5 py-1 rounded-full border border-amber-200 dark:border-amber-800/60 shrink-0 shadow-2xs transition-colors flex items-center gap-1 active:scale-95 cursor-pointer"
             >
-              <span>📦 Queue Status</span>
+              <Package className="w-3 h-3 shrink-0" />
+              <span>Queue Status</span>
             </button>
             <button
               type="button"
               onClick={() => handleSendQuery("Compare today's sales and dispatch performance with the 7-day baseline")}
               className="text-[11px] font-medium bg-purple-50/80 dark:bg-purple-950/40 hover:bg-purple-100 dark:hover:bg-purple-900/40 text-purple-700 dark:text-purple-300 px-2.5 py-1 rounded-full border border-purple-200 dark:border-purple-800/60 shrink-0 shadow-2xs transition-colors flex items-center gap-1 active:scale-95 cursor-pointer"
             >
-              <span>📈 7-Day Baseline</span>
+              <TrendingUp className="w-3 h-3 shrink-0" />
+              <span>7-Day Baseline</span>
             </button>
 
             <span className="text-[11px] uppercase font-bold text-primary-dark dark:text-orange-400 shrink-0 pl-1 border-l border-slate-200 dark:border-slate-800">
@@ -496,21 +505,24 @@ export function CopilotDrawer({
               onClick={() => handleSendQuery("Tag all orders with courier variance > 100 as 'Pathao Discrepancy'")}
               className="text-[11px] font-medium bg-orange-50/80 dark:bg-orange-950/40 hover:bg-orange-100 dark:hover:bg-orange-900/40 text-primary-dark dark:text-orange-300 px-2.5 py-1 rounded-full border border-orange-200 dark:border-orange-800/60 shrink-0 shadow-2xs transition-colors flex items-center gap-1 active:scale-95 cursor-pointer"
             >
-              <span>🏷️ Tag Pathao Discrepancies</span>
+              <Tag className="w-3 h-3 shrink-0" />
+              <span>Tag Pathao Discrepancies</span>
             </button>
             <button
               type="button"
               onClick={() => handleSendQuery("Tag high-risk return orders as 'Hold for Advance'")}
               className="text-[11px] font-medium bg-rose-50/80 dark:bg-rose-950/40 hover:bg-rose-100 dark:hover:bg-rose-900/40 text-rose-700 dark:text-rose-300 px-2.5 py-1 rounded-full border border-rose-200 dark:border-rose-800/60 shrink-0 shadow-2xs transition-colors flex items-center gap-1 active:scale-95 cursor-pointer"
             >
-              <span>🏷️ Tag High-Risk RTOs</span>
+              <Tag className="w-3 h-3 shrink-0" />
+              <span>Tag High-Risk RTOs</span>
             </button>
             <button
               type="button"
               onClick={() => handleSendQuery("Tag all Outside Dhaka returned orders as 'Outside Logistics Review'")}
               className="text-[11px] font-medium bg-amber-50/80 dark:bg-amber-950/40 hover:bg-amber-100 dark:hover:bg-amber-900/40 text-amber-700 dark:text-amber-300 px-2.5 py-1 rounded-full border border-amber-200 dark:border-amber-800/60 shrink-0 shadow-2xs transition-colors flex items-center gap-1 active:scale-95 cursor-pointer"
             >
-              <span>🏷️ Tag Outside Returns</span>
+              <Tag className="w-3 h-3 shrink-0" />
+              <span>Tag Outside Returns</span>
             </button>
 
             <span className="text-[11px] uppercase font-bold text-cyan-600 dark:text-cyan-400 shrink-0 pl-1 border-l border-slate-200 dark:border-slate-800">
@@ -521,28 +533,32 @@ export function CopilotDrawer({
               onClick={() => handleSendQuery("SELECT sku, itemName, SUM(quantity) AS unitsSold, SUM(totalPrice) AS totalRevenue FROM orders WHERE isReturn = 0 GROUP BY sku, itemName ORDER BY unitsSold DESC LIMIT 5")}
               className="text-[11px] font-medium bg-cyan-50/80 dark:bg-cyan-950/40 hover:bg-cyan-100 dark:hover:bg-cyan-900/40 text-cyan-700 dark:text-cyan-300 px-2.5 py-1 rounded-full border border-cyan-200 dark:border-cyan-800/60 shrink-0 shadow-2xs transition-colors flex items-center gap-1 active:scale-95 cursor-pointer font-mono"
             >
-              <span>⚡ Top Sellers (SQL)</span>
+              <Zap className="w-3 h-3 shrink-0" />
+              <span>Top Sellers (SQL)</span>
             </button>
             <button
               type="button"
               onClick={() => handleSendQuery("SELECT sku, itemName, SUM(quantity) AS returnedUnits, SUM(returnedValue) AS totalLoss FROM orders WHERE isReturn = 1 GROUP BY sku, itemName ORDER BY totalLoss DESC LIMIT 5")}
               className="text-[11px] font-medium bg-cyan-50/80 dark:bg-cyan-950/40 hover:bg-cyan-100 dark:hover:bg-cyan-900/40 text-cyan-700 dark:text-cyan-300 px-2.5 py-1 rounded-full border border-cyan-200 dark:border-cyan-800/60 shrink-0 shadow-2xs transition-colors flex items-center gap-1 active:scale-95 cursor-pointer font-mono"
             >
-              <span>⚡ Top Returns (SQL)</span>
+              <Zap className="w-3 h-3 shrink-0" />
+              <span>Top Returns (SQL)</span>
             </button>
             <button
               type="button"
               onClick={() => handleSendQuery("SELECT sipInventory, COUNT(*) AS dispatches, SUM(totalPrice) AS totalSales, SUM(isReturn) AS returns FROM orders GROUP BY sipInventory ORDER BY dispatches DESC")}
               className="text-[11px] font-medium bg-cyan-50/80 dark:bg-cyan-950/40 hover:bg-cyan-100 dark:hover:bg-cyan-900/40 text-cyan-700 dark:text-cyan-300 px-2.5 py-1 rounded-full border border-cyan-200 dark:border-cyan-800/60 shrink-0 shadow-2xs transition-colors flex items-center gap-1 active:scale-95 cursor-pointer font-mono"
             >
-              <span>⚡ SIP Inventory (SQL)</span>
+              <Zap className="w-3 h-3 shrink-0" />
+              <span>SIP Inventory (SQL)</span>
             </button>
             <button
               type="button"
               onClick={() => handleSendQuery("SELECT districtArea, COUNT(*) AS ordersCount, SUM(totalPrice) AS revenue, SUM(isReturn) AS returns FROM orders GROUP BY districtArea")}
               className="text-[11px] font-medium bg-cyan-50/80 dark:bg-cyan-950/40 hover:bg-cyan-100 dark:hover:bg-cyan-900/40 text-cyan-700 dark:text-cyan-300 px-2.5 py-1 rounded-full border border-cyan-200 dark:border-cyan-800/60 shrink-0 shadow-2xs transition-colors flex items-center gap-1 active:scale-95 cursor-pointer font-mono"
             >
-              <span>⚡ Territory (SQL)</span>
+              <Zap className="w-3 h-3 shrink-0" />
+              <span>Territory (SQL)</span>
             </button>
           </div>
 

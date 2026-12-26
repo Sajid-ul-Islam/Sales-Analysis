@@ -2,7 +2,7 @@
 
 import React from 'react';
 import dynamic from 'next/dynamic';
-import { CheckCircle2, Calendar, RotateCcw, Scale } from 'lucide-react';
+import { CheckCircle2, Calendar, RotateCcw, Scale, X } from 'lucide-react';
 import { Sidebar } from '@/components/Sidebar';
 import { Header } from '@/components/Header';
 import { DraggableAssistantButton } from '@/components/DraggableAssistantButton';
@@ -10,6 +10,7 @@ import { MobileBottomNav } from '@/components/MobileBottomNav';
 import { OfflineBanner } from '@/components/common/OfflineBanner';
 import { LoadingProgress } from '@/components/common/LoadingProgress';
 import { EmptyState } from '@/components/common/EmptyState';
+import { ErrorCard } from '@/components/common/ErrorCard';
 import { useDashboardData } from '@/context/DashboardDataContext';
 import { useDashboardUI } from '@/context/DashboardUIContext';
 import { DEEN_COOKIE_KEYS, getCookie, setCookie } from '@/lib/cookieManager';
@@ -252,9 +253,19 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
                 className="text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white text-xs font-bold ml-1 shrink-0 min-w-[32px] min-h-[32px] inline-flex items-center justify-center rounded-lg hover:bg-slate-100 dark:hover:bg-white/10 active:scale-95 transition-all cursor-pointer"
                 title="Dismiss message"
               >
-                ✕
+                <X className="w-3.5 h-3.5" />
               </button>
             </div>
+          )}
+
+          {/* Structured Error Recovery Card when an error message is active */}
+          {statusMessage && /(error|failed|unable|denied|invalid)/i.test(statusMessage) && (
+            <ErrorCard
+              title="Data Load or Sync Issue"
+              message={statusMessage}
+              onRetry={() => setStatusMessage(null)}
+              onFallbackBaseline={handleResetBaseline}
+            />
           )}
 
           {/* Data Provenance & Temporal Scope Transparency Banner */}
@@ -323,7 +334,7 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
             <div className="py-12">
               <LoadingProgress
                 isLoading={initialLoading}
-                message="Initializing Next.js Knapsack DP Engine & Parsing Data..."
+                message="Loading orders and reconciling settlements..."
               />
             </div>
           )}

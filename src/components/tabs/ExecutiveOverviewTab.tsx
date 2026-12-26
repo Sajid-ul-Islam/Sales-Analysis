@@ -400,7 +400,7 @@ export function ExecutiveOverviewTab({
                       setCurrentPage(1);
                     }}
                     placeholder="Search master SKU or product name..."
-                    className="w-full pl-8 pr-3 py-1.5 bg-white dark:bg-deepBlack-card text-xs border border-slate-200 dark:border-deepBlack-border rounded-lg placeholder-slate-400 focus:outline-none focus:border-primary text-slate-800 dark:text-white"
+                    className="w-full pl-8 pr-3 py-1.5 bg-white dark:bg-deepBlack-card text-xs border border-slate-200 dark:border-deepBlack-border rounded-lg placeholder-slate-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus:border-primary text-slate-800 dark:text-white"
                   />
                 </div>
 
@@ -413,7 +413,7 @@ export function ExecutiveOverviewTab({
                         setSelectedCategoryFilter(e.target.value);
                         setCurrentPage(1);
                       }}
-                      className="text-xs bg-white dark:bg-deepBlack-card border border-slate-200 dark:border-deepBlack-border rounded-lg px-2.5 py-1.5 text-slate-700 dark:text-slate-200 font-semibold focus:outline-none focus:border-primary"
+                      className="text-xs bg-white dark:bg-deepBlack-card border border-slate-200 dark:border-deepBlack-border rounded-lg px-2.5 py-1.5 text-slate-700 dark:text-slate-200 font-semibold focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus:border-primary"
                     >
                       <option value="ALL">All Categories ({masterSkuItems.length} Master SKUs)</option>
                       {categories.map((c) => (
@@ -433,7 +433,7 @@ export function ExecutiveOverviewTab({
                         setPageSize(Number(e.target.value));
                         setCurrentPage(1);
                       }}
-                      className="text-xs bg-white dark:bg-deepBlack-card border border-slate-200 dark:border-deepBlack-border rounded-lg px-2 py-1.5 text-slate-700 dark:text-slate-200 font-semibold focus:outline-none focus:border-primary"
+                      className="text-xs bg-white dark:bg-deepBlack-card border border-slate-200 dark:border-deepBlack-border rounded-lg px-2 py-1.5 text-slate-700 dark:text-slate-200 font-semibold focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus:border-primary"
                     >
                       <option value="15">15</option>
                       <option value="20">20</option>

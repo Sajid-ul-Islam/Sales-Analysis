@@ -536,7 +536,7 @@ export function SkuPerformanceTab({ skuList, allOrderItems = [], onSelectOrder }
                 placeholder="Search SKU code (101-0100), product name, wash, fit..."
                 value={searchTerm}
                 onChange={(e) => { setSearchTerm(e.target.value); setCurrentPage(1); }}
-                className="w-full bg-slate-50 dark:bg-deepBlack-sidebar border border-slate-200 dark:border-deepBlack-border rounded-lg pl-8 pr-3.5 py-1.5 text-xs text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-primary focus:bg-white dark:focus:bg-deepBlack-canvas transition-colors"
+                className="w-full bg-slate-50 dark:bg-deepBlack-sidebar border border-slate-200 dark:border-deepBlack-border rounded-lg pl-8 pr-3.5 py-1.5 text-xs text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus:border-primary focus:bg-white dark:focus:bg-deepBlack-canvas transition-colors"
               />
             </div>
 
@@ -556,7 +556,7 @@ export function SkuPerformanceTab({ skuList, allOrderItems = [], onSelectOrder }
             <select aria-label="Sort SKU performance by metric"
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value as 'returnRate' | 'deliveredRevenue' | 'returnedQty' | 'totalLoss' | 'grossQty')}
-              className="bg-slate-50 dark:bg-deepBlack-sidebar border border-slate-200 dark:border-deepBlack-border rounded-lg px-2.5 py-1.5 text-xs text-slate-700 dark:text-slate-200 font-medium focus:outline-none focus:border-primary focus:bg-white dark:focus:bg-deepBlack-canvas"
+              className="bg-slate-50 dark:bg-deepBlack-sidebar border border-slate-200 dark:border-deepBlack-border rounded-lg px-2.5 py-1.5 text-xs text-slate-700 dark:text-slate-200 font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus:border-primary focus:bg-white dark:focus:bg-deepBlack-canvas"
             >
               <option value="returnedQty">Highest Returned Units</option>
               <option value="returnRate">Highest Return Rate %</option>

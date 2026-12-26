@@ -1,6 +1,7 @@
 "use client";
 
 import React from 'react';
+import { Camera, Check, Loader2 } from 'lucide-react';
 import type { LiveOpsReport } from '@/lib/liveOpsProcessor';
 import { LiveRevenueDonutChart } from '@/components/charts/LiveRevenueDonutChart';
 import { LiveVolumeBarChart, type BarChartSizeMode } from '@/components/charts/LiveVolumeBarChart';
@@ -22,6 +23,9 @@ export interface LiveOpsAnalyticsSectionProps {
   onSetSizeMode: (mode: BarChartSizeMode) => void;
   onAdjustHeight: (delta: number) => void;
   onOpenVolumeModal: () => void;
+  onCaptureSnapshot?: () => void;
+  isCapturingSnapshot?: boolean;
+  snapshotCaptured?: boolean;
 }
 
 export function LiveOpsAnalyticsSection({
@@ -41,6 +45,9 @@ export function LiveOpsAnalyticsSection({
   onSetSizeMode,
   onAdjustHeight,
   onOpenVolumeModal,
+  onCaptureSnapshot,
+  isCapturingSnapshot = false,
+  snapshotCaptured = false,
 }: LiveOpsAnalyticsSectionProps) {
   return (
     <>
@@ -71,6 +78,28 @@ export function LiveOpsAnalyticsSection({
           </div>
 
           <div className="flex items-center gap-3 select-none flex-wrap">
+            {onCaptureSnapshot && (
+              <button
+                type="button"
+                data-snapshot-exclude="true"
+                onClick={onCaptureSnapshot}
+                disabled={isCapturingSnapshot}
+                title="Copy screenshot to clipboard & download PNG"
+                aria-label="Copy screenshot to clipboard and download PNG"
+                className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-[#141414] hover:bg-slate-50 dark:hover:bg-[#1F1F1F] text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-[#2A2A2A] shadow-2xs transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 cursor-pointer disabled:opacity-60"
+              >
+                {isCapturingSnapshot ? (
+                  <Loader2 className="w-3.5 h-3.5 animate-spin text-primary" />
+                ) : snapshotCaptured ? (
+                  <Check className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+                ) : (
+                  <Camera className="w-3.5 h-3.5 text-slate-600 dark:text-slate-300" />
+                )}
+                <span className="hidden sm:inline">
+                  {isCapturingSnapshot ? 'Capturing...' : snapshotCaptured ? 'Copied & Saved' : 'Screenshot'}
+                </span>
+              </button>
+            )}
 
             {/* Show Sub-Category View Toggle with clear Active/Inactive State */}
             <div className="flex items-center gap-2 select-none">

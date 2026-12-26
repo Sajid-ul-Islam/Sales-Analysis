@@ -92,7 +92,7 @@ export function SessionRecoveryModal({
                 if (errorMsg) setErrorMsg('');
               }}
               placeholder="Enter 4-Digit Quick PIN (e.g. 1234)"
-              className="w-full px-4 py-3 rounded-xl bg-neutral-900 border border-neutral-800 focus:border-orange-500 text-center font-mono text-lg tracking-widest text-white placeholder:text-neutral-500 focus:outline-none transition-colors"
+              className="w-full px-4 py-3 rounded-xl bg-neutral-900 border border-neutral-800 focus:border-orange-500 text-center font-mono text-lg tracking-widest text-white placeholder:text-neutral-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 transition-colors"
             />
           </div>
 

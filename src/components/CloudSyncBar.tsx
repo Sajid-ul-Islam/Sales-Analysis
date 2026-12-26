@@ -692,7 +692,7 @@ export function CloudSyncBar({ onDataSynced, activeOrders, provenance, activeDat
                     setStartDate(e.target.value);
                     setActivePreset('custom');
                   }}
-                  className="w-full text-xs px-3 py-1.5 rounded-lg border border-slate-200 dark:border-deepBlack-border bg-white dark:bg-deepBlack-card text-slate-800 dark:text-slate-100 focus:outline-none focus:border-primary font-mono"
+                  className="w-full text-xs px-3 py-1.5 rounded-lg border border-slate-200 dark:border-deepBlack-border bg-white dark:bg-deepBlack-card text-slate-800 dark:text-slate-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus:border-primary font-mono"
                 />
               </div>
 
@@ -705,7 +705,7 @@ export function CloudSyncBar({ onDataSynced, activeOrders, provenance, activeDat
                     setEndDate(e.target.value);
                     setActivePreset('custom');
                   }}
-                  className="w-full text-xs px-3 py-1.5 rounded-lg border border-slate-200 dark:border-deepBlack-border bg-white dark:bg-deepBlack-card text-slate-800 dark:text-slate-100 focus:outline-none focus:border-primary font-mono"
+                  className="w-full text-xs px-3 py-1.5 rounded-lg border border-slate-200 dark:border-deepBlack-border bg-white dark:bg-deepBlack-card text-slate-800 dark:text-slate-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus:border-primary font-mono"
                 />
               </div>
 
@@ -714,7 +714,7 @@ export function CloudSyncBar({ onDataSynced, activeOrders, provenance, activeDat
                 <select aria-label="Filter order sync status"
                   value={orderStatus}
                   onChange={(e) => setOrderStatus(e.target.value)}
-                  className="w-full text-xs px-3 py-1.5 rounded-lg border border-slate-200 dark:border-deepBlack-border bg-white dark:bg-deepBlack-card text-slate-800 dark:text-slate-100 focus:outline-none focus:border-primary"
+                  className="w-full text-xs px-3 py-1.5 rounded-lg border border-slate-200 dark:border-deepBlack-border bg-white dark:bg-deepBlack-card text-slate-800 dark:text-slate-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus:border-primary"
                 >
                   <option value="any">Any Status (All Orders)</option>
                   <option value="processing">Processing (In Warehouse / Packing)</option>
