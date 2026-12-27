@@ -1,6 +1,6 @@
 import * as XLSX from 'xlsx';
 import { getItemCogsInfo } from '../woocommerceClient';
-import { autoFitSheetColumns, saveWorkbook } from './formatting';
+import { autoFitSheetColumns, saveWorkbook, formatExportDateLabel } from './formatting';
 
 export interface CategoryExportItem {
 
@@ -153,7 +153,7 @@ export function exportPerformanceReport(
 
   }
 
-  const dateStamp = new Date().toISOString().slice(0, 10);
+  const dateStamp = formatExportDateLabel();
 
   const prefix = viewMode === 'CATEGORY' ? 'DEEN_Category_Wise_Performance' : 'DEEN_Item_Wise_Performance';
 

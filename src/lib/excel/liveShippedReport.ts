@@ -10,6 +10,7 @@ import {
   getExportCustomerName,
   getExportPhoneNumber,
   saveWorkbook,
+  formatExportDateLabel,
 } from './formatting';
 
 export interface LiveShippedOrdersExportOptions {
@@ -361,7 +362,9 @@ export function exportLiveShippedOrdersExcel(
 
   const prefix = options.filenamePrefix || 'DEEN_Live_Shipped_Orders';
 
-  const finalFilename = `${prefix}_${report.referenceDate}.xlsx`;
+  const dateLabel = formatExportDateLabel(report.referenceDate);
+
+  const finalFilename = `${prefix}_${dateLabel}.xlsx`;
 
   saveWorkbook(wb, finalFilename);
 

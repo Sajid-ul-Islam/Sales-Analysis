@@ -306,6 +306,21 @@ export function getExportPhoneNumber(o: unknown): string {
 
  */
 
+/**
+ * Formats a Date or YYYY-MM-DD string into a human-readable day+month label like "27 Dec".
+ */
+export function formatExportDateLabel(dateInput?: string | Date): string {
+  const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  if (typeof dateInput === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(dateInput.trim())) {
+    const [, m, d] = dateInput.trim().split('-').map(Number);
+    if (m >= 1 && m <= 12 && d >= 1 && d <= 31) {
+      return `${d} ${MONTHS[m - 1]}`;
+    }
+  }
+  const dt = dateInput instanceof Date && !isNaN(dateInput.getTime()) ? dateInput : new Date();
+  return `${dt.getDate()} ${MONTHS[dt.getMonth()]}`;
+}
+
 export function saveWorkbook(wb: XLSX.WorkBook, filename: string) {
 
   if (typeof window === 'undefined') return;

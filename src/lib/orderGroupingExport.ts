@@ -1,6 +1,6 @@
 import * as XLSX from 'xlsx';
 import { LiveOpsReport } from './liveOpsProcessor';
-import { saveWorkbook } from './excelExport';
+import { saveWorkbook, formatExportDateLabel } from './excelExport';
 import { groupOrdersByOrderId, OrderWiseGroup } from './orderGrouping';
 
 /**
@@ -125,6 +125,7 @@ export function exportOrderWiseLedgerExcel(
 ) {
   const wb = buildOrderWiseWorkbook(groups, report, options);
   const prefix = options.filenamePrefix || 'DEEN_Live_OrderWise_Ledger';
-  const finalFilename = `${prefix}_${report.referenceDate}.xlsx`;
+  const dateLabel = formatExportDateLabel(report.referenceDate);
+  const finalFilename = `${prefix}_${dateLabel}.xlsx`;
   saveWorkbook(wb, finalFilename);
 }

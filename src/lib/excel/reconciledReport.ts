@@ -10,6 +10,7 @@ import {
   getExportCustomerName,
   getExportPhoneNumber,
   saveWorkbook,
+  formatExportDateLabel,
 } from './formatting';
 
 export function exportReconciledExcel(
@@ -578,7 +579,7 @@ export function exportReconciledExcel(
 
   }
 
-  const dateStamp = new Date().toISOString().slice(0, 10);
+  const dateStamp = formatExportDateLabel();
 
   const finalFilename = `${filenamePrefix}_${dateStamp}.xlsx`;
 

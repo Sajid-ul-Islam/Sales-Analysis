@@ -11,6 +11,7 @@ export {
   getExportCustomerName,
   getExportPhoneNumber,
   saveWorkbook,
+  formatExportDateLabel,
 } from './excel/formatting';
 
 export { exportReconciledExcel } from './excel/reconciledReport';
