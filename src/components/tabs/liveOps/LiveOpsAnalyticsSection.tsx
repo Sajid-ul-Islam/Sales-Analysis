@@ -143,7 +143,7 @@ export function LiveOpsAnalyticsSection({
         </div>
 
         {/* Dual Split Ratio Progress Bars (DEEN Selects vs DEEN Regular) */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div className="snapshot-split-grid grid grid-cols-1 lg:grid-cols-2 gap-4">
           {/* Revenue Split Bar */}
           <div className="space-y-1.5 px-0.5 group cursor-pointer">
             <div className="flex items-center justify-between text-[11px] mb-0.5">
@@ -218,7 +218,7 @@ export function LiveOpsAnalyticsSection({
         </div>
 
         {/* Side-by-Side Charts (Donut & Volume Bar) - Dynamic Screen Utilization */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 items-stretch">
+        <div className="snapshot-charts-grid grid grid-cols-1 lg:grid-cols-2 gap-4 items-stretch">
           {/* Left Chart: Revenue Share (TK) Donut */}
           <div
             className="[container-type:inline-size] min-w-0 bg-white dark:bg-black border border-slate-200/90 dark:border-[#1F1F1F] rounded-2xl p-4 sm:p-5 shadow-xs flex flex-col justify-between transition-all duration-300 h-full"

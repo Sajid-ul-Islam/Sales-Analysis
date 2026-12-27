@@ -487,3 +487,16 @@ body.dark-canvas {
   outline: 2px solid var(--primary, #EB5A19);
   outline-offset: 2px;
 }
+
+/* Desktop-width layout override when capturing LiveOps snapshot from mobile */
+.snapshot-desktop-mode {
+  width: 1400px !important;
+  max-width: none !important;
+}
+.snapshot-desktop-mode .snapshot-kpi-grid {
+  grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+}
+.snapshot-desktop-mode .snapshot-split-grid,
+.snapshot-desktop-mode .snapshot-charts-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+}

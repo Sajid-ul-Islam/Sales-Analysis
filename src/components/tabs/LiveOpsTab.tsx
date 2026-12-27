@@ -118,17 +118,25 @@ export function LiveOpsTab({
   const handleCaptureSnapshot = useCallback(async () => {
     if (!snapshotRef.current || isCapturingSnapshot) return;
     setIsCapturingSnapshot(true);
+    const el = snapshotRef.current;
+    const isMobile = typeof window !== 'undefined' && window.innerWidth < 1024;
     try {
-      const el = snapshotRef.current;
+      if (isMobile) {
+        el.classList.add('snapshot-desktop-mode');
+        // Allow browser a frame to reflow to 1400px desktop layout before capture
+        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+      }
       const isDark = document.documentElement.classList.contains('dark');
       const bgColor = isDark ? '#000000' : '#ffffff';
       const pad = 24;
+      const targetWidth = isMobile ? 1400 : el.offsetWidth;
       const dataUrl = await toPng(el, {
         pixelRatio: 2,
         backgroundColor: bgColor,
-        width: el.offsetWidth + pad * 2,
+        width: targetWidth + pad * 2,
         height: el.offsetHeight + pad * 2,
         style: {
+          width: `${targetWidth}px`,
           padding: `${pad}px`,
           margin: '0',
           backgroundColor: bgColor,
@@ -163,6 +171,7 @@ export function LiveOpsTab({
     } catch (err) {
       console.error('Failed to capture LiveOps snapshot:', err);
     } finally {
+      el.classList.remove('snapshot-desktop-mode');
       setIsCapturingSnapshot(false);
     }
   }, [isCapturingSnapshot]);
@@ -1564,7 +1573,7 @@ export function LiveOpsTab({
       {/* ── 5 Operational KPI Cards + Performance Outlook Snapshot Region ── */}
       <div ref={snapshotRef} className="space-y-4 sm:space-y-6">
       {/* ── 5 Operational KPI Cards (Top Row: Pixel-Matched to DEEN-OPS Screenshot) ── */}
-      <div className="grid grid-cols-2 lg:grid-cols-5 gap-2.5 sm:gap-3.5 pb-1">
+      <div className="snapshot-kpi-grid grid grid-cols-2 lg:grid-cols-5 gap-2.5 sm:gap-3.5 pb-1">
         {/* Card 1: SHIPPED ITEMS - TODAY */}
         <div className="kpi-card min-w-0 bg-white dark:bg-black rounded-2xl p-3.5 sm:p-4.5 xl:p-5 border border-slate-200/90 dark:border-[#1F1F1F] shadow-xs flex flex-col justify-between hover:shadow-md transition-shadow relative overflow-hidden group">
           <div className="flex items-start justify-between min-w-0">
