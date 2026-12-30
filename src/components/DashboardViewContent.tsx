@@ -30,6 +30,14 @@ const LiveOpsTab = dynamic(() => import('@/components/tabs/LiveOpsTab').then((m)
   ssr: false,
 });
 
+const LiveOpsCouponTracker = dynamic(
+  () => import('@/components/tabs/liveOps/LiveOpsCouponTracker').then((m) => m.LiveOpsCouponTracker),
+  {
+    loading: () => <TableSkeleton rows={8} cols={7} />,
+    ssr: false,
+  }
+);
+
 const SettingsTab = dynamic(() => import('@/components/tabs/SettingsTab').then((m) => m.SettingsTab), {
   loading: () => <TableSkeleton rows={8} cols={4} />,
   ssr: false,
@@ -298,12 +306,20 @@ export function DashboardViewContent({ routeTab }: { routeTab?: string }) {
         />
       )}
 
+      {currentTab === 'tabCouponTracker' && (
+        <LiveOpsCouponTracker
+          orders={rawOrders}
+          onSelectOrder={() => handleSelectTab('tabOrders')}
+        />
+      )}
+
       {/* Main Reconciled Analytics Body */}
       {result &&
         !initialLoading &&
         currentTab !== 'tabSettings' &&
         currentTab !== 'tabMarketingAnalytics' &&
         currentTab !== 'tabCampaigns' &&
+        currentTab !== 'tabCouponTracker' &&
         currentTab !== 'tabLiveOps' && (
           <div className="space-y-6">
             {currentTab === 'tabExecutive' && (

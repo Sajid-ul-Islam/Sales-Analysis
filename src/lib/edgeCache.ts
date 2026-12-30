@@ -279,6 +279,11 @@ export function trimWooCommerceOrder(rawOrder: Record<string, unknown>): Record<
     },
     meta_data: prunedMeta,
     line_items: prunedLineItems,
+    coupon_lines: Array.isArray(rawOrder.coupon_lines)
+      ? (rawOrder.coupon_lines as Array<Record<string, unknown>>)
+          .filter((c) => c && c.code)
+          .map((c) => ({ code: c.code, discount: c.discount }))
+      : undefined,
     shipping_lines: Array.isArray(rawOrder.shipping_lines) && rawOrder.shipping_lines[0]
       ? [{ total: (rawOrder.shipping_lines[0] as Record<string, unknown>).total }]
       : undefined,

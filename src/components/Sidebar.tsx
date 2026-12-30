@@ -18,6 +18,7 @@ import {
   LogOut,
   GitCompareArrows,
   GripVertical,
+  Tag,
 } from 'lucide-react';
 
 import { DeenLogo, DeenLogoMark } from './DeenLogo';
@@ -308,6 +309,7 @@ export function Sidebar({
         { id: 'tabProductAnalysis', label: 'Product & SKU Analytics', icon: Layers, highlight: true },
         { id: 'tabInventory', label: 'Stock & Inventory', icon: Boxes, highlight: true },
         { id: 'tabCampaigns', label: 'Campaign & Ad Strategy', icon: Sparkles, highlight: true },
+        { id: 'tabCouponTracker', label: 'Coupon Tracker', icon: Tag, highlight: true },
       ]
     }
   ];

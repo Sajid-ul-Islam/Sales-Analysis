@@ -110,6 +110,13 @@ export const VIEW_ROUTES: readonly ViewRouteMeta[] = [
     title: 'Campaign & Ad Strategy',
   },
   {
+    tabId: 'tabCouponTracker',
+    slug: 'coupon-tracker',
+    path: '/coupon-tracker',
+    title: 'Coupon Tracker',
+    aliases: ['coupons'],
+  },
+  {
     tabId: 'tabMarketingAnalytics',
     slug: 'marketing',
     path: '/marketing',
