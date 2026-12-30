@@ -963,11 +963,11 @@ export function KpiOverview({
         <div
           role="button"
           tabIndex={0}
-          onClick={() => onKpiClick?.('tabUnitEconomics')}
+          onClick={() => onKpiClick?.('tabStatus')}
           onKeyDown={(e) => {
             if (e.key === 'Enter' || e.key === ' ') {
               e.preventDefault();
-              onKpiClick?.('tabUnitEconomics');
+              onKpiClick?.('tabStatus');
             }
           }}
           aria-label="Net Contribution Margin summary, open Unit Economics and Sales Calculation"

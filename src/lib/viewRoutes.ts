@@ -133,14 +133,8 @@ export const VIEW_ROUTES: readonly ViewRouteMeta[] = [
     tabId: 'tabStatus',
     slug: 'status-matrix',
     path: '/status-matrix',
-    title: 'Status Matrix',
-    aliases: ['status'],
-  },
-  {
-    tabId: 'tabUnitEconomics',
-    slug: 'unit-economics',
-    path: '/unit-economics',
-    title: 'Unit Economics',
+    title: 'Status Matrix & Unit Economics',
+    aliases: ['status', 'unit-economics'],
   },
   {
     tabId: 'tabCustomerRisk',

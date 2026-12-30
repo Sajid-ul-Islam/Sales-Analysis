@@ -60,7 +60,6 @@ export const EXTENDED_DRAWER_MODULES = [
   'tabStatus',
   'tabSku',
   'tabExchanges',
-  'tabUnitEconomics',
 ] as const;
 
 /**

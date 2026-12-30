@@ -477,7 +477,7 @@ export function DashboardViewContent({ routeTab }: { routeTab?: string }) {
                   onSelectOrder={() => handleSelectTab('tabOrders')}
                 />
               )}
-              {(currentTab === 'tabStatus' || currentTab === 'tabUnitEconomics') && (
+              {currentTab === 'tabStatus' && (
                 <StatusMatrixTab summary={result.summary} orders={result.reconciledOrders} />
               )}
               {currentTab === 'tabOrders' && (

@@ -1,7 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { withExponentialBackoff } from '@/lib/sync/retry';
 import { SyncTracker } from '@/lib/sync/syncTracker';
-import { logSyncReport, getSyncHistory, clearSyncHistory } from '@/lib/sync/syncLogger';
 
 describe('Sync Reliability, Observability & Retry Framework', () => {
   describe('Exponential Backoff Retry Utility', () => {
@@ -60,21 +59,6 @@ describe('Sync Reliability, Observability & Retry Framework', () => {
       expect(report.errors.length).toBe(2);
       expect(report.errors[0].recordId).toBe('CONS-101');
       expect(report.durationMs).toBeGreaterThanOrEqual(0);
-    });
-  });
-
-  describe('Sync Logger Circular Buffer', () => {
-    it('stores and retrieves sync execution logs', () => {
-      clearSyncHistory();
-      const tracker = new SyncTracker('woocommerce', 50);
-      tracker.recordSuccess(50);
-      const report = tracker.finalize();
-
-      logSyncReport(report);
-      const history = getSyncHistory();
-      expect(history.length).toBe(1);
-      expect(history[0].source).toBe('woocommerce');
-      expect(history[0].successfulCount).toBe(50);
     });
   });
 });

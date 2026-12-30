@@ -281,7 +281,7 @@ export function Sidebar({
       return activeTab === 'tabCampaigns' || activeTab === 'tabMarketingAnalytics';
     }
     if (itemId === 'tabStatus') {
-      return activeTab === 'tabStatus' || activeTab === 'tabUnitEconomics';
+      return activeTab === 'tabStatus';
     }
     if (itemId === 'tabInventory') {
       return activeTab === 'tabInventory';

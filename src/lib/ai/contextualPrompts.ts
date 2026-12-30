@@ -141,26 +141,14 @@ export const TAB_CONTEXT_REGISTRY: Record<string, TabContextConfig> = {
   },
   tabStatus: {
     id: 'tabStatus',
-    label: 'Status Matrix',
-    badge: 'Knapsack DP Decomposition',
-    summaryFocus: 'Knapsack dynamic programming partial order decomposition and fulfillment status matrix.',
+    label: 'Status Matrix & Unit Economics',
+    badge: 'Knapsack DP & Contribution Margin',
+    summaryFocus: 'Knapsack dynamic programming partial order decomposition, fulfillment status matrix, and true contribution margin per order.',
     prompts: [
       'Explain the Knapsack DP partial acceptance logic for multi-item orders',
-      'How many orders had partial acceptance where customer kept 1 item?',
-      'What is our full return rate vs partial delivery rate?',
-      'How are partial delivery charges accounted for in net sales?'
-    ]
-  },
-  tabUnitEconomics: {
-    id: 'tabUnitEconomics',
-    label: 'Unit Economics',
-    badge: 'Contribution Margin',
-    summaryFocus: 'True contribution margin per order, courier fees, return losses, and profit erosion.',
-    prompts: [
       'What is our true contribution margin after return shipping losses?',
-      'How much does each returned parcel erode our net profit?',
-      'What is our courier delivery fee expense ratio to gross GMV?',
-      'What average order value (AOV) do we need to break even on returns?'
+      'What is our full return rate vs partial delivery rate?',
+      'How much does each returned parcel erode our net profit?'
     ]
   },
   tabSettings: {

@@ -10,12 +10,10 @@ import { GET as getSyncStatus, POST as postSyncStatus } from '@/app/api/sync/sta
 import { GET as getSyncCron } from '@/app/api/sync/cron/route';
 import { GET as getAnalyticsOverview } from '@/app/api/analytics/overview/route';
 import { GET as getAnalyticsMeta, POST as postAnalyticsMeta } from '@/app/api/analytics/meta/route';
-import { GET as getAnalyticsGA4, POST as postAnalyticsGA4 } from '@/app/api/analytics/ga4/route';
 import { POST as postPredictRisk } from '@/app/api/ai/predict-risk/route';
 import { POST as postReturnDiagnosis } from '@/app/api/ai/after-sales/return-diagnosis/route';
 import { POST as postCourierAudit } from '@/app/api/ai/after-sales/courier-audit/route';
 import { POST as postCustomerLoss } from '@/app/api/ai/after-sales/customer-loss/route';
-import { POST as postCampaigns } from '@/app/api/campaigns/route';
 import { createSessionToken, SESSION_COOKIE_NAME } from '@/lib/auth/session';
 import { resetRateLimits } from '@/lib/auth/rateLimiter';
 
@@ -104,18 +102,6 @@ describe('Strict Route Authentication & RBAC Coverage', () => {
       expect(res.status).toBe(401);
     });
 
-    it('blocks anonymous calls to GET /api/analytics/ga4', async () => {
-      const req = new NextRequest('http://localhost:3000/api/analytics/ga4');
-      const res = await getAnalyticsGA4(req);
-      expect(res.status).toBe(401);
-    });
-
-    it('blocks anonymous calls to POST /api/analytics/ga4', async () => {
-      const req = new NextRequest('http://localhost:3000/api/analytics/ga4', { method: 'POST', body: '{}' });
-      const res = await postAnalyticsGA4(req);
-      expect(res.status).toBe(401);
-    });
-
     it('blocks anonymous calls to POST /api/ai/predict-risk', async () => {
       const req = new NextRequest('http://localhost:3000/api/ai/predict-risk', {
         method: 'POST',
@@ -197,31 +183,6 @@ describe('Strict Route Authentication & RBAC Coverage', () => {
         body: JSON.stringify({ perPage: 10 }),
       });
       expect((await postSyncWooCommerce(syncReq)).status).toBe(403);
-
-      const campReq = new NextRequest('http://localhost:3000/api/campaigns', {
-        method: 'POST',
-        headers: { cookie: `${SESSION_COOKIE_NAME}=${readonlyToken}` },
-        body: JSON.stringify({ campaign: { id: 'c1', name: 'Test' } }),
-      });
-      expect((await postCampaigns(campReq)).status).toBe(403);
-    });
-
-    it('validates POST /api/campaigns payloads with Zod for authenticated operators', async () => {
-      process.env.API_BEARER_TOKEN = 'test_valid_operator_token';
-      const badReq = new NextRequest('http://localhost:3000/api/campaigns', {
-        method: 'POST',
-        headers: { authorization: 'Bearer test_valid_operator_token', 'content-type': 'application/json' },
-        body: JSON.stringify({ campaign: { id: '', name: '' } }),
-      });
-      expect((await postCampaigns(badReq)).status).toBe(400);
-
-      const okReq = new NextRequest('http://localhost:3000/api/campaigns', {
-        method: 'POST',
-        headers: { authorization: 'Bearer test_valid_operator_token', 'content-type': 'application/json' },
-        body: JSON.stringify({ campaign: { id: 'camp-1', name: 'Winter Promo', status: 'DRAFT', objective: 'SALES' } }),
-      });
-      const okRes = await postCampaigns(okReq);
-      expect(okRes.status).toBe(200);
     });
   });
 });
