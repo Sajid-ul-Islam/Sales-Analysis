@@ -2,7 +2,7 @@ import { RawOrderRow } from '@/types';
 import { SelectsStats } from '../selectsAnalytics';
 
 export const SHIPPED_STATUSES = new Set(['shipped', 'completed', 'wc-shipped', 'wc-completed', 'delivered']);
-export const CANCELLED_STATUSES = new Set(['cancelled', 'wc-cancelled', 'failed', 'wc-failed', 'refunded', 'trash']);
+export const CANCELLED_STATUSES = new Set(['cancelled', 'wc-cancelled', 'failed', 'wc-failed', 'refunded', 'wc-refunded', 'trash']);
 export const PROCESSING_STATUSES = new Set(['processing', 'on-hold', 'pending', 'waiting', 'hold', 'process']);
 
 export interface LiveKpiMetric {

@@ -1,7 +1,7 @@
 "use client";
 
 import React from 'react';
-import { Copy, Download, FileText } from 'lucide-react';
+import { Copy, Download } from 'lucide-react';
 import type { LiveOpsReport } from '@/lib/liveOpsProcessor';
 
 export interface LiveOpsBriefingPanelProps {
@@ -13,7 +13,6 @@ export interface LiveOpsBriefingPanelProps {
   onCopyBriefing: () => void;
   onExportExcel: () => void;
   onExportAll7DaysExcel: () => void;
-  onExportHtml: () => void;
   onFilterByProduct: (productName: string) => void;
 }
 
@@ -26,7 +25,6 @@ export function LiveOpsBriefingPanel({
   onCopyBriefing,
   onExportExcel,
   onExportAll7DaysExcel,
-  onExportHtml,
   onFilterByProduct,
 }: LiveOpsBriefingPanelProps) {
   return (
@@ -107,16 +105,6 @@ export function LiveOpsBriefingPanel({
             >
               <Download className="w-3.5 h-3.5" />
               <span>Export All Dispatches (.xlsx)</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={onExportHtml}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-xs font-bold transition-all shadow-xs active:scale-95"
-              title="Export complete self-contained HTML report with KPI cards and charts"
-            >
-              <FileText className="w-3.5 h-3.5" />
-              <span>Export HTML</span>
             </button>
           </div>
         </div>

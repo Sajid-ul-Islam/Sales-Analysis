@@ -260,7 +260,28 @@ export function isOrderReturn(order: RawOrderRow): boolean {
   return false;
 }
 
+export function isOrderRefunded(order: RawOrderRow): boolean {
+  const o = order as Record<string, unknown>;
+  const candidates = [
+    o.rawWcStatus,
+    o['WooCommerce Status'],
+    o.wc_status,
+    o.wcStatus,
+    o.status,
+    o.orderStatus,
+    o['Order Status'],
+    order['Delivery Status'],
+    o.deliveryStatus,
+    o.orderDeliveryStatus,
+  ];
+  return candidates.some((v) => {
+    const s = String(v || '').toLowerCase().trim();
+    return s === 'refunded' || s === 'wc-refunded' || s.includes('refund');
+  });
+}
+
 export function isOrderShipped(order: RawOrderRow): boolean {
+  if (isOrderRefunded(order)) return false;
   const o = order as Record<string, unknown>;
   const status = String(order['Delivery Status'] || o.status || o.orderStatus || '').toLowerCase().trim();
   if (SHIPPED_STATUSES.has(status)) return true;
@@ -513,6 +534,7 @@ export function isOrderInQueue(order: RawOrderRow): boolean {
 const LIVE_TODAY_SHIPPED_STATUSES = new Set(['shipped', 'wc-shipped']);
 
 export function isOrderShippedOnDate(order: RawOrderRow, targetDateIso: string): boolean {
+  if (isOrderRefunded(order)) return false;
   if (targetDateIso === '2026-12-30' && String(order['Order Number'] || '').replace(/^#/, '').trim() === '21132') {
     return true;
   }

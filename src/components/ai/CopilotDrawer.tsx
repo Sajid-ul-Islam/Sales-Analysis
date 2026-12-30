@@ -28,8 +28,6 @@ import {
   CornerDownLeft,
   Tag,
   CheckCircle2,
-  Database,
-  Terminal,
   BarChart3,
   Truck,
   Package,
@@ -48,8 +46,6 @@ import {
   CopilotChatMessage,
 } from '@/lib/chatHistory';
 import { getClientAuthHeaders } from '@/lib/auth/clientAuth';
-import { trimOrderRowsForSql } from '@/lib/edgeCache';
-import { detectDirectSql } from '@/lib/ai/sqlDetect';
 import { getTabContext } from '@/lib/ai/contextualPrompts';
 import { detectAgenticIntent } from '@/lib/ai/agenticActions';
 import { AgenticActionProposal } from '@/types';
@@ -88,20 +84,7 @@ export function CopilotDrawer({
   const [copiedMsgId, setCopiedMsgId] = useState<string | null>(null);
   const [showHistoryChips, setShowHistoryChips] = useState(true);
   const [confirmClear, setConfirmClear] = useState(false);
-  const [expandedSqlMsgs, setExpandedSqlMsgs] = useState<Set<string>>(new Set());
   const messagesEndRef = useRef<HTMLDivElement>(null);
-
-  const toggleSqlExpand = (msgId: string) => {
-    setExpandedSqlMsgs((prev) => {
-      const next = new Set(prev);
-      if (next.has(msgId)) {
-        next.delete(msgId);
-      } else {
-        next.add(msgId);
-      }
-      return next;
-    });
-  };
 
   const orderPool = useMemo(() => {
     return (liveOrders && liveOrders.length > 0)
@@ -214,9 +197,6 @@ export function CopilotDrawer({
           tabLabel: currentContext.label,
           pageContext: currentContext.summaryFocus,
           analyticsSlices,
-          orders: (orderPool && orderPool.length > 0 && detectDirectSql(q))
-            ? (trimOrderRowsForSql(orderPool.slice(0, 1500) as Record<string, unknown>[]) as RawOrderRow[])
-            : undefined,
         })
       });
 
@@ -231,7 +211,6 @@ export function CopilotDrawer({
         source: data?.source || 'ai',
         appliedRules: data?.appliedRules || [],
         agenticAction: detectedAction || data?.agenticAction,
-        sqlMeta: data?.sqlMeta,
       };
 
       const finalMessages = [...updatedWithUser, botMsg];
@@ -626,59 +605,6 @@ export function CopilotDrawer({
                 >
                   {/* Rich Markdown Formatter */}
                   <AIMarkdownMessage content={m.text} isUser={isUser} />
-
-                  {/* In-Memory SQL Execution Pill & Expandable Query View */}
-                  {!isUser && m.sqlMeta && (
-                    <div className="mt-2.5 pt-2 border-t border-slate-100 dark:border-deepBlack-border">
-                      <div className="flex items-center justify-between gap-2 bg-slate-50 dark:bg-deepBlack-elevated border border-slate-200 dark:border-deepBlack-border rounded-lg px-2.5 py-1.5 text-[11px]">
-                        <div className="flex items-center gap-1.5 font-mono text-cyan-700 dark:text-cyan-300">
-                          <Database className="w-3.5 h-3.5 text-cyan-500" />
-                          <span className="font-semibold">In-Memory SQL:</span>
-                          <span>{m.sqlMeta.rowCount} rows</span>
-                          <span className="text-slate-600 dark:text-slate-400">({m.sqlMeta.executionTimeMs}ms)</span>
-                        </div>
-                        <button
-                          type="button"
-                          onClick={() => toggleSqlExpand(m.id)}
-                          className="text-[11px] font-semibold text-primary-dark dark:text-orange-400 hover:underline cursor-pointer"
-                        >
-                          {expandedSqlMsgs.has(m.id) ? 'Hide SQL' : 'View SQL'}
-                        </button>
-                      </div>
-
-                      {expandedSqlMsgs.has(m.id) && (
-                        <div className="mt-1.5 p-2.5 bg-slate-900 border border-slate-800 rounded-lg text-slate-100 text-[11px] font-mono relative group/sql">
-                          <div className="flex items-center justify-between pb-1.5 mb-1.5 border-b border-slate-800 text-[11px] text-slate-400">
-                            <span className="flex items-center gap-1.5">
-                              <Terminal className="w-3 h-3 text-cyan-400" />
-                              <span>AlaSQL Engine (Read-Only)</span>
-                            </span>
-                            <button
-                              type="button"
-                              onClick={() => handleCopyMessage(`sql-${m.id}`, m.sqlMeta!.query)}
-                              className="hover:text-white flex items-center gap-1 cursor-pointer transition-colors"
-                              title="Copy SQL Query"
-                            >
-                              {copiedMsgId === `sql-${m.id}` ? (
-                                <>
-                                  <Check className="w-3 h-3 text-emerald-400" />
-                                  <span className="text-emerald-400">Copied!</span>
-                                </>
-                              ) : (
-                                <>
-                                  <Copy className="w-3 h-3" />
-                                  <span>Copy SQL</span>
-                                </>
-                              )}
-                            </button>
-                          </div>
-                          <pre className="overflow-x-auto whitespace-pre-wrap text-cyan-300 selection:bg-cyan-900 selection:text-white">
-                            {m.sqlMeta.query}
-                          </pre>
-                        </div>
-                      )}
-                    </div>
-                  )}
 
                   {/* Applied Business Rules & Policies Badge */}
                   {!isUser && m.appliedRules && m.appliedRules.length > 0 && (

@@ -4,19 +4,6 @@ import { z } from 'zod';
  * Shared Zod v4 request validation schemas for write & AI API endpoints.
  */
 
-export const lakehousePartitionPostSchema = z.object({
-  month: z
-    .string()
-    .trim()
-    .regex(/^\d{4}[-_]\d{1,2}$/, 'Valid month format (YYYY-MM) is required'),
-  orders: z.array(z.record(z.string(), z.unknown())),
-});
-
-export const lakehouseExportPostSchema = z.object({
-  orders: z.array(z.record(z.string(), z.unknown())),
-  filename: z.string().trim().max(180).optional(),
-});
-
 export const byokTestPostSchema = z.object({
   apiKey: z.string().optional().default(''),
   provider: z.enum(['gemini', 'openai', 'anthropic', 'openrouter']).optional(),

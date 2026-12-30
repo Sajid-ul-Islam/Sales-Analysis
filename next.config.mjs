@@ -39,7 +39,6 @@ const nextConfig = (phase) => ({
     },
   ],
   experimental: {
-    serverComponentsExternalPackages: ['alasql'],
     optimizePackageImports: ['lucide-react'],
   },
   webpack: (config, { isServer }) => {

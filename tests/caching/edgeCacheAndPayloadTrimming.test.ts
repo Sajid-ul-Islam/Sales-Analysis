@@ -7,7 +7,6 @@ import {
   jsonWithEdgeCache,
   stripEmptyProperties,
   trimWooCommerceOrder,
-  trimOrderRowsForSql,
   EDGE_CACHE_PROFILES,
 } from '@/lib/edgeCache';
 
@@ -193,36 +192,4 @@ describe('Response Payload Trimming', () => {
     expect(lineItem.taxes).toBeUndefined();
   });
 
-  it('should trim order rows for SQL execution preserving only tabular query columns', () => {
-    const rawRows = [
-      {
-        'Order ID': '18001',
-        'Order Status': 'Completed',
-        'Delivery Status': 'Delivered',
-        'Order Date': '2026-10-15',
-        'Order Total Amount': 2400,
-        'Item Cost': 1200,
-        Quantity: 2,
-        SKU: 'DEN-101',
-        'Item Name': 'Vintage Denim',
-        'City (Shipping)': 'Dhaka',
-        'Payment Method Title': 'Cash on delivery',
-        districtArea: 'Inside Dhaka',
-        fulfillmentLocation: 'Online Store (Central Warehouse)',
-        sipInventory: 'Central Warehouse',
-        // Extraneous keys that should be stripped
-        unneededTelemetryLogs: { ping: true, latency: 45 },
-        internalTraceId: 'trace-xyz-123',
-        wpRawPayload: { full: true },
-      },
-    ];
-
-    const trimmed = trimOrderRowsForSql(rawRows);
-    expect(trimmed).toHaveLength(1);
-    expect(trimmed[0]['Order ID']).toBe('18001');
-    expect(trimmed[0]['SKU']).toBe('DEN-101');
-    expect(trimmed[0]['unneededTelemetryLogs']).toBeUndefined();
-    expect(trimmed[0]['internalTraceId']).toBeUndefined();
-    expect(trimmed[0]['wpRawPayload']).toBeUndefined();
-  });
 });

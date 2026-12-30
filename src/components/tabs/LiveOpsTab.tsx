@@ -55,7 +55,6 @@ import { useAuth } from '@/context/AuthContext';
 import { DataProvenanceInfo } from '@/lib/dataAudit';
 import { useTableVirtualizer } from '@/lib/useTableVirtualizer';
 import { getLiveWebhookUpdates } from '@/lib/pathaoWebhookEngine';
-import { downloadLiveOpsHtmlReport } from '@/lib/htmlReportExport';
 import { SipInventoryBadge, AutoSyncCountdownButton } from './liveOps/LiveOpsHelpers';
 import { LiveOpsVolumeModal } from './liveOps/LiveOpsVolumeModal';
 import { LiveOpsOrderModal } from './liveOps/LiveOpsOrderModal';
@@ -1127,15 +1126,6 @@ export function LiveOpsTab({
     document.body.removeChild(link);
   };
 
-  const handleExportHtml = () => {
-    downloadLiveOpsHtmlReport(report, {
-      includeOrdersTable: true,
-      maxOrdersInTable: 250,
-      orderWiseGroups: ledgerViewMode === 'ORDER_WISE' ? filteredOrderWiseGroups : undefined,
-      title: `DEEN Operations & Dispatch Report — ${report.referenceDate}`,
-    });
-  };
-
   const isActuallySyncing = isSyncing || localSyncing;
 
   return (
@@ -1948,7 +1938,6 @@ export function LiveOpsTab({
         }}
         onExportExcel={handleExportExcel}
         onExportAll7DaysExcel={handleExportAll7DaysExcel}
-        onExportHtml={handleExportHtml}
         onFilterByProduct={(name) => setSearchQuery(name)}
       />
       {/* ── Real-Time Orders Manifest & Shipped Ledger ── */}
@@ -1981,7 +1970,6 @@ export function LiveOpsTab({
         webhookUpdatesCount={webhookUpdatesCount}
         handleExportExcel={handleExportExcel}
         handleExportCsv={handleExportCsv}
-        handleExportHtml={handleExportHtml}
         setSelectedDetailOrder={setSelectedDetailOrder}
         getRatingForPhone={getRatingForPhone}
       />

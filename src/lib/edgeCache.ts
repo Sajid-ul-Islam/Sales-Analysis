@@ -289,37 +289,3 @@ export function trimWooCommerceOrder(rawOrder: Record<string, unknown>): Record<
       : undefined,
   };
 }
-
-/**
- * Trims order rows for in-memory SQL execution in the DEEN Copilot,
- * keeping only tabular columns needed by AlaSQL queries.
- */
-export function trimOrderRowsForSql(rows: Array<Record<string, unknown>>): Array<Record<string, unknown>> {
-  if (!Array.isArray(rows)) return [];
-  const ALLOWED_COLUMNS = [
-    'Order ID',
-    'Order Status',
-    'Delivery Status',
-    'Order Date',
-    'Order Total Amount',
-    'Item Cost',
-    'Quantity',
-    'SKU',
-    'Item Name',
-    'City (Shipping)',
-    'Payment Method Title',
-    'districtArea',
-    'fulfillmentLocation',
-    'sipInventory',
-  ];
-
-  return rows.map((row) => {
-    const trimmed: Record<string, unknown> = {};
-    for (const col of ALLOWED_COLUMNS) {
-      if (col in row && row[col] !== undefined && row[col] !== '') {
-        trimmed[col] = row[col];
-      }
-    }
-    return trimmed;
-  });
-}

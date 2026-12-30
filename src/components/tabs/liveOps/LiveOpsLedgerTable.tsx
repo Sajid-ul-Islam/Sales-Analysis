@@ -66,7 +66,6 @@ export interface LiveOpsLedgerTableProps {
   webhookUpdatesCount: number;
   handleExportExcel: () => void;
   handleExportCsv: () => void;
-  handleExportHtml: () => void;
   setSelectedDetailOrder: (order: RawOrderRow) => void;
   getRatingForPhone: (ph: unknown) => CustomerRatingData | undefined;
 }
@@ -100,7 +99,6 @@ export function LiveOpsLedgerTable({
   webhookUpdatesCount,
   handleExportExcel,
   handleExportCsv,
-  handleExportHtml,
   setSelectedDetailOrder,
   getRatingForPhone,
 }: LiveOpsLedgerTableProps) {
@@ -248,16 +246,6 @@ export function LiveOpsLedgerTable({
             >
               <Download className="w-3.5 h-3.5" />
               <span>CSV</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={handleExportHtml}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-purple-300 dark:border-purple-700 bg-purple-50 dark:bg-purple-950/40 text-purple-800 dark:text-purple-300 hover:bg-purple-100 dark:hover:bg-purple-900/60 text-xs font-bold transition-all shadow-2xs"
-              title="Export complete self-contained HTML report with KPI cards and charts"
-            >
-              <FileText className="w-3.5 h-3.5" />
-              <span>HTML</span>
             </button>
           </div>
         </div>
